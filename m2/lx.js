@@ -78,7 +78,8 @@ function checks(){
   if(S.value.trim()){
     c.push(S.vseg!==last?{s:5,ok:true,t:'القيمة تُستخرج في: '+S.segs[Math.min(S.vseg,last)].n}:{s:5,ok:false,t:'القيمة مؤجلة إلى آخر الحصة؛ استخرجها في التمهيد أو أحد المحاور'});
     const m=S.mazhar.trim();
-    c.push(!m?{s:5,ok:null,t:'اكتب المظهر السلوكي بصيغة المصدر'}:/^ي/.test(m)?{s:5,ok:false,t:'المظهر يبدو فعلًا مضارعًا؛ اكتبه بصيغة المصدر'}:{s:5,ok:true,t:'المظهر السلوكي مكتوب'});
+    /* v136: المظهر بفعل مضارع (الحسينان، ٢٠٢٣، ص ٤٠٠–٤٠١): للمتكلم على السبورة، ويجوز الغائب في الدفتر؛ والمصدر يُنبَّه إليه */
+    c.push(!m?{s:5,ok:null,t:'اكتب المظهر السلوكي بفعل مضارع: «أ…» كما يكتبه المتعلم'}:/^(ال|إ)/.test(m)?{s:5,ok:false,t:'المظهر يبدو مصدرًا؛ اكتبه بفعل مضارع: «أحافظ على…» لا «المحافظة على…»'}:/[،,؛;]\s*و?[أآ]\S{2,}/.test(m)?{s:5,ok:false,t:'في المظهر فعلان؛ اكتفِ بفعل واحد في العبارة'}:{s:5,ok:true,t:'المظهر السلوكي مكتوب'});
   }else c.push({s:5,ok:null,t:'اكتب القيمة ومظهرها السلوكي'});
   const ex=S.exit.filter(x=>x.trim()).length;
   c.push({s:5,ok:ex===3&&S.pledge.trim()?true:null,t:'بطاقة الخروج: '+ar(ex)+' من ٣ أسئلة'+(S.pledge.trim()?'، والعهد مكتوب':'، وبلا عهد')});
@@ -132,7 +133,7 @@ const STEP={
   +fld('ناتج الارتقاء','<textarea data-k="rise" rows="2" placeholder="ناتج إضافي للموهوبين">'+esc(S.rise)+'</textarea>','w2')
   +fld('مستواه','<select data-k="riseLv">'+LV.map((l,i)=>opt(i,l,S.riseLv===i)).join('')+'</select>')+'</div><div class="lb-row">'
   +fld('القيمة','<input type="text" data-k="value" value="'+esc(S.value)+'" placeholder="كما في النموذج الرسمي">')
-  +fld('مظهرها السلوكي بصيغة المصدر','<input type="text" data-k="mazhar" value="'+esc(S.mazhar)+'" placeholder="الحرص على…">','w2')
+  +fld('مظهرها السلوكي بفعل مضارع','<input type="text" data-k="mazhar" value="'+esc(S.mazhar)+'" placeholder="أؤدي الصلاة في وقتها">','w2')
   +fld('تُستخرج في','<select data-k="vseg">'+segOpts(S.vseg)+'</select>')+'</div><div class="lb-row">'
   +[0,1,2].map(i=>fld('سؤال الخروج '+ar(i+1),'<input type="text" data-exit="'+i+'" value="'+esc(S.exit[i])+'">')).join('')
   +fld('العهد السلوكي','<input type="text" data-k="pledge" value="'+esc(S.pledge)+'" placeholder="عهد يختاره الطالب ويتابعه">','w2')+'</div>',
