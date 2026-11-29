@@ -1,0 +1,77 @@
+/* ============ v136: من كتب د. سالم يوسف الحسينان (m2/hs.css) ============
+   «بطاقة الراوي» (.rw-*) و«القيمة ومظهرها السلوكي» (.hs-*). الواجهة على رموز الهوية فتتبع الوضع الليلي؛
+   والورقة (.rw-sheet) تأخذ ألوانها من ستة رموز محلية: على الشاشة من رموز الهوية، وفي المطبوع وملف PDF (#fdPrint و .tk-pdfbox) ألوان ثابتة فاتحة. */
+html[data-model="2"] .hs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:980px){html[data-model="2"] .hs-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+html[data-model="2"] .hs-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+html[data-model="2"] .hs-from{margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sunk);font-size:14px;line-height:1.8;color:var(--ink)}
+html[data-model="2"] .hs-bank{display:flex;flex-direction:column;gap:6px;min-width:0}
+html[data-model="2"] .hs-ind .x9-chip{white-space:normal}
+html[data-model="2"] .hs-cks{display:flex;flex-direction:column;gap:4px;min-height:0}
+html[data-model="2"] .hs-cks:empty{display:none}
+html[data-model="2"] .hs-ck{display:flex;align-items:flex-start;gap:7px;margin:0;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+html[data-model="2"] .hs-ck .ic{flex:none;width:16px;height:16px;margin-top:4px}
+html[data-model="2"] .hs-ck.ok{color:var(--t-teal)}
+html[data-model="2"] .hs-ck.no{color:var(--ink);font-weight:700}
+html[data-model="2"] .hs-ck.no .ic{color:var(--t-brand)}
+html[data-model="2"] .hs-board{border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+html[data-model="2"] .hs-board small{font-size:12.5px;color:var(--ink2);font-weight:700}
+html[data-model="2"] .hs-board b{font-size:21px;line-height:1.5;color:var(--t-brand)}
+html[data-model="2"] .hs-board ol{margin:0;padding-inline-start:22px;font-size:16px;line-height:1.9;color:var(--ink)}
+html[data-model="2"] .hs-rules summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink)}
+html[data-model="2"] .hs-rules ol{margin:0;padding-inline-start:22px;font-size:14px;line-height:1.9;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+html[data-model="2"] .hs-res .tk-row-btns{margin-top:2px}
+html[data-model="2"] .plan-qm{align-self:flex-start;margin:-2px 0 6px}
+/* --- الورقة: رموز محلية --- */
+.rw-sheet{--rw-ink:var(--ink);--rw-sub:var(--ink2);--rw-line:var(--line);--rw-soft:var(--sunk);--rw-acc:var(--t-brand);--rw-ok:var(--t-teal);--rw-pg:var(--surface);
+  color:var(--rw-ink);display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.85;min-width:0}
+#fdPrint .rw-sheet,.tk-pdfbox .rw-sheet{--rw-ink:#1E1B4B;--rw-sub:#5B5880;--rw-line:#C4B5FD;--rw-soft:#F7F6FB;--rw-acc:#6D28D9;--rw-ok:#047857;--rw-pg:#FFFFFF;font-size:12.5px;line-height:1.72;gap:9px}
+.rw-sheet .rw-top{border-bottom:2px solid var(--rw-ink);padding-bottom:8px}
+.rw-sheet .rw-top small{display:block;font-size:.86em;color:var(--rw-sub);font-weight:700}
+.rw-sheet .rw-top h2{margin:2px 0 0;font-size:1.7em;line-height:1.45;color:var(--rw-ink);border:0;padding:0}
+.rw-sheet .rw-top h2 span{font-size:.58em;font-weight:400;color:var(--rw-sub)}
+.rw-sheet .rw-facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.rw-sheet .rw-facts div{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--rw-line);padding-bottom:4px;min-width:0}
+.rw-sheet .rw-facts dt{flex:none;font-weight:700;color:var(--rw-acc);font-size:.92em}
+.rw-sheet .rw-facts dd{margin:0;min-width:0}
+.rw-sheet .rw-box{border:1px solid var(--rw-line);border-radius:10px;padding:10px 13px;display:flex;flex-direction:column;gap:5px;min-width:0;background:var(--rw-pg)}
+.rw-sheet .rw-box h3{margin:0;font-size:.95em;color:var(--rw-acc);border:0;padding:0;display:block}
+.rw-sheet .rw-box p{margin:0}
+.rw-sheet .rw-box small{color:var(--rw-sub);font-size:.86em}
+.rw-sheet .rw-story{border-inline-start:4px solid var(--rw-ok);background:var(--rw-soft)}
+.rw-sheet .rw-story b{font-size:1.12em}
+.rw-sheet .rw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.rw-sheet .rw-ul{display:flex;flex-direction:column;gap:2px}
+.rw-sheet .rw-ul p{display:flex;align-items:flex-start;gap:8px;margin:0}
+.rw-sheet .rw-ul p span{flex:1;min-width:0}
+.rw-sheet .rw-dot{flex:none;width:5px;height:5px;border-radius:50%;background:var(--rw-acc);margin-top:.78em}
+.rw-sheet .rw-hint{color:var(--rw-sub);font-size:.9em}
+.rw-sheet .rw-lines{display:flex;flex-direction:column;flex:1}
+.rw-sheet .rw-lines i{display:block;height:2.1em;border-bottom:1px dashed var(--rw-sub)}
+.rw-sheet .rw-pl{display:flex;align-items:flex-end;gap:8px}
+.rw-sheet .rw-pl b{flex:none;font-weight:700;font-size:1.25em;color:var(--rw-ok);line-height:1.4}
+.rw-sheet .rw-tbl{width:100%;border-collapse:collapse;font-size:1em}
+.rw-sheet .rw-tbl th,.rw-sheet .rw-tbl td{border:1px solid var(--rw-line);padding:7px 10px;vertical-align:top;text-align:start;background:var(--rw-pg);color:var(--rw-ink)}
+.rw-sheet .rw-tbl th{width:30%;background:var(--rw-soft);font-weight:700;font-size:.94em;line-height:1.7}
+.rw-sheet .rw-tbl th i{display:inline-block;min-width:1.5em;font-style:normal;color:var(--rw-acc)}
+.rw-sheet .rw-tbl p{margin:0}
+.rw-sheet .rw-pos{display:flex;flex-direction:column;gap:8px}
+.rw-sheet .rw-pos b{display:block}
+.rw-sheet .rw-pos small{display:block;color:var(--rw-sub);font-size:.88em}
+.rw-sheet .rw-none{color:var(--rw-sub);font-size:.92em}
+.rw-sheet .rw-blank td{height:2.4em}
+.rw-sheet .rw-tip{margin:0;font-size:.92em;color:var(--rw-sub)}
+.rw-sheet .rw-src{font-size:.82em;color:var(--rw-sub);border-top:1px solid var(--rw-line);padding-top:6px}
+@media (max-width:620px){.rw-sheet .rw-facts,.rw-sheet .rw-two{grid-template-columns:minmax(0,1fr)}.rw-sheet .rw-tbl th{width:36%}}
+#fdPrint .rw-sheet .rw-facts,#fdPrint .rw-sheet .rw-two,.tk-pdfbox .rw-sheet .rw-facts,.tk-pdfbox .rw-sheet .rw-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fdPrint .rw-sheet .rw-tbl th,.tk-pdfbox .rw-sheet .rw-tbl th{width:30%}
+/* ورقة الطالب تُكتب فيها باليد: خط أكبر وسطور أوسع في المطبوع */
+#fdPrint .rw-sheet.rw-s,.tk-pdfbox .rw-sheet.rw-s{font-size:14.5px;line-height:1.85;gap:13px}
+#fdPrint .rw-sheet.rw-s .rw-lines i,.tk-pdfbox .rw-sheet.rw-s .rw-lines i,#fdPrint .rw-sheet.rw-x .rw-lines i,.tk-pdfbox .rw-sheet.rw-x .rw-lines i{height:2.35em}
+#fdPrint .rw-ps .rw-box,#fdPrint .rw-ps .rw-tbl tr,.tk-pdfbox .rw-ps .rw-box{break-inside:avoid;page-break-inside:avoid}
+#fdPrint .rw-ps .rw-psh,.tk-pdfbox .rw-ps .rw-psh{margin-bottom:10px}
+html[data-model="2"] .rw-stage:fullscreen .rw-sheet,html[data-model="2"] .rw-stage.tk-pres-on .rw-sheet{font-size:clamp(17px,1.7vw,26px);max-width:1180px;margin-inline:auto}
+/* صفحة المراجع: القائمة العربية */
+html[data-model="2"] .refs-arh{font-size:16px;margin:18px 0 8px;color:var(--ink)}
+html[data-model="2"] .refs-l.refs-ar{font-family:inherit;text-align:right;font-size:14.5px;line-height:1.9}
+html[data-model="2"] .refs-l.refs-ar li{padding-left:0;padding-right:2em;text-indent:-2em}

@@ -3916,6 +3916,83 @@ html[data-model="2"] .sjp-idx small{font-size:.86em;color:#5B5880}
 html[data-model="2"] .tk-pdfbox>.ps.sjp{border:0;border-radius:0;padding:45px calc((794px - 186mm)/2);overflow:hidden}
 @media print{html[data-model="2"] #fdPrint .ps.sjp{border:0;border-radius:0;padding:0;overflow:visible}
   @supports not (width:1cqw){html[data-model="2"] #fdPrint .sjp-in{--u:1mm}}}
+/* ============ v136: من كتب د. سالم يوسف الحسينان (m2/hs.css) ============
+   «بطاقة الراوي» (.rw-*) و«القيمة ومظهرها السلوكي» (.hs-*). الواجهة على رموز الهوية فتتبع الوضع الليلي؛
+   والورقة (.rw-sheet) تأخذ ألوانها من ستة رموز محلية: على الشاشة من رموز الهوية، وفي المطبوع وملف PDF (#fdPrint و .tk-pdfbox) ألوان ثابتة فاتحة. */
+html[data-model="2"] .hs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:980px){html[data-model="2"] .hs-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+html[data-model="2"] .hs-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+html[data-model="2"] .hs-from{margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sunk);font-size:14px;line-height:1.8;color:var(--ink)}
+html[data-model="2"] .hs-bank{display:flex;flex-direction:column;gap:6px;min-width:0}
+html[data-model="2"] .hs-ind .x9-chip{white-space:normal}
+html[data-model="2"] .hs-cks{display:flex;flex-direction:column;gap:4px;min-height:0}
+html[data-model="2"] .hs-cks:empty{display:none}
+html[data-model="2"] .hs-ck{display:flex;align-items:flex-start;gap:7px;margin:0;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+html[data-model="2"] .hs-ck .ic{flex:none;width:16px;height:16px;margin-top:4px}
+html[data-model="2"] .hs-ck.ok{color:var(--t-teal)}
+html[data-model="2"] .hs-ck.no{color:var(--ink);font-weight:700}
+html[data-model="2"] .hs-ck.no .ic{color:var(--t-brand)}
+html[data-model="2"] .hs-board{border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+html[data-model="2"] .hs-board small{font-size:12.5px;color:var(--ink2);font-weight:700}
+html[data-model="2"] .hs-board b{font-size:21px;line-height:1.5;color:var(--t-brand)}
+html[data-model="2"] .hs-board ol{margin:0;padding-inline-start:22px;font-size:16px;line-height:1.9;color:var(--ink)}
+html[data-model="2"] .hs-rules summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink)}
+html[data-model="2"] .hs-rules ol{margin:0;padding-inline-start:22px;font-size:14px;line-height:1.9;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+html[data-model="2"] .hs-res .tk-row-btns{margin-top:2px}
+html[data-model="2"] .plan-qm{align-self:flex-start;margin:-2px 0 6px}
+/* --- الورقة: رموز محلية --- */
+.rw-sheet{--rw-ink:var(--ink);--rw-sub:var(--ink2);--rw-line:var(--line);--rw-soft:var(--sunk);--rw-acc:var(--t-brand);--rw-ok:var(--t-teal);--rw-pg:var(--surface);
+  color:var(--rw-ink);display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.85;min-width:0}
+#fdPrint .rw-sheet,.tk-pdfbox .rw-sheet{--rw-ink:#1E1B4B;--rw-sub:#5B5880;--rw-line:#C4B5FD;--rw-soft:#F7F6FB;--rw-acc:#6D28D9;--rw-ok:#047857;--rw-pg:#FFFFFF;font-size:12.5px;line-height:1.72;gap:9px}
+.rw-sheet .rw-top{border-bottom:2px solid var(--rw-ink);padding-bottom:8px}
+.rw-sheet .rw-top small{display:block;font-size:.86em;color:var(--rw-sub);font-weight:700}
+.rw-sheet .rw-top h2{margin:2px 0 0;font-size:1.7em;line-height:1.45;color:var(--rw-ink);border:0;padding:0}
+.rw-sheet .rw-top h2 span{font-size:.58em;font-weight:400;color:var(--rw-sub)}
+.rw-sheet .rw-facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.rw-sheet .rw-facts div{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--rw-line);padding-bottom:4px;min-width:0}
+.rw-sheet .rw-facts dt{flex:none;font-weight:700;color:var(--rw-acc);font-size:.92em}
+.rw-sheet .rw-facts dd{margin:0;min-width:0}
+.rw-sheet .rw-box{border:1px solid var(--rw-line);border-radius:10px;padding:10px 13px;display:flex;flex-direction:column;gap:5px;min-width:0;background:var(--rw-pg)}
+.rw-sheet .rw-box h3{margin:0;font-size:.95em;color:var(--rw-acc);border:0;padding:0;display:block}
+.rw-sheet .rw-box p{margin:0}
+.rw-sheet .rw-box small{color:var(--rw-sub);font-size:.86em}
+.rw-sheet .rw-story{border-inline-start:4px solid var(--rw-ok);background:var(--rw-soft)}
+.rw-sheet .rw-story b{font-size:1.12em}
+.rw-sheet .rw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.rw-sheet .rw-ul{display:flex;flex-direction:column;gap:2px}
+.rw-sheet .rw-ul p{display:flex;align-items:flex-start;gap:8px;margin:0}
+.rw-sheet .rw-ul p span{flex:1;min-width:0}
+.rw-sheet .rw-dot{flex:none;width:5px;height:5px;border-radius:50%;background:var(--rw-acc);margin-top:.78em}
+.rw-sheet .rw-hint{color:var(--rw-sub);font-size:.9em}
+.rw-sheet .rw-lines{display:flex;flex-direction:column;flex:1}
+.rw-sheet .rw-lines i{display:block;height:2.1em;border-bottom:1px dashed var(--rw-sub)}
+.rw-sheet .rw-pl{display:flex;align-items:flex-end;gap:8px}
+.rw-sheet .rw-pl b{flex:none;font-weight:700;font-size:1.25em;color:var(--rw-ok);line-height:1.4}
+.rw-sheet .rw-tbl{width:100%;border-collapse:collapse;font-size:1em}
+.rw-sheet .rw-tbl th,.rw-sheet .rw-tbl td{border:1px solid var(--rw-line);padding:7px 10px;vertical-align:top;text-align:start;background:var(--rw-pg);color:var(--rw-ink)}
+.rw-sheet .rw-tbl th{width:30%;background:var(--rw-soft);font-weight:700;font-size:.94em;line-height:1.7}
+.rw-sheet .rw-tbl th i{display:inline-block;min-width:1.5em;font-style:normal;color:var(--rw-acc)}
+.rw-sheet .rw-tbl p{margin:0}
+.rw-sheet .rw-pos{display:flex;flex-direction:column;gap:8px}
+.rw-sheet .rw-pos b{display:block}
+.rw-sheet .rw-pos small{display:block;color:var(--rw-sub);font-size:.88em}
+.rw-sheet .rw-none{color:var(--rw-sub);font-size:.92em}
+.rw-sheet .rw-blank td{height:2.4em}
+.rw-sheet .rw-tip{margin:0;font-size:.92em;color:var(--rw-sub)}
+.rw-sheet .rw-src{font-size:.82em;color:var(--rw-sub);border-top:1px solid var(--rw-line);padding-top:6px}
+@media (max-width:620px){.rw-sheet .rw-facts,.rw-sheet .rw-two{grid-template-columns:minmax(0,1fr)}.rw-sheet .rw-tbl th{width:36%}}
+#fdPrint .rw-sheet .rw-facts,#fdPrint .rw-sheet .rw-two,.tk-pdfbox .rw-sheet .rw-facts,.tk-pdfbox .rw-sheet .rw-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fdPrint .rw-sheet .rw-tbl th,.tk-pdfbox .rw-sheet .rw-tbl th{width:30%}
+/* ورقة الطالب تُكتب فيها باليد: خط أكبر وسطور أوسع في المطبوع */
+#fdPrint .rw-sheet.rw-s,.tk-pdfbox .rw-sheet.rw-s{font-size:14.5px;line-height:1.85;gap:13px}
+#fdPrint .rw-sheet.rw-s .rw-lines i,.tk-pdfbox .rw-sheet.rw-s .rw-lines i,#fdPrint .rw-sheet.rw-x .rw-lines i,.tk-pdfbox .rw-sheet.rw-x .rw-lines i{height:2.35em}
+#fdPrint .rw-ps .rw-box,#fdPrint .rw-ps .rw-tbl tr,.tk-pdfbox .rw-ps .rw-box{break-inside:avoid;page-break-inside:avoid}
+#fdPrint .rw-ps .rw-psh,.tk-pdfbox .rw-ps .rw-psh{margin-bottom:10px}
+html[data-model="2"] .rw-stage:fullscreen .rw-sheet,html[data-model="2"] .rw-stage.tk-pres-on .rw-sheet{font-size:clamp(17px,1.7vw,26px);max-width:1180px;margin-inline:auto}
+/* صفحة المراجع: القائمة العربية */
+html[data-model="2"] .refs-arh{font-size:16px;margin:18px 0 8px;color:var(--ink)}
+html[data-model="2"] .refs-l.refs-ar{font-family:inherit;text-align:right;font-size:14.5px;line-height:1.9}
+html[data-model="2"] .refs-l.refs-ar li{padding-left:0;padding-right:2em;text-indent:-2em}
 /* مولَّد آليًّا من أنماط index.html بالأداة m2/auto.py: لا يُعدَّل باليد. */
 html[data-model="2"] .nbp{color:#1E1B4B}
 html[data-model="2"] .nbp-h{color:#5B5880;background:linear-gradient(#34D399,#34D399) bottom/100% .7mm no-repeat}
@@ -9845,7 +9922,7 @@ body.dw-dragging,body.dw-dragging *{cursor:grabbing!important;user-select:none!i
     <tr><th>النشاط</th><td>فعل مضارع منسوب للمتعلم، ونوعه: فردي أو ثنائي أو جماعي، وطريقته ووسيلته وزمنه (د.إ ص ٣٥)</td><td>من كان يعمل أكثر: المعلم أم المتعلم؟ وما نصيب الستة عشر لا المتطوعين؟ (مادة ٥٥، البندان ١ و٤)</td></tr>
     <tr><th>غلق النشاط</th><td>تقييم سريع يتأكد من ناتج كل نشاط ويربطه بالمحور التالي (د.إ ص ٣٥)</td><td>ماذا فعلتَ بمن لم يتقن؟ وبمن أتقن قبل الجميع؟ (مادة ٥٥، بند ٢)</td></tr>
     <tr><th>أداة التقييم</th><td>أداة لكل نشاط، متنوعة وشاملة لمحاور الدرس (د.إ ص ٣٥–٣٦)</td><td>ما الدليل الذي جمعته من كل متعلم؟ وما الذي غيّره في حصتك القادمة؟ (مادة ٥٥، بند ٥)</td></tr>
-    <tr><th>القيمة ومظاهرها</th><td>تُستخرج في مكانها من نشاط أو موقف، ومظاهرها السلوكية بصياغة المصدر (د.إ ص ٣٥–٣٦)</td><td>هل استنتجها الطلبة من الموقف أم أُمليت عليهم؟</td></tr>
+    <tr><th>القيمة ومظاهرها</th><td>تُستخرج في مكانها من نشاط أو موقف (د.إ ص ٣٥–٣٦). القيمة كلمة أو كلمتان بصيغة المصدر، ومظهراها بفعل مضارع: للمتكلم على السبورة «ألبس الملابس النظيفة»، ويجوز الغائب في دفتر التحضير «يلبس الملابس النظيفة» (الحسينان، ٢٠٢٣، ص ٣٩٩–٤٠١)</td><td>هل استنتجها الطلبة من الموقف أم أُمليت عليهم؟ وهل كتبوا مظهريها بصيغة المتكلم؟</td></tr>
     <tr><th>التقويم النهائي وناتج التعلم</th><td>موضوعي ومقالي، يتناول المعرفي والوجداني والمهاري؛ والناتج بنصه (د.إ ص ٣٦)</td><td>هل تحقق الناتج الرسمي كاملًا؟ فالتكييف في العرض والإيقاع لا في النواتج (مادة ٢٥)</td></tr>
     <tr><th>الواجب والدرس القادم</th><td>سؤال من الكتاب أو تطبيق على موقف حياتي، والدرس القادم محددًا (د.إ ص ٣٦)</td><td>هل نُسّق التكليف مع الزملاء حتى لا تتراكم التكليفات في يوم واحد؟ (الميثاق: ثامنًا)</td></tr>
     <tr><th>في حصة القرآن الكريم</th><td>الأقسام الأربعة الثابتة بأزمنتها، وجدول المفردات والرسم العثماني وكلمات التدريب وحكم التجويد (د.ق ص ٥٣–٥٥)</td><td>هل سُمع كل متعلم؟ ومن أتقن الحفظ مبكرًا، إلى أي معيار من معايير الحفظ الخمسة انتقل؟</td></tr></tbody></table></div>
@@ -11032,7 +11109,7 @@ body.dw-dragging,body.dw-dragging *{cursor:grabbing!important;user-select:none!i
       <div><dt>الخاتمة</dt><dd data-a="التزام محدد لأسبوع يُعاد إليه ويُتأمل" data-b="«كونوا حلماء»"></dd></div>
     </dl>
   </div>
-  <p>ويوافقه دليل المعلم: القيمة تُستخرج «أثناء الدرس عن طريق نشاط»، و«لا تؤجل قيمة لآخر الدرس بل تستنتج في مكانها الصحيح»، ومظاهرها السلوكية تُكتب على اللوح «بصياغة المصدر» <cite>(د.إ ص ٣٥)</cite>.</p>
+  <p>ويوافقه دليل المعلم: القيمة تُستخرج «أثناء الدرس عن طريق نشاط»، و«لا تؤجل قيمة لآخر الدرس بل تستنتج في مكانها الصحيح»، ومظاهرها السلوكية تُسجَّل على السبورة <cite>(د.إ ص ٣٥–٣٦)</cite>؛ وصياغتها في «صياغة القيمة ومظهرها السلوكي» أدناه.</p>
   <figure class="flow flow-5" aria-label="دورة القيمة في درس الحذر من الغضب"><figcaption>دورة القيمة في درس «الحذر من الغضب» · التهذيب · الثامن <span class="tag sug">مقترح</span></figcaption><ol>
     <li><b>موقف</b><span>خسر فريقك المباراة بخطأ زميلك، والجميع ينظر إليك</span></li>
     <li><b>معضلة</b><span>هل كل غضب مذموم؟ ومتى يكون السكوت ضعفًا؟</span></li>
@@ -11040,6 +11117,13 @@ body.dw-dragging,body.dw-dragging *{cursor:grabbing!important;user-select:none!i
     <li><b>ممارسة</b><span>طريقة واحدة لمعالجة الغضب يلتزمها أسبوعًا</span></li>
     <li><b>تأمل</b><span>بعد أسبوع: متى نجحت؟ ومتى غلبني الغضب؟ وماذا أغيّر؟</span></li></ol></figure>
   <p>ومؤشرات الدرس التي تخدمها الدورة: «يتعرف على معنى الغضب وأقسامه» في المعضلة، و«يضرب أمثلة من سيرة الرسول الكريم والسلف الصالح» في القدوة، و«يبين كيفية معالجة الغضب» في الممارسة، يختار منها المتعلّم طريقة واحدة. والحديث المقترح لخطوة القدوة: «ليس الشديد بالصرعة، إنما الشديد الذي يملك نفسه عند الغضب» (متفق عليه)، «يُعرض في خطوة القدوة لا في أول الحصة، بعد أن يشعر المتعلّم بحاجته إليه».</p>
+  <h3 id="val-form">صياغة القيمة ومظهرها السلوكي</h3>
+  <p>نصّ دليل المعلم على أن المظاهر السلوكية «تكتب بصياغة المصدر» <cite>(د.إ ص ٣٦)</cite>؛ ونماذجه تكتبها في سير الدرس بالمصدر: «الحرص على أداء صلاة العيد شكرًا لله تعالى»، وفي خانة القيمة آخر الدفتر بالفعل المضارع للغائب: «يحرص على أداء صلاة العيد شكرًا لله تعالى» <cite>(د.إ ص ٤٢–٤٣)</cite>. والمعتمد في هذا الدليل وأدواته ما فصّله د. سالم يوسف الحسينان في «المعلم القيمي»: القيمة بصيغة المصدر، ومظهرها السلوكي بفعل مضارع يكتبه المتعلم بصيغة المتكلم؛ فهي «أبلغ في التعبير على الالتزام بالقيمة» <cite>(الحسينان، ٢٠٢٣، ص ٤٠٠)</cite>.</p>
+  <div class="dodont" data-dd='[["اكتب القيمة كلمة أو كلمتين بمدلول واضح محدد: «الصدق»، «بر الوالدين»","لا تجعل مصدرًا عامًّا مبهمًا قيمة: «الحرص»، «المبادرة»، «الاقتداء»"],["اختر قيمة واحدة مناسبة مباشرة لموضوع الدرس","لا تجمع قيمتين في خانة واحدة"],["اكتب المظهر على السبورة بفعل مضارع للمتكلم: «ألبس الملابس النظيفة»","لا تكتبه للمتعلم بصيغة الغائب «يلبس…» كأنه يتكلم عن غيره"],["اجعل كل مظهر في عبارة بفعل واحد","لا تجمع فعلين في عبارة: «ألبس الملابس النظيفة، وأتطيب عند الذهاب للمدرسة»"],["اكتفِ بمظهرين سلوكيين، تخفيفًا على المتعلمين","لا تسرد قائمة مظاهر طويلة على السبورة"],["خذ المظهر من أفواه المتعلمين، ثم صُغه بأسلوبك","لا تكتب المظهر جاهزًا ليُنقل"],["في دفتر تحضيرك يجوز الغائب لكونك معلمًا: «يلبس الملابس النظيفة»","لا تنقل صيغة الدفتر إلى السبورة كما هي"]]' data-src="(الحسينان، ٢٠٢٣، ص ٣٩٩–٤٠١)"></div>
+  <aside class="callout info"><b>متى تُستخرج؟</b> دليل المعلم: «تستخرج القيمة في المكان المناسب (التمهيد أو أحد محاور الدرس)» و«لا تؤجل قيمة لآخر الدرس» <cite>(د.إ ص ٣٥–٣٦)</cite>. والحسينان: «يكون استخراج القيمة بعد الانتهاء من مناقشة حقائق الدرس ومفاهيمه، وكتابتها على السبورة بلونٍ مميزٍ، واستنباطها من أفواه المتعلمين قدر الإمكان» <cite>(٢٠٢٣، ص ٤٠٠)</cite>. يتفق النصّان على أن القيمة تُستنبط من المتعلمين بسؤال أو نشاط ولا تُملى، ويختلفان في موضعها؛ فاعمل في الموضع بتوجيه موجّهك الفني.</aside>
+  <div class="tbl-wrap"><table class="tbl"><caption>أمثلة للقيم ومظاهرها السلوكية · يُختار لكل قيمة مظهران</caption><thead><tr><th>القيمة</th><th>من مظاهرها السلوكية</th></tr></thead><tbody>
+    <tr><th>العبادة</th><td>أنوي في عبادتي طاعة الله جل جلاله · أؤدي الصلاة في وقتها · أؤدي العبادة على أكمل وجه</td></tr><tr><th>العلم</th><td>أجالس العلماء · أشتري الكتب النافعة · أقرأ العلوم الدينية والدنيوية</td></tr><tr><th>العمل</th><td>أحترم العمل ولو كان بسيطًا · أسعى في طلب الرزق · أجتهد في عملي</td></tr><tr><th>الحلم</th><td>أضبط نفسي عند الغضب · أتقبل أعذار الآخرين · أقابل السيئة بالحسنة</td></tr><tr><th>الإخاء (الأخوة)</th><td>ألقي تحية الإسلام · أزور إخواني المسلمين · أقضي حاجة المحتاجين</td></tr><tr><th>النظافة</th><td>ألبس الثياب النظيفة · أتطيب عند الذهاب إلى المسجد · أرمي المخلفات في سلة المهملات</td></tr><tr><th>برّ الوالدين</th><td>أطيع أمي وأبي · أقبل رأسيهما كل يوم · أدعو لهما بالرحمة والمغفرة</td></tr><tr><th>كفالة اليتيم</th><td>أمسح على رأس اليتيم · أحض على مساعدة اليتيم · أبتعد عن أكل مال اليتيم</td></tr><tr><th>احترام الكبير</th><td>أبدأ بالسلام عليه إذا لقيته · أقف احترامًا للكبير إذا دخل عليَّ · أتحدث معه بأدبٍ واحترام</td></tr></tbody></table></div>
+  <p class="src">الأمثلة بنصها من: الحسينان (٢٠٢٣)، ص ٤٠٤–٤٠٥، والنقل بإذن المؤلف. ولصياغة قيمة درسك وفحصها: <a href="#tk/qima">أداة «القيمة ومظهرها السلوكي»</a>.</p>
   <h3>كيف تعرف أن القيمة تنمو؟</h3>
   <div class="stair" data-stairx='{"cap":"سلّم المجال الوجداني (كراثوول وبلوم وماسيا، ١٩٦٤)","s":[["يستقبل ويستجيب","ينتبه للقيمة ويشارك في نقاشها"],["يقدّر","يختارها ويدافع عنها بلغته"],["ينظّم","يرجّح بينها وبين قيمة أخرى عند التعارض"],["يتمثّل","تصير سلوكًا ثابتًا يُعرف به"]],"foot":"من الاستقبال إلى التمثّل"}'><p class="stair-cap"></p><div class="stair-steps"></div><div class="stair-out" aria-live="polite"></div><p class="src"></p></div>
   <div class="dodont" data-dd='[["لاحظ سلوكًا ظاهرًا: «أعاد ما وجده»","لا تحكم على نية: «أمين»"],["لاحظ في أكثر من موقف، ولكل الطلبة بالأداة نفسها","لا تبنِ حكمك على موقف واحد أو انطباع"],["اجعل الملاحظة تغذية راجعة وتقريرًا دوريًّا في الملف التراكمي (مادة ٤٦)","لا تحمّل درجة السلوك قيم المصفوفة القلبية"],["ارصد درجة السلوك بضوابطها وأداة معلنة","لا ترصد بغير أدوات التقويم المعتمدة؛ فهي مخالفة (ش ص ٢٩٧)"]]' data-src="(درجة السلوك بند واحد من ست درجات ضمن أعمال الفصل: ش ص ١١٦)"></div>
@@ -13218,6 +13302,20 @@ body.dw-dragging,body.dw-dragging *{cursor:grabbing!important;user-select:none!i
     <tr><th>مفتاح «الأسئلة غير المجابة»</th><td>الوقوف عند حدود العلم في الغيب</td><td>السابع · «الإيمان بالغيب»: ما الذي استأثر الله بعلمه؟</td></tr></tbody></table></div>
   <h3>الأخطاء الشائعة والضوابط الشرعية</h3>
   <div class="dodont" data-dd='[["اجعل الطالب يستخرج المفهوم من الأمثلة بنفسه","لا تحفّظ التعريف والأقسام ثم تنتقل"],["قف عند النص في الغيبيات: [الأنعام: ٥٩]","لا تجب عن «كيف؟» في الغيب بالظن والتخيّل"],["ردّ السؤال الجريء إلى الدليل في حدود المقرر، ودوّن ما زاد ليُبحث","لا تُسكت السؤال، ولا تفتح جدلًا لا ينتهي"],["حاور في أثر الإيمان: «كيف يغيّر الإيمان باليوم الآخر قرارات طالب في يومه؟»","لا تطرح ثبوت أركان الإيمان للمناظرة، ولا تستعمل مفتاح «وجهات النظر» في مسائل الإيمان"],["اكتفِ بما ورد به النص في وصف الغيب","لا ترسم الغيب ولا تفصّله بلا دليل"]]'></div>
+  <h3 id="aqida-dawabit">ضوابط عرض درس العقيدة</h3>
+  <p>يضع د. سالم يوسف الحسينان في «العقيدة الإسلامية داخل الفصول الدراسية» ثلاثة أسس لشرح درس العقيدة، وست خطوات لعرضه ومناقشته <cite>(الحسينان، ٢٠٢٥، ص ٨٥–٩٦)</cite>. وخلاصتها ثمانية ضوابط يحتكم إليها هذا الدليل وأدواته في كل نشاط حواري يمسّ مسائل الإيمان:</p>
+  <ol class="vsteps">
+    <li><b>النص أولًا</b><span>النصوص الشرعية مصدر تعلّم العقيدة وتكوين مفاهيمها: تُعرض الآيات والأحاديث، وتُقرأ وتُناقش، وتُستنبط الأحكام منها <cite>(ص ٨٦–٨٧)</cite>.</span></li>
+    <li><b>خاطب المتعلم بما يدركه</b><span>«فلا نخاطب الطفل الصغير بمنطق الكبير، ولا نعرض الموضوع العميق على من لا يمتلك أدوات ووسائل الفهم المناسبة لذلك»، ويُرتقى في الأدلة والشواهد مع طلبة المرحلة المتوسطة <cite>(ص ٨٩)</cite>. وفي الأثر عن علي رضي الله عنه: «حدثوا الناس بما يعرفون، أتحبون أن يُكذَّب الله ورسوله» <small>(أخرجه البخاري ١٢٧ موقوفًا)</small>.</span></li>
+    <li><b>أحسن الانتقاء</b><span>«فلا نلقي عليهم المسائل الصعبة، والقضايا الخلافية التي تشتت الفكر»، بل تُعرض أصول العقيدة «بأسلوب سهل بسيط» بالأدلة التي أوردها القرآن <cite>(ص ٩٠)</cite>.</span></li>
+    <li><b>ابتعد عن الجدل العقائدي والأسلوب الفلسفي</b><span>يُعرض الدرس «عرضًا سهلًا ميسرًا، كما عرضها القرآن الكريم، والسنة النبوية»، و«يتجنب في العموم التعرض لآراء وأفكار الفرق الضالة المنتسبة إلى الإسلام»؛ «فإنه إن تعلم الطالب الطريق الحق، والفكر الصائب أنكر ما سواه» <cite>(ص ٩٠)</cite>.</span></li>
+    <li><b>وجّه النظر إلى الكون</b><span>إبراز عظمة الله تعالى في الكون بالآيات والأحاديث، وبالصور والأفلام العلمية عن الكون وعجائب خلق الإنسان؛ ففيها «مداخل جيدة لموضوعات التوحيد» <cite>(ص ٩١)</cite>.</span></li>
+    <li><b>اسلك منهج القرآن</b><span>مخاطبة الوجدان واستثارة الفطرة، ومخاطبة العقل بأدلة الخلق والعناية، والرد على الشبهة المنتشرة بين الطلبة «بالأسلوب المناسب» مع مراعاة الفئة العمرية <cite>(ص ٩١–٩٥)</cite>.</span></li>
+    <li><b>اربط العقيدة بالعمل</b><span>«لا بدَّ للعقيدة السَّليمة الصَّحيحة من أن تُترجم إلى أعمال تدلُّ على ما ثبت في القلب» <cite>(ص ٩٥)</cite>.</span></li>
+    <li><b>تخيّر الأسلوب</b><span>الحوار والمناقشة، والقصة، وضرب الأمثال، وأساليب تدريس المفاهيم، والخرائط المفاهيمية؛ و«أسلوب اللعب قد يلجأ إليه في حالات معينة، ولا يصلح تعميمه لدرس العقيدة» <cite>(ص ٩٦)</cite>.</span></li>
+  </ol>
+  <aside class="callout info"><b>للموهوب خاصة <span class="tag enr">إثراء</span>:</b> حاجته إلى العمق تُشبَع بالاستدلال القرآني نفسه لا بالجدل: يصنّف أدلة الدرس (نقلي، عقلي، مشاهدة)، ويحلّل طريقة القرآن في جواب المعترض كما في [الطور: ٣٥–٣٦] و[يس: ٧٨–٧٩]، ويبحث في آية كونية ثم يعرضها. وسؤاله الذي يخرج عن الدرس مكانه «صندوق الأسئلة الكبرى»، لا مناظرة أمام الصف.</aside>
+  <p class="src">أثر هذه الضوابط في الأدوات: في <a href="#tk/probe">عجلة الأسئلة السابرة</a> تتحول عدسة «وجهات النظر» في درس العقيدة إلى «أثر الإيمان»، وفي <a href="#plan">مخطط حصتي</a> تُعطَّل العدسة نفسها ويظهر تنبيه العرض، والألعاب في درس العقيدة للمراجعة في آخر الحصة لا لبناء المفهوم. والنقل بإذن المؤلف.</p>
   <h3>مفاهيم خاطئة عند المتعلمين وكيف تُعالج <span class="tag enr">إثراء</span></h3>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>التصور الخاطئ</th><th>من أين يأتي</th><th>العلاج في الحصة</th></tr></thead><tbody>
     <tr><th>معرفة أشراط الساعة تحدد موعدها</th><td>خلط العلامة بالموعد، ومقاطع تربط الأحداث الجارية بالساعة</td><td>«كنت أظن… والآن أظن…» بعد قواعد التعامل مع الأشراط في الكتاب، و[الأعراف: ١٨٧]</td></tr>
@@ -13275,6 +13373,14 @@ body.dw-dragging,body.dw-dragging *{cursor:grabbing!important;user-select:none!i
     <div class="mini"><b>عبر التخصصات</b><p>في «صلاة البردين» (التاسع): بمَ تفسّر العلوم أثر الاستيقاظ المبكر في الصحة، وبمَ يوجّهنا الحديث في الفجر والعصر؟</p></div>
     <div class="mini"><b>ملف أساليب النبي ﷺ في التعليم</b><p>يتتبع في كل حديث الأسلوب النبوي (سؤال، تشبيه، تدرّج، تكرار) ويجمعه في ملف سنوي، توسيعًا لممارسة السادس «يبين أساليب النبي ﷺ في التعليم»</p></div>
   </div>
+  <h3 id="rawi-tarjama">ترجمة الراوي: عشرة عناصر تُحضَّر، وموقف واحد يُروى</h3>
+  <p>يطلب الحسينان أن تُقدَّم ترجمة الصحابي راوي الحديث «بصيغة سهلة، وأسلوب قصصي جذاب»، تحت عشرة عناصر <cite>(الحسينان، ٢٠٢٤، ص ١٤٥)</cite>:</p>
+  <div class="grid3">
+    <div class="mini"><b>من هو؟</b><p>١. اسم الصحابي · ٢. كنيته ولقبه، والفرق بين الكنية واللقب إن وجد · ٣. الاسم المشهور به، وسبب ذلك إن وجد</p></div>
+    <div class="mini"><b>سيرته</b><p>٤. سنة إسلامه · ٥. قصة إسلامه إن وجدت · ٦. فضائله · ٧. أبرز مواقفه مع النبي ﷺ · ٨. سنة وفاته</p></div>
+    <div class="mini"><b>الاقتداء</b><p>٩. مواطن الاقتداء به، وأبرز القيم المستنبطة من سيرته · ١٠. كيفية الاقتداء به في واقعنا المعاصر</p></div>
+  </div>
+  <p>العناصر العشرة خريطة تحضيرك أنت؛ وما يُروى للصف منها موقف واحد يقرّب الصحابي، ثم العنصران الأخيران: فيمَ نقتدي به؟ وكيف نقتدي به اليوم؟ وفي الكتاب ست تراجم نموذجية: أبو هريرة، وعبد الله بن عباس، وأنس بن مالك، وعائشة، وأم سلمة، وأسماء بنت يزيد رضي الله عنهم <cite>(ص ١٤٨–١٧١)</cite>. تجدها في أداة <a href="#tk/rawi">«بطاقة الراوي»</a>: بطاقة للمعلم بالعناصر العشرة، وبطاقة للطالب بموقف واحد وسؤال للتفكير، ونموذج «خبير اليوم» يبحث به الطالب عن أي راوٍ. والنقل بإذن المؤلف.</p>
   <h3>الاستراتيجية المناسبة</h3>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>الاستراتيجية</th><th>متى</th><th>مثال من المنهج</th></tr></thead><tbody>
     <tr><th>بطاقة تحليل الحديث</th><td>كل درس حديث، في ثنائيات</td><td>السادس · «آداب الطريق»</td></tr>
@@ -17136,6 +17242,8 @@ const FD_DO=[
  {id:'project',c:'other',t:'مشروع متقن لم يُعمل في الحصص',st:['لا تمنحه الدرجة لجمال الملف، ولا ترفضه أمام زملائه.','اطلب منه شرح مراحل عمله ومناقشة محتواه.','قوّم ما يثبت أنه أنجزه، واستعن بسجل الإشراف في الحصص.'],say:'«حدّثني عن أصعب مرحلة في مشروعك، وكيف تجاوزتها.»',no:'الحكم على المنتج دون مناقشة صاحبه.',ps:['pr3','pr2'],sec:'p7-s8'},
  {id:'parent',c:'other',t:'ولي أمر يسأل: كيف ابني؟',st:['أجب عن أربعة أسئلة: أين يقف؟ بماذا يتميّز؟ ما الخطوة التالية؟ ما دوري في البيت؟','أحضر سجل الدرجات وعملين من أعماله.','تواصل عبر القناة المعتمدة، لا من هاتفك الشخصي.'],say:'«هذا ما يتقنه، وهذه خطوته التالية، وهذا ما يمكنك فعله في البيت.»',no:'«ممتاز ما شاء الله» بلا دليل، أو وعد بترشيح أو درجة.',ps:['fm1','fm2','fm3'],sec:'p12-s4'}];
 const FD_REFS=["Anderson, L. W., &amp; Krathwohl, D. R. (Eds.). (2001). <i>A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives</i>. Longman.", "Baddeley, A. (1992). Working memory. <i>Science, 255</i>(5044), 556–559.", "Black, P., &amp; Wiliam, D. (1998). Assessment and classroom learning. <i>Assessment in Education, 5</i>(1), 7–74.", "Bloom, B. S. (Ed.). (1956). <i>Taxonomy of educational objectives: Handbook I, cognitive domain</i>. David McKay.", "Bower, G. H. (1970). Analysis of a mnemonic device. <i>American Scientist, 58</i>(5), 496–510.", "Bradbury, N. A. (2016). Attention span during lectures: 8 seconds, 10 minutes, or more? <i>Advances in Physiology Education, 40</i>(4), 509–513.", "Brown, T. (2008). Design thinking. <i>Harvard Business Review, 86</i>(6), 84–92.", "Brown, T. (2009). <i>Change by design</i>. HarperBusiness.", "Bruer, J. T. (1997). Education and the brain: A bridge too far. <i>Educational Researcher, 26</i>(8), 4–16.", "Caine, R. N., &amp; Caine, G. (1991). <i>Making connections: Teaching and the human brain</i>. ASCD.", "Caine, R. N., Caine, G., McClintic, C., &amp; Klimek, K. (2005). <i>12 brain/mind learning principles in action</i>. Corwin.", "CAST. (2018). <i>Universal Design for Learning guidelines version 2.2</i>. CAST.", "CAST. (2024). <i>Universal Design for Learning guidelines version 3.0</i>. CAST.", "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <i>Psychological Bulletin, 132</i>(3), 354–380.", "Clark, J. M., &amp; Paivio, A. (1991). Dual coding theory and education. <i>Educational Psychology Review, 3</i>(3), 149–210.", "Cowan, N. (2001). The magical number 4 in short-term memory. <i>Behavioral and Brain Sciences, 24</i>(1), 87–114.", "Craig, S. D., &amp; Schroeder, N. L. (2017). Reconsidering the voice effect when learning from a virtual human. <i>Computers &amp; Education, 114</i>, 193–205.", "Creswell, J. W., &amp; Creswell, J. D. (2018). <i>Research design: Qualitative, quantitative, and mixed methods approaches</i> (5th ed.). SAGE.", "Darling-Hammond, L., Hyler, M. E., &amp; Gardner, M. (2017). <i>Effective teacher professional development</i>. Learning Policy Institute.", "Dekker, S., Lee, N. C., Howard-Jones, P., &amp; Jolles, J. (2012). Neuromyths in education: Prevalence and predictors of misconceptions among teachers. <i>Frontiers in Psychology, 3</i>, 429.", "Gagné, R. M. (1965). <i>The conditions of learning</i>. Holt, Rinehart &amp; Winston.", "Gagné, R. M., Briggs, L. J., &amp; Wager, W. W. (1992). <i>Principles of instructional design</i> (4th ed.). Harcourt Brace Jovanovich.", "Guskey, T. R. (2000). <i>Evaluating professional development</i>. Corwin.", "Hattie, J. (2009). <i>Visible learning</i>. Routledge.", "Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <i>Review of Educational Research, 77</i>(1), 81–112.", "IDEO. (2012). <i>Design thinking for educators</i> (2nd ed.). IDEO.", "Jensen, E. (2005). <i>Teaching with the brain in mind</i> (2nd ed.). ASCD.", "Jensen, E. (2008). <i>Brain-based learning: The new paradigm of teaching</i> (2nd ed.). Corwin.", "Kalyuga, S., Ayres, P., Chandler, P., &amp; Sweller, J. (2003). The expertise reversal effect. <i>Educational Psychologist, 38</i>(1), 23–31.", "Kemmis, S., McTaggart, R., &amp; Nixon, R. (2014). <i>The action research planner</i>. Springer.", "Kirkpatrick, D. L. (1959). Techniques for evaluating training programs. <i>Journal of the American Society of Training Directors, 13</i>(11), 3–9.", "Kirkpatrick, D. L. (1994). <i>Evaluating training programs: The four levels</i>. Berrett-Koehler.", "Kirkpatrick, J. D., &amp; Kirkpatrick, W. K. (2016). <i>Kirkpatrick's four levels of training evaluation</i>. ATD Press.", "Koffka, K. (1935). <i>Principles of Gestalt psychology</i>. Harcourt, Brace.", "Köhler, W. (1929). <i>Gestalt psychology</i>. Liveright.", "Kraft, M. A. (2020). Interpreting effect sizes of education interventions. <i>Educational Researcher, 49</i>(4), 241–253.", "Krathwohl, D. R. (2002). A revision of Bloom's taxonomy: An overview. <i>Theory Into Practice, 41</i>(4), 212–218.", "Mayer, R. E. (2001). <i>Multimedia learning</i>. Cambridge University Press.", "Mayer, R. E. (2009). <i>Multimedia learning</i> (2nd ed.). Cambridge University Press.", "Mayer, R. E. (Ed.). (2014). <i>The Cambridge handbook of multimedia learning</i> (2nd ed.). Cambridge University Press.", "Merrill, M. D. (2002). First principles of instruction. <i>Educational Technology Research and Development, 50</i>(3), 43–59.", "Merrill, M. D. (2013). <i>First principles of instruction</i>. Pfeiffer.", "Meyer, A., Rose, D. H., &amp; Gordon, D. (2014). <i>Universal Design for Learning: Theory and practice</i>. CAST Professional Publishing.", "Miller, G. A. (1956). The magical number seven, plus or minus two. <i>Psychological Review, 63</i>(2), 81–97.", "Molenda, M. (2003). In search of the elusive ADDIE model. <i>Performance Improvement, 42</i>(5), 34–36.", "OECD. (2007). <i>Understanding the brain: The birth of a learning science</i>. OECD Publishing.", "Paivio, A. (1971). <i>Imagery and verbal processes</i>. Holt, Rinehart &amp; Winston.", "Paivio, A. (1986). <i>Mental representations: A dual coding approach</i>. Oxford University Press.", "Palmer, S. E. (1992). Common region: A new principle of perceptual grouping. <i>Cognitive Psychology, 24</i>(3), 436–447.", "Pashler, H., McDaniel, M., Rohrer, D., &amp; Bjork, R. (2008). Learning styles: Concepts and evidence. <i>Psychological Science in the Public Interest, 9</i>(3), 105–119.", "Reis, S. M. (1998). <i>Work left undone: Choices and compromises of talented females</i>. Creative Learning Press.", "Renzulli, J. S., &amp; Reis, S. M. (2014). <i>The schoolwide enrichment model</i> (3rd ed.). Prufrock Press.", "Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning. <i>Psychological Science, 17</i>(3), 249–255.", "Rose, D. H., &amp; Meyer, A. (2002). <i>Teaching every student in the digital age: Universal Design for Learning</i>. ASCD.", "Rubin, E. (1921). <i>Visuell wahrgenommene Figuren</i>. Gyldendalske Boghandel.", "Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., &amp; Macnamara, B. N. (2018). To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. <i>Psychological Science, 29</i>(4), 549–571.", "Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <i>Cognitive Science, 12</i>(2), 257–285.", "Sweller, J., Ayres, P., &amp; Kalyuga, S. (2011). <i>Cognitive load theory</i>. Springer.", "Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive architecture and instructional design. <i>Educational Psychology Review, 10</i>(3), 251–296.", "Tomlinson, C. A. (2014). <i>The differentiated classroom: Responding to the needs of all learners</i> (2nd ed.). ASCD.", "Wertheimer, M. (1923). Untersuchungen zur Lehre von der Gestalt II. <i>Psychologische Forschung, 4</i>, 301–350.", "Wiggins, G., &amp; McTighe, J. (1998). <i>Understanding by design</i>. ASCD.", "Williams, R. (2015). <i>The non-designer's design book</i> (4th ed.). Peachpit.", "Winkler, D., &amp; Voight, A. (2016). Giftedness and overexcitability: Investigating the relationship using meta-analysis. <i>Gifted Child Quarterly, 60</i>(4), 243–257."];
+/* v136: المراجع العربية المُحال إليها في أقسام الصفحة وأدواتها (APA 7)، مرتبة بالسنة للمؤلف الواحد */
+const FD_REFS_AR=["الحسينان، سالم يوسف. (٢٠٢٠). <i>استراتيجية مقترحة لتطوير تربية الموهوبين ورعايتهم بدولة الكويت في ضوء متطلبات التنمية المستدامة</i> [رسالة دكتوراه غير منشورة]. كلية الدراسات العليا للتربية، جامعة القاهرة.","الحسينان، سالم يوسف. (٢٠٢٣). <i>المعلم القيمي من النظرية إلى التطبيق</i>. الجمعية الكويتية لتعزيز القيم.","الحسينان، سالم يوسف. (٢٠٢٤). <i>الحديث النبوي داخل الفصول الدراسية</i>. دار إيلاف الدولية للنشر والتوزيع.","الحسينان، سالم يوسف. (٢٠٢٥). <i>العقيدة الإسلامية داخل الفصول الدراسية</i>. دار إيلاف الدولية للنشر والتوزيع."];
 const FD_MRL=['نادرًا','أحيانًا','غالبًا','دائمًا'];
 const FD_P=Object.fromEntries(FD_POSTS.map(p=>[p.id,p]));
 const FD_TAGS=[['القرآن',/القرآن|قرآن|تلاوة|التلاوة|تجويد|التجويد|الحفظ|تسميع|التسميع|مصحف|المصحف|سورة|التدبر|تدبّر|التدبّر/g],
@@ -17401,7 +17509,7 @@ function fdAboutHTML(){const url='https://claude.ai/artifact/GTN8TtNPpFEXtWdSrj6
   <h2 class="a9-h3">كيف تستشهد بها</h2><p class="about-cite" dir="rtl">العتيبي، مبارك علي. (٢٠٢٦). <i>دليل المعلم الألمعي: أداة تطبيقية لمعلمي التربية الإسلامية والقرآن الكريم للموهوبين</i> [أداة رقمية]. <bdi>${esc(url)}</bdi></p>
   <div class="about-acts"><a class="btn sm" href="#refs">المراجع (APA)</a>${FD_FORM?`<a class="btn accent sm" href="${FD_FORM}">إرسال ملاحظة</a>`:''}</div>
   </article>`}
-function fdRefsHTML(){return `<article class="about refs"><h2>المراجع</h2><p class="about-lead">المراجع النظرية التي تستند إليها بطاقات الأداة وأقسام الدليل، بنظام APA (الطبعة السابعة)، مرتبة هجائيًا.</p><ol class="refs-l" dir="ltr" lang="en">${FD_REFS.map(r=>`<li>${r}</li>`).join('')}</ol><p class="hint">الإحالات داخل البطاقات بصيغة (المؤلف، السنة) تقابل هذه القائمة.</p><a class="btn sm" href="#about">عن الدليل</a></article>`}
+function fdRefsHTML(){return `<article class="about refs"><h2>المراجع</h2><p class="about-lead">المراجع النظرية التي تستند إليها بطاقات الأداة وأقسام الدليل، بنظام APA (الطبعة السابعة)، مرتبة هجائيًا.</p><ol class="refs-l" dir="ltr" lang="en">${FD_REFS.map(r=>`<li>${r}</li>`).join('')}</ol><h3 class="refs-arh">المراجع العربية</h3><ol class="refs-l refs-ar" dir="rtl" lang="ar">${FD_REFS_AR.map(r=>`<li>${r}</li>`).join('')}</ol><p class="hint">الإحالات داخل البطاقات والأقسام بصيغة (المؤلف، السنة) تقابل هاتين القائمتين. ومراجع الأجزاء المحمّلة عند الطلب في آخر كل جزء.</p><a class="btn sm" href="#about">عن الدليل</a></article>`}
 const FD_SV=[['acc','الدقة العلمية والشرعية'],['use','الفائدة التطبيقية للمعلم'],['clr','الوضوح وسهولة الاستخدام'],['gift','مناسبة المحتوى لتعليم الموهوبين'],['vis','التصميم البصري']];
 function fdSurvey(){fdOpenSheet('استبانة المحكّمين',`<p class="hint">شكرًا لوقتك. الاستبانة دقيقتان إلى ثلاث، والاسم اختياري.</p><div class="sv">
   <label>الاسم (اختياري)<input id="svN" maxlength="80" class="fd-note-in"></label>
@@ -17438,7 +17546,7 @@ function fdPlanHTML(){const g=fdGr();let key=fdPlanKey;if(!key){const w=Math.max
     <header class="plan-h"><b>${esc(L[2])}</b><span>الصف ${FD_GRN[gi]} · ${esc(L[0])} · ${esc(L[1])} · الأسبوع ${FD_WK[wi]}</span></header>
     ${(()=>{const lid=lsIdOf(key);return lid&&LS_BUILT.has(lid)?`<div class="plan-ls"><b>لهذه الحصة صفحة درس جاهزة</b><span>مراحلها وشاشاتها الذكية وأسئلتها بإجاباتها، ومنها تنقل التحضير إلى هذه الحقول بضغطة.</span><a class="btn" href="#bag/lesson/${lid}">افتح صفحة الدرس</a></div>`:""})()}<section><h2 class="a9-h3">١. الناتج المقرر</h2><p class="plan-tip">انقله بنصه من دليل المعلم، وأضف ناتج ارتقاء أعلى بدرجة أو درجتين.</p><textarea data-plf="out" rows="2">${v('out')}</textarea></section>
     <section><h2 class="a9-h3">٢. السؤال الأساسي</h2><p class="plan-tip">سؤال لا يُجاب من سطر في الكتاب، ويعود إليه الطلبة في الإغلاق.</p><textarea data-plf="q" rows="2">${v('q')}</textarea></section>
-    <section class="plan-2"><div><h2 class="a9-h3">٣. المدخل</h2><select data-plo="open">${opt(FD_OPEN,sv.open||'المعضلة')}</select><textarea data-plf="openTx" rows="2" placeholder="اكتب المثير هنا">${v('openTx')}</textarea></div>
+    <section class="plan-2"><div><h2 class="a9-h3">٣. المدخل</h2><select data-plo="open">${opt(FD_OPEN,sv.open||(noPersp?'الصورة بلا تعليق':'المعضلة'))}</select><textarea data-plf="openTx" rows="2" placeholder="اكتب المثير هنا">${v('openTx')}</textarea>${noPersp?'<p class="plan-tip">درس عقيدة: اعرضه سهلًا كما عرضه القرآن. ابدأ بآية أو مشهد من الكون، واجعل المعضلة في أثر الإيمان في السلوك لا في أركانه. <a href="#p8-s2">ضوابط العرض</a></p>':''}</div>
       <div><h2 class="a9-h3">٤. عدسة العمق</h2><select data-plo="lens">${opt(FD_LENS,lens[0])}</select><p class="plan-lens">${esc(lens[1])}</p></div></section>
     <section class="plan-2"><div><h2 class="a9-h3">٥. المهمة الأساسية</h2><textarea data-plf="task" rows="3" placeholder="ما يتقنه الجميع">${v('task')}</textarea></div>
       <div><h2 class="a9-h3">٦. مهمة الارتقاء</h2><textarea data-plf="up" rows="3" placeholder="أعمق على الناتج نفسه، لا أكثر">${v('up')}</textarea></div></section>
@@ -17446,7 +17554,8 @@ function fdPlanHTML(){const g=fdGr();let key=fdPlanKey;if(!key){const w=Math.max
     <details class="plan-off no-print"${['std','ind','val','meth','res','hw','aids'].some(k=>sv[k])?' open':''}><summary>حقول قالب التحضير الرسمي (اختياري)</summary>
       <label class="plan-pick">المعيار<textarea data-plf="std" rows="2" placeholder="بنصه من دليل المعلم">${v('std')}</textarea></label>
       <label class="plan-pick">مؤشرات الأداء<textarea data-plf="ind" rows="3" placeholder="كل مؤشر في سطر، بنصه من دليل المعلم">${v('ind')}</textarea></label>
-      <label class="plan-pick">القيمة ومظاهرها السلوكية<textarea data-plf="val" rows="2">${v('val')}</textarea></label>
+      <label class="plan-pick">القيمة ومظاهرها السلوكية<textarea data-plf="val" rows="3" placeholder="القيمة: كلمة أو كلمتان بصيغة المصدر. ومظهران بفعل مضارع.">${v('val')}</textarea></label>
+      <a class="btn sm plan-qm" href="#tk/qima/p/${key}">صُغ القيمة ومظهرَيها بالقواعد</a>
       <label class="plan-pick">طرق التدريس<textarea data-plf="meth" rows="2" placeholder="مثل: الحوار والمناقشة، التعلم التعاوني">${v('meth')}</textarea></label>
       ${isQ?`<label class="plan-pick">الوسائل المعينة<textarea data-plf="aids" rows="2">${v('aids')}</textarea></label>`:''}
       <label class="plan-pick">المصادر وبيئة التعلم<textarea data-plf="res" rows="2" placeholder="الكتاب المدرسي">${v('res')}</textarea></label>
@@ -17595,15 +17704,15 @@ function tpTable(grid,rows,CW){const tot=grid.reduce((a,b)=>a+b,0);const g=grid.
     x+='</w:tr>'});
   return x+'</w:tbl>'}
 /* حقول «مخطط حصتي» كما يراها المعلم، بالقيم الافتراضية نفسها التي تعرضها الصفحة */
-function tpF(sv,memo){const t=k=>String(sv[k]||'').trim();const lines=k=>t(k).split('\n').map(x=>x.trim()).filter(Boolean);
+function tpF(sv,memo,aq){const t=k=>String(sv[k]||'').trim();const lines=k=>t(k).split('\n').map(x=>x.trim()).filter(Boolean);
   const lens=FD_LENS.find(x=>x[0]===(sv.lens||'القواعد'))||FD_LENS[1];
   return {std:lines('std'),ind:lines('ind'),out:lines('out'),q:t('q'),task:t('task'),up:t('up'),val:lines('val'),meth:lines('meth'),res:lines('res'),hw:lines('hw'),aids:lines('aids'),
-    open:(sv.open||'المعضلة')+(t('openTx')?': '+t('openTx'):''),lens:lens[0]+': '+lens[1],exit:sv.exit||(memo?'التسميع الثنائي':'تذكرة ٣–٢–١'),exitL:lines('exitTx')}}
+    open:(sv.open||(aq?'الصورة بلا تعليق':'المعضلة'))+(t('openTx')?': '+t('openTx'):''),lens:lens[0]+': '+lens[1],exit:sv.exit||(memo?'التسميع الثنائي':'تذكرة ٣–٢–١'),exitL:lines('exitTx')}}
 const tpNum=(t,i)=>/^[٠-٩0-9]/.test(t)?t:ar(i+1)+'- '+t;
 /* مؤشر المحور k: الأول والثاني والثالث كلٌّ في صفه، وما زاد على ثلاثة يذهب إلى الصف الرابع */
 const tpInd=(F,k)=>{const a=k<3?(F.ind[k]!=null?[tpNum(F.ind[k],k)]:[]):F.ind.slice(3).map((t,j)=>tpNum(t,3+j));return a.length?a:[ar(k+1)+'- ']};
 const tpOr=(a,dflt)=>a&&a.length?a:dflt;
-function tpIslamic(L,sv,gi,nextL){const tm=FD_TIME_I;const F=tpF(sv,false);const I=k=>[[{l:'مؤشرات الأداء:'}],...tpInd(F,k)];
+function tpIslamic(L,sv,gi,nextL){const tm=FD_TIME_I;const F=tpF(sv,false,L[1]==='العقيدة');const I=k=>[[{l:'مؤشرات الأداء:'}],...tpInd(F,k)];
   const rows=[
     {h:380,kn:1,c:[{p:['اليوم'],f:'hd'},{p:['التاريخ: الهجري / الميلادي'],f:'hd',s:2},{p:['رقم الوحدة'],f:'hd',s:2},{p:['المجال'],f:'hd',s:2},{p:['رقم وعنوان الدرس'],f:'hd',s:2},{p:['الصف'],f:'hd'},{p:['الحصة'],f:'hd'}]},
     {h:560,c:[{p:[''],ctr:1},{p:[''],s:2,ctr:1},{p:[''],s:2,ctr:1},{p:[L[1]],s:2,ctr:1},{p:[L[2]],s:2,ctr:1,b:1},{p:[FD_GRN[gi]],ctr:1},{p:[''],ctr:1}]},
@@ -20041,6 +20150,8 @@ const TK_T=[
  ['plan',0,0,0,'#plan','b'],
  ['subs','مذكرة البديل وحصة الانتظار','ai-hand','صفحة تتركها للزميل البديل: أين وقفتم وما المطلوب ومكان المواد، ومعها أنشطة من ١٠ إلى ١٥ دقيقة بلا تحضير لحصص الانتظار','#tk/subs','b',2],
  ['xw','صانع ألغاز المصطلحات','ai-type','من مفردات درسك: كلمات متقاطعة، أو بحث عن الكلمات، أو صل الكلمة بمعناها، للطباعة ومعها الحل','#tk/xw','b',2],
+ ['qima','القيمة ومظهرها السلوكي','ai-sprout','صُغ قيمة الدرس ومظهريها كما تُكتب على السبورة: القيمة بصيغة المصدر، والمظهر بفعل مضارع للمتكلم، مع فحص فوري وأمثلة جاهزة، وتعيدها إلى مخطط حصتك','#tk/qima','b',2],
+ ['rawi','بطاقة الراوي','ai-card','ترجمة راوي الحديث بالعناصر العشرة: بطاقة لتحضيرك، وبطاقة للطالب بموقف واحد وسؤال للتفكير، ونموذج «خبير اليوم» للبحث؛ تُعرض وتُطبع وتُنزَّل PDF','#tk/rawi','b',2],
  ['radio','مُعدّ الإذاعة المدرسية','ai-wave','فقرات الإذاعة من دروس الأسبوع: آية، وحديث من الصحيحين بمصدره ودرجته، وكلمة وقيمة وسؤال مسابقة ودعاء، توزّعها على طلابك وتطبعها','#tk/radio','b',2],
  ['quiz','الاختبار القصير','ai-check2','على ضوابط التوجيه: حفظ الحديث وفهمه في ورقتين (٩ + ١١ = ٢٠)، بنموذجين (أ) و(ب) ومفتاح، وتنزيل PDF','#tk/quiz','b',1],
  ['final','الاختبار النهائي','ai-scroll','امتحان نهاية الفصل على «الميزان في إعداد الامتحان»: سؤال لكل مجال في صفحة، مع نموذج الإجابة وجدول المواصفات، وتنزيل PDF','#tk/final','b',2],
@@ -21097,7 +21208,10 @@ TK_PAGES.report={render(M){const {P,C}=rpS();rpLoad();
    عدسات العمق والتعقيد السبع (FD_LENS) أو مستويات بلوم الستة، على موضوع الدرس، ومعها أسئلة الدرس نفسه بالمستوى المناسب. */
 let prSpinning=false,prPick=null,prAI={},prThink=null,prSel=null;
 function prS(){const P=TK.pr=TK.pr||{};if(!FD_PLANS[P.g])P.g=tkGrades()[0]||8;if(!['k','b'].includes(P.mode))P.mode='k';const ids=Object.keys(lsCatOf(P.g)||{});if(!ids.includes(P.id))P.id=tkPeriods(P.g,tkWeek())[0]||ids[0]||'';P.rot=+P.rot||0;return P}
-const prSet=()=>TK.pr.mode==='b'?TK_BLOOM:TK_LENS;
+/* v136: في درس العقيدة تحلّ عدسة «أثر الإيمان» محل «وجهات النظر» (ضوابط عرض درس العقيدة: الحسينان، ٢٠٢٥، ص ٨٨–٩٦) */
+const TK_LENS_AQ=TK_LENS.map(x=>x.n==='وجهات النظر'?{n:'أثر الإيمان',c:x.c,lv:['تطبيق','تقويم'],note:'تحلّ محل «وجهات النظر» في درس العقيدة',q:['كيف يغيّر «{T}» قرارًا تتخذه اليوم في بيتك أو مدرستك؟','ما العمل الذي يدل على أن «{T}» استقر في القلب؟','ما الآية في الدرس أو المشهد في الكون الذي يزيدك يقينًا بـ«{T}»؟ ولماذا؟']}:x);
+const prCreed=()=>{try{return (tkLesson(TK.pr.id)||{}).dom==='العقيدة'}catch(e){return false}};
+const prSet=()=>TK.pr.mode==='b'?TK_BLOOM:(prCreed()?TK_LENS_AQ:TK_LENS);
 const prTopic=id=>{const L=tkLesson(id);return L?L.title.replace(/\s*\([^()]*من[^()]*\)\s*$/,'').split(' · ')[0].trim():'موضوع الدرس'};
 const prQ=(s,T)=>esc(s).replace(/\{T\}/g,esc(T));
 function prWheel(){const P=TK.pr,S=prSet(),N=S.length,R=150,cx=160,cy=160;const seg=(i)=>{const a0=(i/N)*2*Math.PI-Math.PI/2,a1=((i+1)/N)*2*Math.PI-Math.PI/2;const x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);return `M${cx} ${cy}L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z`};
@@ -21118,7 +21232,7 @@ TK_PAGES.probe={render(M){const dl=tkTakeLesson();if(dl){const P0=TK.pr=TK.pr||{
   const opts=[...cur.map(id=>[id,'هذا الأسبوع · '+tkLesson(id).title]),...ids.filter(id=>!cur.includes(id)).map(id=>[id,'الأسبوع '+FD_WK[C[id][4]-1]+' · '+tkLesson(id).title])];
   M.innerHTML=`<div class="tk-bar"><label class="tk-lb">الصف${tkSel('prg',tkGradeOpts(),g)}</label><label class="tk-lb tk-grow">الدرس${tkSel('prid',opts,P.id)}</label><div class="tk-lb">العجلة${tkSeg('prmode',[['k','عدسات العمق والتعقيد'],['b','مستويات بلوم']],P.mode)}</div></div>
    <div class="tk-stage pr-stage" id="prStage"><div class="tk-stbar"><b class="kit-sttl">${esc(prTopic(P.id))}</b><div class="tk-stb"><button class="tk-ib" data-tk="pres" title="اعرض على الشاشة">${tkI('full')}</button></div></div><div class="pr-grid">${prWheel()}<div id="prCard">${prCard(prD())}</div></div></div>
-   <p class="tk-tip">العدسات السبع نفسها في «مخطط حصتي»، وسؤالها الأول منه. و«وجهات النظر» في السيرة والثقافة والمواقف، لا في مسائل الإيمان. والأسئلة المقترحة آليًا تُراجع قبل طرحها.</p>`},
+   <p class="tk-tip">العدسات السبع نفسها في «مخطط حصتي»، وسؤالها الأول منه. و«وجهات النظر» في السيرة والثقافة والمواقف، لا في مسائل الإيمان؛ ولذلك تحلّ محلها في درس العقيدة عدسة «أثر الإيمان». والأسئلة المقترحة آليًا تُراجع قبل طرحها.</p>`},
  leave(){clearInterval(prThink);prSpinning=false},
  act(a,t){const P=TK.pr;
   if(a==='prmode'){P.mode=t.dataset.v;prSel=null;P.rot=0;tkSave();tkRe();return}
@@ -21136,7 +21250,7 @@ TK_PAGES.probe={render(M){const dl=tkTakeLesson();if(dl){const P0=TK.pr=TK.pr||{
 async function prSuggest(){const P=TK.pr;if(prSel==null)return;const key=P.mode+prSel+P.id;let sm=null;try{sm=window.claude&&await window.claude.use('sample')}catch(e){}
   if(!sm){toast('الاقتراح الآلي متاح لمن يفتح الأداة بحساب Claude');return}const x=prSet()[prSel];const L=(prD()||{})[P.id]||{};const T=prTopic(P.id);
   const ctx=[`عنوان الدرس: ${T}`,L.bigIdea?`الفكرة الكبرى: ${L.bigIdea}`:'',L.value&&L.value.name?`القيمة: ${L.value.name}`:'',(L.keys||[]).length?`المفاهيم: ${(L.keys||[]).map(k=>k.name).join('، ')}`:'',`أسئلة الدرس: ${((L.questions||[]).slice(0,10).map(q=>q.q)).join(' | ')}`].filter(Boolean).join('\n');
-  const prompt=`أنت تساعد معلم تربية إسلامية لطلاب موهوبين في المرحلة المتوسطة بالكويت على إدارة حوار صفي.\nاكتب ثلاثة أسئلة حوار سابرة ${P.mode==='b'?'في مستوى «'+x.n+'» من تصنيف بلوم':'بعدسة «'+x.n+'» من عدسات العمق والتعقيد'}، على درس اليوم.\nالقواعد: اعتمد على محتوى الدرس أدناه وحده؛ لا تكتب آية ولا حديثًا؛ لا تطرح مسألة خلافية ولا سؤالًا يشكّك في مسائل الإيمان${x.note?'؛ واجعل وجهات النظر في المواقف والسيرة لا في العقيدة':''}؛ كل سؤال في سطر واحد قصير يبدأ بشرطة.\n\n${ctx}`;
+  const prompt=`أنت تساعد معلم تربية إسلامية لطلاب موهوبين في المرحلة المتوسطة بالكويت على إدارة حوار صفي.\nاكتب ثلاثة أسئلة حوار سابرة ${P.mode==='b'?'في مستوى «'+x.n+'» من تصنيف بلوم':'بعدسة «'+x.n+'» من عدسات العمق والتعقيد'}، على درس اليوم.\nالقواعد: اعتمد على محتوى الدرس أدناه وحده؛ لا تكتب آية ولا حديثًا؛ لا تطرح مسألة خلافية ولا سؤالًا يشكّك في مسائل الإيمان${prCreed()?'؛ والدرس في العقيدة فاجعل الأسئلة في الدليل من النص وفي أثر الإيمان في السلوك، بلا جدل كلامي ولا أسلوب فلسفي ولا ذكر لآراء الفرق':x.note?'؛ واجعل وجهات النظر في المواقف والسيرة لا في العقيدة':''}؛ كل سؤال في سطر واحد قصير يبدأ بشرطة.\n\n${ctx}`;
   prAI[key]='busy';prReStage();try{const r=await sm(prompt,{modelTier:'quick'});const qs=String(r.text||'').split('\n').map(s=>s.replace(/^[\s\-–•*\d.)]+/,'').trim()).filter(s=>s.length>8).slice(0,3);prAI[key]=qs.length?qs:null;if(!qs.length)toast('لم تُكتب أسئلة هذه المرة')}
   catch(e){prAI[key]=null;toast(e&&e.code==='not_granted'?'لم يُسمح بالاقتراح هذه المرة':'تعذّر الاقتراح الآن')}if(tkCur==='probe')prReStage()}
 
@@ -25277,6 +25391,211 @@ TK_PAGES.folio=sjTool('t');TK_PAGES.sfolio=sjTool('s');
 window.ALM_SJ={S:sjS,fit:sjFit,tpl:sjTplOf,arrange:sjArrange,zip:sjZip,unzip:sjUnzip,sheet:sjSheet,flt:sjFlt,cls:()=>tkClasses()};
 /*sj:end*/
 
+/*hs:start*/
+/* ================= v136: من كتب د. سالم يوسف الحسينان (m2/hs.js) =================
+   أداتان مبنيتان على كتابين للمؤلف، والنقل منهما بإذنه، ومع كل منقول صفحته:
+   ١) «بطاقة الراوي» (#tk/rawi): ترجمة الصحابي راوي الحديث بالعناصر العشرة (الحديث النبوي داخل الفصول الدراسية، ٢٠٢٤، ص ١٤٥)،
+      والتراجم الست النموذجية (ص ١٤٨–١٧١). ثلاثة أوجه: بطاقة المعلم (العناصر العشرة)، وبطاقة الطالب (موقف واحد وسؤال عمق واقتداء)،
+      و«خبير اليوم» (نموذج بحث فارغ لأي راوٍ). تخريج الأحاديث من حواشي الكتاب مطابَقًا على مصادره. لا صورة ولا رسم لأحد: نص فقط.
+   ٢) «القيمة ومظهرها السلوكي» (#tk/qima): صياغة القيمة ومظهريها على قواعد «المعلم القيمي» (٢٠٢٣، ص ٣٩٧–٤٠١) مع أمثلته (ص ٤٠٤–٤٠٦):
+      القيمة كلمة أو كلمتان بصيغة المصدر، والمظهر بفعل مضارع للمتكلم، مظهران فقط، وفعل واحد في العبارة.
+      تُفتح من «مخطط حصتي» (#tk/qima/p/<مفتاح الحصة>) فتعيد ما صيغ إلى حقل «القيمة ومظاهرها السلوكية».
+   ما يضيفه الدليل للموهوبين (سؤال العمق، والاقتداء بصيغة المتكلم، وتوليد المظاهر ثم الاختيار) موسوم «إثراء» ليُعرف من المنقول.
+   التخزين: TK.rw و TK.qm داخل tk.v1. لا يُرفع شيء. window.ALM_HS مقبض للفحص الآلي. */
+const HS_SRC_H='د. سالم يوسف الحسينان، «الحديث النبوي داخل الفصول الدراسية» (٢٠٢٤)';
+const HS_SRC_Q='د. سالم يوسف الحسينان، «المعلم القيمي من النظرية إلى التطبيق» (٢٠٢٣)';
+/* العناصر العشرة بنصها (ص ١٤٥). التسمية الثانية للمؤنث */
+const HS_EL=[['اسم الصحابي','اسم الصحابية'],['كنيته ولقبه','كنيتها ولقبها'],['الاسم المشهور به وسببه','الاسم المشهورة به وسببه'],['سنة إسلامه','سنة إسلامها'],['قصة إسلامه','قصة إسلامها'],['فضائله','فضائلها'],['أبرز مواقفه مع النبي ﷺ','أبرز مواقفها مع النبي ﷺ'],['سنة وفاته','سنة وفاتها'],['مواطن الاقتداء به وأبرز القيم المستنبطة من سيرته','مواطن الاقتداء بها وأبرز القيم المستنبطة من سيرتها'],['كيفية الاقتداء به في واقعنا المعاصر','كيفية الاقتداء بها في واقعنا المعاصر']];
+/* التراجم الست كما في الكتاب: e1…e10 على ترتيب العناصر؛ e7 مواقف [عنوان، نص، تخريج]؛ l4 تسمية بديلة للعنصر الرابع حين جعله الكتاب «سنة مولده»؛ q سؤال عمق يضيفه الدليل */
+const HS_RW=[
+ {id:'hurayra',n:'أبو هريرة',rd:'رضي الله عنه',pp:'١٤٨–١٥١',
+  e1:'عبد الرحمن بن صخر الدوسي.',e2:'أبو هريرة.',
+  e3:'كُنّي بذلك لأنه كانت له هُريرة (قطة صغيرة)، فكان يضعها بالليل في شجرة، فإذا كان النهار ذهب بها معه فلعب بها.',
+  e4:'أسلم سنة ٧ هـ في مدينة النبي ﷺ.',e5:'',
+  e6:['لازم النبي ﷺ منذ إسلامه حبًّا في العلم وطلبًا لحديثه، حتى صار أكثر الصحابة رضي الله عنهم رواية للحديث عن النبي ﷺ وأحفظهم له.','قال له ابن عمر رضي الله عنهما: «أنت كنت ألزمنا لرسول الله ﷺ وأحفظنا لحديثه» (أخرجه الترمذي ٣٨٣٦ وقال: حديث حسن).','دعا له النبي ﷺ بالحفظ، فكان أحفظ الصحابة لحديثه.','روى عن النبي ﷺ ٥٣٧٤ حديثًا.'],
+  e7:[['جوعٌ في طريق العلم','كان يشدّ الحجر على بطنه من الجوع، فمرّ به النبي ﷺ فعرف ما في نفسه، ومضى به إلى بيته فوجد لبنًا في قدح، فأمره أن يدعو أهل الصُّفّة، فسقاهم واحدًا واحدًا حتى رووا، ثم قال له ﷺ: «بقيتُ أنا وأنت»، وما زال يقول له: «اشرب» حتى قال: لا والذي بعثك بالحق، ما أجد له مسلكًا.','أخرجه البخاري (٦٤٥٢)'],
+      ['دعوةٌ لأمه','كان يدعو أمه إلى الإسلام وهي مشركة فتأبى، فأسمعته يومًا في رسول الله ﷺ ما يكره، فأتاه يبكي وسأله أن يدعو لها، فقال ﷺ: «اللهم اهدِ أم أبي هريرة». فرجع مستبشرًا، فإذا هي قد اغتسلت وفتحت الباب وهي تشهد أن لا إله إلا الله وأن محمدًا عبده ورسوله.','أخرجه مسلم (٢٤٩١)']],
+  e8:'توفي سنة ٥٧ هـ.',
+  e9:['حبه للعلم وصبره على المشقة التي يجدها في طريق طلبه.','حفظه لحديث النبي ﷺ وتبليغه للناس.','عبادته وزهده في الدنيا.','بره بوالدته وحبه لها.'],
+  e10:['لم تكن الدنيا تشغله عن طاعة الله تعالى، ولا تلهيه عن طلب العلم.','نقتدي به في معرفة قدر حديث النبي ﷺ، وأهمية حفظه وتعلمه وتبليغه للناس.','ونقتدي به في بر الوالدين، ومحبة الخير لهما، والدعاء لهما.'],
+  q:'أسلم سنة ٧ هـ، ثم صار أكثر الصحابة رواية للحديث. ما الذي عوّض به قِصر المدة؟ استخرج جوابك من ترجمته.'},
+ {id:'abbas',n:'عبد الله بن عباس',rd:'رضي الله عنهما',pp:'١٥٣–١٥٥',
+  e1:'عبد الله بن عباس بن عبد المطلب القرشي الهاشمي.',e2:'أبو العباس.',
+  e3:'يُلقَّب بحبر الأمة وترجمان القرآن؛ لعلمه وتفسيره للقرآن الكريم.',
+  l4:'سنة مولده',e4:'ولد سنة ٣ قبل الهجرة، ونشأ في بدء عصر النبوة.',e5:'',
+  e6:['روى عن النبي ﷺ ١٦٦٠ حديثًا.','قال ابن مسعود رضي الله عنه: «نعم ترجمان القرآن ابن عباس» (أخرجه الحاكم ٦٢٩١ وصححه).','كان آية في الحفظ والعلم وتفسير القرآن الكريم.'],
+  e7:[['دعاء النبي ﷺ له','كان يبيت بعض الليالي عند خالته ميمونة رضي الله عنها يتعلم من صلاة النبي ﷺ وأخلاقه في بيته، فوضع له ليلةً ماء وضوئه، فلما علم ﷺ بصنيعه دعا له: «اللهم فقِّهه في الدين».','أخرجه البخاري (١٤٣)، وزاد أحمد (٢٣٩٧): «وعلِّمه التأويل»، وصححها الألباني في «السلسلة الصحيحة» (٢٥٨٩)'],
+      ['يتوسّد رداءه على باب العلم','لما توفي النبي ﷺ قال لصاحب له من الأنصار: هلمّ فلنسأل أصحاب رسول الله ﷺ فإنهم اليوم كثير، فاستبعد صاحبه أن يحتاج الناس إليه، فتركه وأقبل يسأل. كان يبلغه الحديث عن الرجل فيأتي بابه وهو قائل، فيتوسّد رداءه على الباب والريح تسفي عليه التراب، فإذا خرج الرجل عاتبه أنه لم يرسل إليه، فيقول: «أنا أحق أن آتيك». وعاش الأنصاري حتى رآه والناس مجتمعون حوله يسألونه، فقال: «هذا الفتى كان أعقل مني».','أخرجه الحاكم (٣٦٣) وصححه']],
+  e8:'توفي سنة ٦٨ هـ بالطائف.',
+  e9:['الإقبال على القرآن الكريم وفهمه والعمل به.','حفظ حديث النبي ﷺ والصبر على تعلمه.','تعلُّم العلم، وتعليم الناس ونفعهم به.','توقير العلماء وحفظ منازلهم.'],
+  e10:['توقير العلماء والمعلمين وإجلالهم.','بذل الوقت والجهد في طلب العلم، وعدم استعجال ثمرته.','الفهم مع الحفظ: مع حفظ القرآن الكريم والحديث الشريف ندرس التفسير، ونفهم الحديث، ونعمل بما نستفيده منهما.'],
+  q:'دعا له النبي ﷺ بالفقه، ثم رأيناه يتوسّد رداءه على الأبواب يطلب العلم. كيف يجتمع الدعاء والسعي في طلب العلم؟'},
+ {id:'anas',n:'أنس بن مالك',rd:'رضي الله عنه',pp:'١٥٧–١٥٩',
+  e1:'أنس بن مالك بن النضر النجاري الخزرجي الأنصاري.',e2:'أبو حمزة.',
+  e3:'عُرف بـ«خادم رسول الله ﷺ»، وكان يتسمّى بذلك ويفتخر به.',
+  e4:'ولد بالمدينة، وأسلم صغيرًا.',e5:'وهبته أمه للنبي ﷺ عندما هاجر إلى المدينة ليخدمه.',
+  e6:['من المكثرين من رواية الحديث: روى ٢٢٨٦ حديثًا.','خدم النبي ﷺ عشر سنين.','دعا له النبي ﷺ: «اللهم أكثر ماله وولده، وبارك له فيه» (أخرجه مسلم ٦٦٠)، فكان من أكثر الأنصار مالًا وولدًا.'],
+  e7:[['عشر سنين بلا عتاب','قال: «فخدمته في السفر والحضر، والله ما قال لي لشيء صنعته: لم صنعت هذا هكذا؟ ولا لشيء لم أصنعه: لم لم تصنع هذا هكذا؟».','أخرجه البخاري (٢٧٦٨)، ومسلم (٢٣٠٩)'],
+      ['حافظ السرّ','بعثه النبي ﷺ في حاجة وهو يلعب مع الغلمان، فأبطأ على أمه، فسألته: ما حاجته؟ قال: إنها سرّ. قالت: «لا تحدثن بسرّ رسول الله ﷺ أحدًا». ثم قال أنس بعد زمن لتلميذه ثابت: «والله لو حدثت به أحدًا لحدثتك يا ثابت».','أخرجه مسلم (٢٤٨٢)']],
+  e8:'توفي سنة ٩٣ هـ بالبصرة.',
+  e9:['طلب العلم في الصغر؛ فهو أسهل في الطلب.','توقير المعلم واحترامه.','حفظ السرّ، بخاصة إذا كان من المعلم أو من الوالدين.','حفظ حديث النبي ﷺ ونشره.','تعلُّم أخلاق النبي ﷺ والتخلق بها.'],
+  e10:['الرأفة والرحمة بالصغار.','توقير الكبير واحترامه.','المعلم والوالدان يتعاونون في تربية الابن وتعليمه، كما أوصته أمه أم سليم بحفظ سرّ رسول الله ﷺ.','خدمة النبي ﷺ في وقتنا تتمثل في تعلم دينه وتعليمه، وحفظ سنته ونشرها.'],
+  q:'خدم النبي ﷺ عشر سنين فلم يسمع منه عتابًا على ما صنع أو ترك. ماذا تستنتج عن أسلوب النبي ﷺ في التربية والتعليم؟'},
+ {id:'aisha',n:'عائشة',rd:'رضي الله عنها',f:1,pp:'١٦١–١٦٤',
+  e1:'عائشة بنت أبي بكر الصديق.',e2:'أم عبد الله.',
+  e3:'عُرفت بأم المؤمنين، وكل زوجات النبي ﷺ يُعرفن بذلك.',
+  e4:'ولدت مسلمة.',e5:'',
+  e6:['كانت أحب نسائه ﷺ إليه، وأكثرهن رواية للحديث عنه.','روت عن النبي ﷺ ٢٢١٠ أحاديث.','من حديث النبي ﷺ في فضلها: «وفضل عائشة على النساء كفضل الثريد على سائر الطعام» (أخرجه البخاري ٣٧٦٩، ومسلم ٢٤٣١).'],
+  e7:[['بركة آل أبي بكر','انقطع عقد لها في سفر، فأقام النبي ﷺ على التماسه وأقام الناس معه وليس معهم ماء، فأنزل الله آية التيمم، فقال أسيد بن حضير رضي الله عنه: «ما هي بأول بركتكم يا آل أبي بكر».','أخرجه البخاري (٣٣٤)، ومسلم (٣٦٧)'],
+      ['«هذه بتلك»','سابقها النبي ﷺ في بعض أسفاره فسبقته، ثم سابقها في سفر آخر بعد زمن فسبقها، فجعل يضحك ويقول: «هذه بتلك».','أخرجه أحمد (٢٦٢٧٧)، وجوّد إسناده شعيب الأرناؤوط']],
+  e8:'توفيت سنة ٥٨ هـ في مدينة النبي ﷺ.',
+  e9:['حب النبي ﷺ وتوقيره.','الفقه في الدين وطلب العلم.','تعليم الناس ونشر سنة النبي ﷺ.','عبادة الله تعالى والإكثار من طاعته.'],
+  e10:['قدوة لطالب العلم في تعلّم العلم ونشره والتفقه في الدين.','وقدوة في العفة والصبر والعلم ودراسة حديث النبي ﷺ؛ فللنساء دور كبير في تعلّم العلم وتعليمه.'],
+  q:'كانت أكثر أمهات المؤمنين رواية للحديث. ما الذي تيسّر لها من العلم بالسنة ولم يتيسر لغيرها؟ وماذا يعلّمك ذلك عن القرب من مصدر العلم؟'},
+ {id:'ummsalama',n:'أم سلمة',rd:'رضي الله عنها',f:1,pp:'١٦٦–١٦٨',
+  e1:'هند بنت أبي أمية بن المغيرة بن عبد الله بن عمر بن مخزوم القرشية المخزومية.',e2:'أم سلمة.',e3:'',
+  e4:'أسلمت قديمًا.',e5:'هاجرت مع زوجها أبي سلمة بن عبد الأسد إلى الحبشة، ثم هاجرا من مكة إلى المدينة، ومات أبو سلمة بالمدينة، ثم تزوجها النبي ﷺ.',
+  e6:['روت عن النبي ﷺ ٣٧٨ حديثًا.','كانت حكيمة عاقلة.'],
+  e7:[['مشورة يوم الحديبية','قال النبي ﷺ لأصحابه يوم الحديبية: «قوموا فانحروا ثم احلقوا»، فلم يقم منهم أحد حتى قالها ثلاثًا، فدخل على أم سلمة فذكر لها ما لقي من الناس، فأشارت عليه أن يخرج فلا يكلم أحدًا حتى ينحر بُدنه ويدعو حالقه فيحلقه. ففعل، فلما رأوا ذلك قاموا فنحروا، وجعل بعضهم يحلق بعضًا.','أخرجه البخاري (٢٧٣١) من حديث المسور بن مخرمة']],
+  e8:'توفيت سنة ٦٢ هـ في مدينة النبي ﷺ.',
+  e9:['حفظ حديث النبي ﷺ وتبليغه.','حسن الرأي والمشورة.'],
+  e10:['يُقتدى بها في حسن رأيها وحكمتها حين أشارت على النبي ﷺ بالرأي السديد الذي استجاب به الصحابة رضي الله عنهم لأمره.','وفي موقفها بيان لرعاية الإسلام منزلة المرأة واحترامه لها، خاصة إذا كانت ذات علم ورأي سديد.'],
+  q:'أشارت بأن يبدأ النبي ﷺ بالفعل أمام الناس. متى يكون الفعل أبلغ من القول في إقناع الآخرين؟ اذكر موقفًا من حياتك المدرسية.'},
+ {id:'asma',n:'أسماء بنت يزيد بن السكن',rd:'رضي الله عنها',f:1,pp:'١٧٠–١٧١',
+  e1:'أسماء بنت يزيد بن السكن الأنصارية.',e2:'أم سلمة.',e3:'تُعرف بخطيبة النساء.',
+  e4:'وفدت على رسول الله ﷺ في السنة الأولى للهجرة فبايعته وسمعت حديثه.',e5:'',
+  e6:['من أخطب نساء العرب، ومن ذوات الشجاعة والإقدام.','وهي بنت عم معاذ بن جبل رضي الله عنه.','حضرت اليرموك فكانت تسقي الظماء وتضمد جراح الجرحى.'],
+  e7:[['تسأل في مجلس العلم','روت عن النبي ﷺ عدة أحاديث، وكانت تحضر مجلسه مع النساء وتسأله عمّا يُشكل من أمر الدين؛ وفي ذلك حرصها على حفظ دينها ووفائها بعهدها لرسول الله ﷺ.','ينظر حديثها عند الترمذي (٣٣٠٧) وقال: حسن غريب']],
+  e8:'توفيت سنة ٣٠ هـ، كما في الكتاب.',
+  e9:['الشجاعة.','الوفاء بالوعد.','دور المرأة في خدمة الدين.'],
+  e10:['لكل إنسان دور في المجتمع بما يناسب إمكاناته الجسمانية والفكرية والمادية.'],
+  q:'عُرفت بخطيبة النساء، وكانت تحضر مجلس النبي ﷺ وتسأله. ما الفرق بين سؤال يطلب العلم وسؤال يطلب الجدل؟'}];
+const HS_FACE=[['s','بطاقة الطالب'],['t','بطاقة المعلم'],['x','خبير اليوم']];
+const hsRw=id=>HS_RW.find(r=>r.id===id)||HS_RW[0];
+function rwS(){const B=TK.rw=(TK.rw&&typeof TK.rw==='object')?TK.rw:{};if(!HS_RW.some(r=>r.id===B.id))B.id=HS_RW[0].id;if(!HS_FACE.some(f=>f[0]===B.face))B.face='s';B.pos=+B.pos||0;if(B.blank==null)B.blank=1;B.who=String(B.who||'').slice(0,60);return B}
+const rwLab=(r,i)=>i===3&&r.l4?r.l4:HS_EL[i][r.f?1:0];
+/* البنود بعلامة مرسومة لا بعلامة القائمة: أداة الرسم إلى PDF تضع علامات القوائم في غير جهتها في النص العربي */
+const rwList=a=>`<div class="rw-ul">${a.map(x=>`<p><i class="rw-dot"></i><span>${esc(x)}</span></p>`).join('')}</div>`;
+const rwLines=n=>`<span class="rw-lines">${'<i></i>'.repeat(n)}</span>`;
+const rwFoot=(pp)=>`<footer class="rw-src">المصدر: ${HS_SRC_H}، ص ${pp}.</footer>`;
+/* بطاقة المعلم: العناصر العشرة بترتيب الكتاب؛ ما لم يرد في نموذجه يُكتب «لم يرد في نموذج الكتاب» */
+function rwTeacher(r){const none='<span class="rw-none">لم يرد في نموذج الكتاب</span>';
+  const cell=i=>{const v=r['e'+(i+1)];if(i===6)return v.length?`<div class="rw-pos">${v.map((p,j)=>`<div><b>${v.length>1?bgN(j+1)+'. ':''}${esc(p[0])}</b><p>${esc(p[1])}</p><small>${esc(p[2])}</small></div>`).join('')}</div>`:none;
+    if(Array.isArray(v))return v.length?rwList(v):none;return v?`<p>${esc(v)}</p>`:none};
+  return `<div class="rw-sheet rw-t"><header class="rw-top"><small>ترجمة راوي الحديث · بطاقة المعلم</small><h2>${esc(r.n)} <span>${esc(r.rd)}</span></h2></header>
+   <table class="rw-tbl"><tbody>${HS_EL.map((_,i)=>`<tr><th><i>${bgN(i+1)}</i>${esc(rwLab(r,i))}</th><td>${cell(i)}</td></tr>`).join('')}</tbody></table>
+   <p class="rw-tip">العناصر العشرة خريطة تحضيرك؛ وما يُروى للصف منها موقف واحد بأسلوب قصصي، ثم العنصران الأخيران.</p>${rwFoot(r.pp)}</div>`}
+/* بطاقة الطالب: من هو؟ ثم موقف واحد، ثم ما أتعلمه (مكتوبًا أو يستخرجه)، ثم سؤال العمق، ثم اقتداء بصيغة المتكلم */
+function rwStudent(r,B){const p=r.e7[Math.min(B.pos,r.e7.length-1)]||r.e7[0];const F=r.f;
+  const facts=[[F?'اسمها':'اسمه',r.e1],[F?'كنيتها':'كنيته',r.e2+(r.e3?' '+r.e3:'')],[r.l4?(F?'مولدها':'مولده'):(F?'إسلامها':'إسلامه'),r.e4],[F?'وفاتها':'وفاته',r.e8]];
+  return `<div class="rw-sheet rw-s"><header class="rw-top"><small>راوي الحديث</small><h2>${esc(r.n)} <span>${esc(r.rd)}</span></h2></header>
+   <dl class="rw-facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+   <section class="rw-box rw-story"><h3>موقف يقرّبه${F?'ا':''} إليّ</h3><b>${esc(p[0])}</b><p>${esc(p[1])}</p><small>${esc(p[2])}</small></section>
+   <div class="rw-two"><section class="rw-box"><h3>ماذا أتعلّم من سيرته${F?'ا':''}؟</h3>${B.blank?rwLines(4):rwList(r.e9)}</section>
+    <section class="rw-box rw-q"><h3>سؤال للتفكير</h3><p>${esc(r.q)}</p>${rwLines(3)}</section></div>
+   <section class="rw-box rw-me"><h3>أقتدي به${F?'ا':''} هذا الأسبوع</h3><p class="rw-hint">اكتب عملين تبدأ كل واحد منهما بفعل تقوم به أنت.</p><div class="rw-pl"><b>أ</b>${rwLines(1)}</div><div class="rw-pl"><b>أ</b>${rwLines(1)}</div></section>${rwFoot(r.pp)}</div>`}
+/* «خبير اليوم»: نموذج بحث فارغ بالعناصر العشرة لراوٍ يختاره المعلم أو الطالب */
+function rwResearch(B){return `<div class="rw-sheet rw-x"><header class="rw-top"><small>خبير اليوم · ترجمة راوي الحديث</small><h2>${B.who?esc(B.who):'الراوي: ............................................'}</h2></header>
+   <table class="rw-tbl rw-blank"><tbody>${HS_EL.map((l,i)=>`<tr><th><i>${bgN(i+1)}</i>${esc(l[0])}</th><td>${rwLines(i===6||i===5?3:i>=8?2:1)}</td></tr>`).join('')}</tbody></table>
+   <div class="rw-two"><section class="rw-box"><h3>من أين نقلتُ؟</h3><p class="rw-hint">كتاب مطبوع أو موسوعة يقرّها معلمي، مع الصفحة.</p>${rwLines(2)}</section><section class="rw-box"><h3>ما الذي لم أجده؟</h3><p class="rw-hint">أكتب «لم أجده» ولا أخمّن.</p>${rwLines(2)}</section></div>
+   <p class="rw-tip">أعرض على زملائي موقفًا واحدًا بأسلوب قصصي في دقيقتين، ثم العنصرين الأخيرين. ويراجع معلمي البطاقة قبل العرض.</p>
+   <footer class="rw-src">العناصر العشرة من: ${HS_SRC_H}، ص ١٤٥.</footer></div>`}
+function rwSheet(B){const r=hsRw(B.id);return B.face==='t'?rwTeacher(r):B.face==='x'?rwResearch(B):rwStudent(r,B)}
+function rwDoc(B){const r=hsRw(B.id);const f=B.face;const fields='<div class="ps-f"><span>الاسم: ......................................</span><span>الصف: ..........</span><span>التاريخ: ..........</span></div>';
+  const head=`<header class="ps-h rw-psh"><div><b>${f==='x'?'خبير اليوم':'بطاقة الراوي'}</b><span>الحديث الشريف</span></div>${f==='t'?'':fields}</header>`;
+  return {html:`<section class="ps rw-ps">${head}${rwSheet(B)}</section>`,title:f==='x'?'خبير اليوم: ترجمة راوي الحديث':'بطاقة الراوي: '+r.n,file:(f==='x'?'خبير-اليوم_ترجمة-الراوي':'بطاقة-الراوي_'+r.n.replace(/\s+/g,'-')+(f==='t'?'_المعلم':'_الطالب'))+'.pdf'}}
+TK_PAGES.rawi={render(M){const B=rwS();const r=hsRw(B.id);
+  const pos=B.face==='s'&&r.e7.length>1?`<label class="tk-lb">الموقف${tkSel('rwpos',r.e7.map((p,i)=>[i,p[0]]),Math.min(B.pos,r.e7.length-1))}</label>`:'';
+  const blank=B.face==='s'?`<div class="tk-lb">القيم${tkSeg('rwblank',[[1,'يستخرجها الطالب'],[0,'مكتوبة']],B.blank?1:0)}</div>`:'';
+  M.innerHTML=`<div class="tk-bar"><div class="tk-lb">الوجه${tkSeg('rwface',HS_FACE,B.face)}</div>${B.face==='x'?`<label class="tk-lb tk-grow">اسم الراوي (اختياري)<input class="tk-in" data-tki="rwwho" maxlength="60" value="${esc(B.who)}" placeholder="يُترك فارغًا ليكتبه الطالب"></label>`:`<label class="tk-lb tk-grow">الراوي${tkSel('rwid',HS_RW.map(x=>[x.id,x.n+' '+x.rd]),B.id)}</label>`}${pos}${blank}</div>
+   <div class="tk-stage rw-stage" id="rwStage"><div class="tk-stbar"><div class="tl-h"><b>${B.face==='t'?'العناصر العشرة للتحضير':B.face==='x'?'نموذج بحث يملؤه الطالب':'بطاقة تُعرض أو تُطبع للطالب'}</b><small>${B.face==='t'?'تحضّر بها الترجمة، وتروي منها موقفًا واحدًا':B.face==='x'?'لأي راوٍ في دروس الحديث: يبحث الطالب ثم يعرض في دقيقتين':'موقف واحد، وسؤال عمق، واقتداء يكتبه الطالب بصيغة المتكلم'}</small></div><div class="tk-stb"><button class="tk-ib" data-tk="rwpres" title="اعرض على الشاشة" aria-label="اعرض على الشاشة">${tkI('full')}</button></div></div><div id="rwPaper">${rwSheet(B)}</div></div>
+   <div class="tk-row-btns"><button class="tk-btn pri" data-tk="rwprint">${tkI('print')}اطبع البطاقة</button><button class="tk-btn" data-tk="rwpdf">${tkI('down')}نزّل PDF</button><a class="tk-btn ghost" href="#p8-s3">${tkI('book')}ترجمة الراوي في الدليل</a></div>
+   <p class="tk-tip">العناصر العشرة والتراجم الست منقولة بإذن المؤلف من: ${HS_SRC_H}، ص ١٤٥–١٧١، وتخريج الأحاديث من حواشيه مطابَقًا على مصادره. والسنوات وأعداد الأحاديث كما في الكتاب، وفي بعضها أقوال أخرى في كتب التراجم.</p>
+   <p class="tk-tip"><b>إثراء للموهوبين:</b> «سؤال للتفكير» و«أقتدي به» من إضافة الدليل. والاقتداء يكتبه الطالب بفعل مضارع للمتكلم كما في <a href="#tk/qima">صياغة المظهر السلوكي</a>.</p>`},
+ act(a,t){const B=rwS();
+  if(a==='rwface'){B.face=t.dataset.v;tkSave();tkRe();return}
+  if(a==='rwblank'){B.blank=+t.dataset.v?1:0;tkSave();tkRe();return}
+  if(a==='rwpres'){tkPresent($('#rwStage'));return}
+  if(a==='rwprint'){fdPrint(rwDoc(B).html);return}
+  if(a==='rwpdf'){const d=rwDoc(B);tkPdf(d.html,d.file,{title:d.title});return}},
+ input(n,t,e){const B=rwS();
+  if(n==='rwwho'){B.who=t.value.slice(0,60);tkSave();const p=$('#rwPaper');if(p)p.innerHTML=rwSheet(B);return}
+  if(e.type!=='change')return;
+  if(n==='rwid'){B.id=t.value;B.pos=0;tkSave();tkRe();return}
+  if(n==='rwpos'){B.pos=+t.value||0;tkSave();tkRe();return}}};
+
+/* ---------- القيمة ومظهرها السلوكي ---------- */
+/* أمثلة الكتاب بنصها (ص ٤٠٤–٤٠٥): [القيمة، ثلاثة مظاهر]؛ وقيم التمرين (ص ٤٠٦) */
+const HS_QB=[['العبادة',['أنوي في عبادتي طاعة الله جل جلاله.','أؤدي الصلاة في وقتها.','أؤدي العبادة على أكمل وجه.']],['العلم',['أجالس العلماء.','أشتري الكتب النافعة.','أقرأ العلوم الدينية والدنيوية.']],['العمل',['أحترم العمل ولو كان بسيطًا.','أسعى في طلب الرزق.','أجتهد في عملي.']],['الحلم',['أضبط نفسي عند الغضب.','أتقبل أعذار الآخرين.','أقابل السيئة بالحسنة.']],['الإخاء',['ألقي تحية الإسلام.','أزور إخواني المسلمين.','أقضي حاجة المحتاجين.']],['النظافة',['ألبس الثياب النظيفة.','أتطيب عند الذهاب إلى المسجد.','أرمي المخلفات في سلة المهملات.']],['برّ الوالدين',['أطيع أمي وأبي.','أقبل رأسيهما كل يوم.','أدعو لهما بالرحمة والمغفرة.']],['كفالة اليتيم',['أمسح على رأس اليتيم.','أحض على مساعدة اليتيم.','أبتعد عن أكل مال اليتيم.']],['احترام الكبير',['أبدأ بالسلام عليه إذا لقيته.','أقف احترامًا للكبير إذا دخل عليَّ.','أتحدث معه بأدبٍ واحترام.']]];
+const HS_QX=['التمسك بالكتاب والسنة','الإحسان','كف اللسان','حب الخير','الصبر'];
+const hsBare=s=>String(s||'').replace(/[ً-ْٰـ]/g,'').replace(/\s+/g,' ').trim();
+const HS_VAGUE=['حرص','مبادرة','اقتداء'];
+const HS_NOUN_A=['أداء','أخذ','أمر','أثر'];
+const HS_KIN=/^وأ(بي|مي|خي|ختي|هلي|قاربي|صدقائي|صحابي|ساتذتي|جدادي|سرتي|ولادي|بنائي|خواتي|بوي|عمامي|خوالي|رحامي)$/;
+/* فحص القيمة: [حالة، نص] والحالة ok أو no أو tip */
+function qmValue(v){const t=hsBare(v);if(!t)return [];const out=[];const core=t.replace(/(تعالى|عز وجل|سبحانه|ﷺ)/g,'').replace(/\s+/g,' ').trim();const w=core.split(' ').filter(Boolean);const one=core.replace(/^ال/,'');
+  if(w.length===1&&HS_VAGUE.includes(one)){out.push(['no','«'+core+'» مصدر عام مبهم لا يدل وحده على خير أو شر؛ يتضح معناه في المظهر السلوكي لا في القيمة (ص ٣٩٩).']);return out}
+  if(/\sوال\S{2,}/.test(core)&&!/بالمعروف والنهي/.test(core))out.push(['tip','إن كانتا قيمتين فاختر واحدة مناسبة مباشرة لموضوع الدرس (ص ٣٩٩–٤٠٠).']);
+  if(w.length>3)out.push(['tip','القيمة كلمة أو كلمتان ما أمكن، بمدلول مفهوم ومحدد (ص ٣٩٩).']);
+  if(!out.length)out.push(['ok',w.length<=2?'قيمة من كلمة أو كلمتين.':'قيمة مكتوبة.']);return out}
+/* فحص المظهر */
+function qmInd(v,other){const t=hsBare(v);if(!t)return [];const out=[];const f=t.split(' ')[0];
+  if(/[،,؛;]\s*و?[أآ][^\s]{2,}|\sثم\s+[أآ][^\s]{2,}/.test(t))out.push(['no','في العبارة فعلان: افصل كل مظهر في عبارة بفعل واحد (ص ٤٠١).']);
+  else if(/\sوأ[^\s]{2,}/.test(t)&&!(t.match(/\sوأ[^\s]{2,}/g)||[]).every(x=>HS_KIN.test(x.trim().replace(/[.،؛:!؟]+$/,''))))out.push(['tip','إن كان في العبارة فعلان فافصل كل مظهر في عبارة (ص ٤٠١).']);
+  if(/^(ال|إ)/.test(f)||HS_NOUN_A.includes(f))out.push(['no','يبدو مصدرًا: صُغه بفعل مضارع للمتكلم، مثل «أحافظ على…» لا «المحافظة على…» (ص ٤٠٠).']);
+  else if(/^ا/.test(f))out.push(['tip','إن كان فعلًا فاكتب همزته: «أحافظ»؛ وإن كان مصدرًا فصُغه بفعل مضارع للمتكلم (ص ٤٠٠).']);
+  else if(/^[أآ]/.test(f)){if(!out.some(x=>x[0]==='no'))out.push(['ok','فعل مضارع للمتكلم.'])}
+  else if(/^[يتن]/.test(f))out.push(['tip','صيغة الغائب أو الجمع تصلح لدفتر التحضير؛ وعلى السبورة يكتبه المتعلم بصيغة المتكلم: «أ…» (ص ٤٠٠–٤٠١).']);
+  else out.push(['tip','ابدأ المظهر بفعل مضارع للمتكلم: «أ…» (ص ٤٠٠).']);
+  if(other&&hsBare(other)===t)out.push(['tip','المظهران متطابقان.']);return out}
+const qmCk=a=>a.map(([k,x])=>`<p class="hs-ck ${k}">${tkI(k==='ok'?'check':k==='no'?'close':'flag')}<span>${esc(x)}</span></p>`).join('');
+function qmS(){const B=TK.qm=(TK.qm&&typeof TK.qm==='object')?TK.qm:{};['v','a','b'].forEach(k=>{B[k]=String(B[k]||'').slice(0,k==='v'?60:140)});return B}
+const qmDot=s=>{s=String(s||'').trim();return s&&!/[.؟!]$/.test(s)?s+'.':s};
+function qmText(B){const L=[];if(B.v.trim())L.push('القيمة: '+B.v.trim());const m=[B.a,B.b].map(qmDot).filter(Boolean);if(m.length){L.push('مظاهرها السلوكية:');m.forEach((x,i)=>L.push((i+1)+'- '+x))}return L.join('\n')}
+function qmOut(B){const m=[B.a,B.b].map(qmDot).filter(Boolean);if(!B.v.trim()&&!m.length)return '<p class="tk-tip">اكتب القيمة ومظهريها، أو اختر من أمثلة الكتاب، فتظهر هنا كما تُكتب على السبورة.</p>';
+  return `<div class="hs-board"><small>على السبورة وفي دفتر المتعلم</small><b>${esc(B.v.trim()||'القيمة')}</b>${m.length?`<ol>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</div>`}
+const qmPlanKey=()=>{const a=tkArgs||[];return a[0]==='p'&&a[1]&&fdLessonOf(a[1])?a[1]:''};
+function qmPaint(){const B=qmS();const set=(id,h)=>{const el=document.getElementById(id);if(el)el.innerHTML=h};set('qmVc',qmCk(qmValue(B.v)));set('qmAc',qmCk(qmInd(B.a,'')));set('qmBc',qmCk(qmInd(B.b,B.a)));set('qmOut',qmOut(B));
+  const has=!!(B.v.trim()||B.a.trim()||B.b.trim());$$('#tkMain [data-qmneed]').forEach(b=>{b.disabled=!has})}
+TK_PAGES.qima={render(M){const B=qmS();const pk=qmPlanKey();const L=pk?fdLessonOf(pk):null;const bank=HS_QB.find(x=>hsBare(x[0])===hsBare(B.v));
+  M.innerHTML=`${L?`<p class="hs-from">لحصة: <b>${esc(L[2])}</b> · ما تصوغه هنا يعود إلى حقل «القيمة ومظاهرها السلوكية» في مخطط حصتك.</p>`:''}
+   <div class="hs-grid"><div class="hs-col">
+    <section class="tk-card"><h3>١. القيمة</h3><p class="tk-tip">كلمة أو كلمتان بصيغة المصدر، بمدلول واضح ومحدد: «الصدق»، «بر الوالدين». وقيمة واحدة مناسبة مباشرة لموضوع الدرس.</p>
+     <input class="tk-in" data-tki="qmv" maxlength="60" value="${esc(B.v)}" placeholder="اكتب القيمة" aria-label="القيمة"><div class="hs-cks" id="qmVc" aria-live="polite"></div>
+     <div class="hs-bank"><span class="tk-lbl">من أمثلة الكتاب</span><div class="x9-chips">${HS_QB.map((x,i)=>`<button type="button" class="x9-chip${bank===x?' on':''}" data-tk="qmbank" data-i="${i}" aria-pressed="${bank===x}">${esc(x[0])}</button>`).join('')}</div></div>
+     <div class="hs-bank"><span class="tk-lbl">تمرين الكتاب: اكتب مظاهرها أنت</span><div class="x9-chips">${HS_QX.map((x,i)=>`<button type="button" class="x9-chip" data-tk="qmtry" data-i="${i}">${esc(x)}</button>`).join('')}</div></div></section>
+    <section class="tk-card"><h3>٢. مظهران سلوكيان</h3><p class="tk-tip">بفعل مضارع للمتكلم كما يكتبه المتعلم: «أذاكر دروسي». مظهران فقط، وكل مظهر في عبارة بفعل واحد. ويُؤخذان من أفواه المتعلمين ثم تصوغهما.</p>
+     ${bank?`<div class="hs-bank"><span class="tk-lbl">مظاهر «${esc(bank[0])}» في الكتاب: اختر مظهرين</span><div class="x9-chips hs-ind">${bank[1].map((x,i)=>{const on=hsBare(B.a)===hsBare(x)||hsBare(B.b)===hsBare(x);return `<button type="button" class="x9-chip${on?' on':''}" data-tk="qmpick" data-i="${i}" aria-pressed="${on}">${esc(x)}</button>`}).join('')}</div></div>`:''}
+     <label class="tk-lb">المظهر الأول<input class="tk-in" data-tki="qma" maxlength="140" value="${esc(B.a)}" placeholder="أ…"></label><div class="hs-cks" id="qmAc" aria-live="polite"></div>
+     <label class="tk-lb">المظهر الثاني<input class="tk-in" data-tki="qmb" maxlength="140" value="${esc(B.b)}" placeholder="أ…"></label><div class="hs-cks" id="qmBc" aria-live="polite"></div></section></div>
+   <div class="hs-col"><section class="tk-card hs-res"><h3>٣. ما تكتبه</h3><div id="qmOut"></div>
+     <p class="tk-tip">في دفتر تحضيرك يجوز أن تكتب المظهرين بصيغة الغائب لكونك معلمًا: «يلبس الملابس النظيفة»؛ والمتعلم يتحدث ويكتب بصيغة المتكلم.</p>
+     <div class="tk-row-btns">${L?`<button class="tk-btn pri" data-tk="qmplan" data-qmneed>${tkI('check')}ضعها في مخطط الحصة</button>`:''}<button class="tk-btn${L?'':' pri'}" data-tk="qmcopy" data-qmneed>${tkI('copy')}انسخ</button><button class="tk-btn ghost" data-tk="qmclear" data-qmneed>${tkI('reset')}ابدأ من جديد</button></div></section>
+    <details class="tk-card hs-rules" open><summary>قواعد الصياغة</summary><ol>
+      <li>القيمة فضيلة أو مزية تُكتب غالبًا بصيغة المصدر، من كلمة أو كلمتين: «الرحمة»، «بر الوالدين» (ص ٣٩٨–٣٩٩).</li>
+      <li>المصدر العام المبهم لا يصح قيمة: «الحرص»، «المبادرة»، «الاقتداء» (ص ٣٩٩).</li>
+      <li>يختار المعلم قيمة واحدة مناسبة مباشرة لموضوع الدرس، ويفعّلها بمظاهرها السلوكية (ص ٣٩٩–٤٠٠).</li>
+      <li>يُصاغ المظهر من الفعل المضارع الدال على المتكلم: «أذاكر دروسي»، «أحترم معلمي»؛ فهو أبلغ في التعبير عن الالتزام بالقيمة (ص ٤٠٠).</li>
+      <li>يُفضَّل أن تؤخذ المظاهر من أفواه المتعلمين، ثم يصوغها المعلم بأسلوبه (ص ٤٠١).</li>
+      <li>يؤكد المعلم على مظهرين سلوكيين فقط، تخفيفًا على المتعلمين (ص ٤٠١).</li>
+      <li>لا يُجمع مظهران في عبارة، ولا فعلان في عبارة (ص ٤٠١).</li>
+      <li>يجوز للمعلم صيغة الغائب في دفتر إعداده، ويكتب على السبورة بصيغة المتكلم لينقلها المتعلم في دفتره (ص ٤٠١).</li></ol>
+     <p class="tk-tip">القواعد والأمثلة منقولة بإذن المؤلف من: ${HS_SRC_Q}، ص ٣٩٧–٤٠٦. ونص دليل المعلم ونماذجه في <a href="#p4-s5">القيمة تُعلَّم ولا تُلقى</a>.</p>
+     <p class="tk-tip"><b>إثراء للموهوبين:</b> اطلب من الصف خمسة مظاهر للقيمة، ثم يختارون مظهرين بالتعليل: أيهما أقرب إلى يومنا؟ وأيهما أصعب علينا؟</p></details></div></div>`;
+  qmPaint()},
+ act(a,t){const B=qmS();
+  if(a==='qmbank'){const x=HS_QB[+t.dataset.i];if(!x)return;B.v=x[0];B.a='';B.b='';tkSave();tkRe();return}
+  if(a==='qmtry'){const x=HS_QX[+t.dataset.i];if(!x)return;B.v=x;B.a='';B.b='';tkSave();tkRe();const el=$('#tkMain [data-tki="qma"]');try{el&&el.focus()}catch(e){}return}
+  if(a==='qmpick'){const x=HS_QB.find(y=>hsBare(y[0])===hsBare(B.v));const s=x&&x[1][+t.dataset.i];if(!s)return;
+    if(hsBare(B.a)===hsBare(s))B.a='';else if(hsBare(B.b)===hsBare(s))B.b='';else if(!B.a.trim())B.a=s;else if(!B.b.trim())B.b=s;else{toast('مظهران فقط: أزل أحدهما أولًا');return}tkSave();tkRe();return}
+  if(a==='qmclear'){if(!tkSure(t,'اضغط ثانيةً للمسح'))return;B.v='';B.a='';B.b='';tkSave();tkRe();return}
+  const tx=qmText(B);if(!tx)return;
+  if(a==='qmcopy'){try{navigator.clipboard.writeText(tx).then(()=>toast('نُسخ'),()=>toast('انسخه يدويًا'))}catch(e){toast('انسخه يدويًا')}return}
+  if(a==='qmplan'){const pk=qmPlanKey();if(!pk)return;fdPrefs.pl=fdPrefs.pl||{};fdPrefs.pl[pk]=Object.assign({},fdPrefs.pl[pk]||{},{val:tx.slice(0,1500)});fdSave();toast('وُضعت في مخطط الحصة');location.hash='#plan/'+pk;return}},
+ input(n,t){const B=qmS();const k={qmv:'v',qma:'a',qmb:'b'}[n];if(!k)return;B[k]=t.value.slice(0,k==='v'?60:140);tkSave();qmPaint()}};
+window.ALM_HS={rw:HS_RW,el:HS_EL,qb:HS_QB,value:qmValue,ind:qmInd,text:qmText,doc:rwDoc,state:()=>({rw:rwS(),qm:qmS()})};
+/*hs:end*/
+
 /* ================= v104: الإتاحة السريعة والبحث والطباعة (مراجعة النشرة ٩٩، الدفعة الأولى ١٫١١ و١٫١٢ و١٫١٣) =================
    ١) almNorm: تطبيع عربي واحد لطبقات البحث كلها: صفحات الدليل (normMap)، وأدواتي والدروس والحلول البصرية والخلاصة (tkNorm)،
       والبطاقات و«حلول المواقف» (fdNorm). الهمزات على الواو والياء همزة، و«يء» همزة (شيء = شئ)، والألف بأشكالها ألف، والتشكيل وعلامات المصحف تُحذف،
@@ -26294,7 +26613,7 @@ const CLOSINGS=[
  ['التزام الأسبوع','«إذا حدث… فسأفعل…» يُراجَع لاحقًا','التهذيب · السابع · حفظ القلب من الحقد والحسد'],
  ['سؤال للحصة القادمة','بها يُفتتح اللقاء التالي','علوم القرآن · السابع · الوحي وصوره'],
  ['التسميع الثنائي','آية لكل طالب، والمصحف مغلق ثم يُفتح','القرآن · السادس · المدثر (١–١٠)'],
- ['مظهر سلوكي جديد','يصوغه الصف للقيمة المستخرجة بصياغة المصدر (د.إ ص ٣٦)','الفقه · الثامن · صلاة العيدين']
+ ['مظهر سلوكي جديد','يصوغه الصف للقيمة المستخرجة بفعل مضارع للمتكلم: «أحافظ على…» (الحسينان، ٢٠٢٣، ص ٤٠٠)','الفقه · الثامن · صلاة العيدين']
 ];
 const ANA={
  head:['الترويسة','اليوم، والتاريخ الهجري والميلادي، ورقم الوحدة، والمجال، ورقم الدرس وعنوانه، والصف، والحصة','تُنقل كما في خطة التوزيع؛ والحصة بترتيبها من حصص الدرس (١ من ٢)'],
@@ -26306,7 +26625,7 @@ const ANA={
  tool:['أداة التقييم','أداة لكل نشاط، مع التنويع والشمول','أداة يجيب بها الستة عشر معًا: سبورات صغيرة أو سؤال مفصلي'],
  final:['التقويم النهائي','موضوعي ومقالي، يتناول المعرفي والوجداني والمهاري','تذكرة خروج متدرجة تعود إلى السؤال الأساسي'],
  out:['ناتج التعلم','من نواتج الدرس في الدليل','ينقله بنصه، ولا يخلطه بناتج الارتقاء'],
- val:['القيمة ومظاهرها','تُستخرج في مكانها، ومظاهرها بصياغة المصدر','تُستخرج من موقف أو معضلة يحللها الطلبة'],
+ val:['القيمة ومظاهرها','تُستخرج في مكانها بسؤال أو موقف؛ القيمة بصيغة المصدر، ومظهراها بفعل مضارع: للمتكلم على السبورة، وللغائب في الدفتر','تُستخرج من موقف أو معضلة يحللها الطلبة، ويكتبون مظهريها بصيغة المتكلم'],
  meth:['طرق التدريس','التعاوني والفردي، والحوار، والسرد، والعرض والاستدلال، والتطبيق','ما استُعمل فعلًا بأسمائه'],
  res:['الوسيلة · المصادر · بيئة التعلم','التنوع؛ والبيئة: الفصل أو المسجد المدرسي','ترتيب المقاعد المناسب للحوار (مادة ٢٧)'],
  hw:['الواجب · اللاصفي · الدرس القادم','سؤال من الكتاب، أو تطبيق على مواقف حياتية','مهمة قصيرة غير مكررة، منسّقة مع الزملاء']
