@@ -32,11 +32,19 @@ let DB,S,PH='design',OPEN=1,RUN=null,TICK=null;
 
 /* ---------- الحصص المحفوظة ---------- */
 const uid=()=>'L'+Date.now().toString(36)+Math.floor(Math.random()*1e5).toString(36);
+/* v137: الموضع المعتمد لاستخراج القيمة، بعد مناقشة حقائق الدرس ومفاهيمه (الحسينان، ٢٠٢٣، ص ٤٠٠):
+   في التربية الإسلامية ختام المحور الأخير قبل التقويم النهائي؛ وفي حصة القرآن القسم (٣) «المعنى الإجمالي ومقاصد الآيات» قبل التلاوة والحفظ (د.ق ص ٥٤) */
+function vHome(l){l=l||S;const last=l.segs.length-1;
+  if(l.subj==='qrn'){const i=l.segs.findIndex(x=>/المعنى الإجمالي|مقاصد الآيات/.test(x.n));return i>=0?i:Math.min(3,Math.max(0,last-1))}
+  return Math.max(0,last-1)}
 function fill(s){
   if(!s.id)s.id=uid();if(!s.at)s.at=Date.now();if(!s.cyc)s.cyc=1;if(!s.root)s.root=s.id;if(!Array.isArray(s.runs))s.runs=[];if(!Array.isArray(s.act))s.act=[];
   if(!s.ind||typeof s.ind!=='object')s.ind={};if(!s.voice||typeof s.voice!=='object')s.voice={n:0,peak:[],lost:[],next:''};
   ['peak','lost'].forEach(k=>{if(!Array.isArray(s.voice[k]))s.voice[k]=[]});if(s.voice.next==null)s.voice.next='';if(!s.voice.n)s.voice.n=0;
-  if(!s.by)s.by='self';if(!s.plan||typeof s.plan!=='object')s.plan={keep:'',change:'',when:''};if(s.lim==null)s.lim=[];if(s.needs==null)s.needs=[];if(s.src==null)s.src='';return s}
+  if(!s.by)s.by='self';if(!s.plan||typeof s.plan!=='object')s.plan={keep:'',change:'',when:''};if(s.lim==null)s.lim=[];if(s.needs==null)s.needs=[];if(s.src==null)s.src='';
+  /* حصة لم تُكتب قيمتها بعد وما زال موضعها على القيمة القديمة (التمهيد): تنتقل مرة واحدة إلى الموضع المعتمد؛ وغيرها اختيار صريح يبقى (vset) */
+  if(s.vh==null){if(!String(s.value||'').trim()&&!s.vseg&&Array.isArray(s.segs)&&s.segs.length)s.vseg=vHome(s);else s.vset=1;s.vh=1}
+  return s}
 function fromPreset(p,keep){
   return fill({v:1,subj:p.subj,grade:p.grade,title:keep?p.title:'',period:keep?p.period:'',mins:40,size:'m',
     segs:p.segs.map(s=>({n:keep?s.n:s.n.split(':')[0],what:keep?s.what:'',m40:s.m40,m45:s.m45,nt:s.nt||''})),
@@ -76,7 +84,10 @@ function checks(){
   c.push(S.needs.length?{s:4,ok:true,t:ar(S.needs.length)+' من حاجات الشعبة لها قرار ومؤشر'}:{s:4,ok:null,t:'اختر ما يغلب على شعبتك من الحاجات'});
   c.push(S.rise.trim()?{s:5,ok:true,t:'ناتج الارتقاء مكتوب ('+LV[S.riseLv]+')'}:{s:5,ok:null,t:'اكتب ناتج الارتقاء'});
   if(S.value.trim()){
-    c.push(S.vseg!==last?{s:5,ok:true,t:'القيمة تُستخرج في: '+S.segs[Math.min(S.vseg,last)].n}:{s:5,ok:false,t:'القيمة مؤجلة إلى آخر الحصة؛ استخرجها في التمهيد أو أحد المحاور'});
+    const at=Math.min(S.vseg,last),q=S.subj==='qrn';
+    c.push(last>0&&at===last?{s:5,ok:false,t:'القيمة مؤجلة إلى التقويم النهائي؛ استخرجها قبله في '+(q?'قسم المعنى الإجمالي':'ختام المحور الأخير')}
+      :at===vHome()?{s:5,ok:true,t:'القيمة تُستخرج في '+(q?'':'ختام ')+S.segs[at].n}
+      :{s:5,ok:null,t:'القيمة تُستخرج في: '+S.segs[at].n+'؛ والمعتمد في الدليل '+(q?'قسم المعنى الإجمالي قبل التلاوة والحفظ':'ختام المحور الأخير قبل التقويم النهائي')});
     const m=S.mazhar.trim();
     /* v136: المظهر بفعل مضارع (الحسينان، ٢٠٢٣، ص ٤٠٠–٤٠١): للمتكلم على السبورة، ويجوز الغائب في الدفتر؛ والمصدر يُنبَّه إليه */
     c.push(!m?{s:5,ok:null,t:'اكتب المظهر السلوكي بفعل مضارع: «أ…» كما يكتبه المتعلم'}:/^(ال|إ)/.test(m)?{s:5,ok:false,t:'المظهر يبدو مصدرًا؛ اكتبه بفعل مضارع: «أحافظ على…» لا «المحافظة على…»'}:/[،,؛;]\s*و?[أآ]\S{2,}/.test(m)?{s:5,ok:false,t:'في المظهر فعلان؛ اكتفِ بفعل واحد في العبارة'}:{s:5,ok:true,t:'المظهر السلوكي مكتوب'});
@@ -422,7 +433,7 @@ function refresh(){
 }
 
 /* ---------- الأحداث ---------- */
-function reindex(fn){S.peak=fn(S.peak,-1);S.vseg=Math.max(0,fn(S.vseg,0));S.techs.forEach(t=>{t.seg=fn(t.seg,-1)})}
+function reindex(fn){S.peak=fn(S.peak,-1);const v=fn(S.vseg,-1);if(v<0)S.vset=0;S.vseg=(v<0||!S.vset)?vHome():v;S.techs.forEach(t=>{t.seg=fn(t.seg,-1)})}
 function onInput(e){
   const t=e.target,d=t.dataset,chg=e.type==='change';
   if(t.id==='lbFile'){if(chg&&t.files[0])readFile(t.files[0]);return}
@@ -430,7 +441,7 @@ function onInput(e){
     if(d.k==='subj'){if(t.value!==S.subj){const keep={id:S.id,root:S.root,cyc:S.cyc,grade:S.grade,title:S.title,period:S.period,mins:S.mins,size:S.size},i=DB.list.indexOf(S);S=Object.assign(blank(t.value),keep);DB.list[i]=S}drawAll();return}
     if(d.k==='mins'){S.mins=+t.value;drawAll();return}
     if(d.k==='size'){S.size=t.value;draw(3);refresh();return}
-    S[d.k]=(d.k==='riseLv'||d.k==='vseg')?+t.value:t.value;
+    S[d.k]=(d.k==='riseLv'||d.k==='vseg')?+t.value:t.value;if(d.k==='vseg')S.vset=1;
     if((d.k==='title'||d.k==='period')&&chg)lessons();
   }else if(d.seg!=null){
     const s=S.segs[+d.seg];

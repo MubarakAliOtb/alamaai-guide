@@ -216,3 +216,6 @@ html[data-model="2"][data-view="lab"] :is(.lx-top,.lx-tabs,#lxLes,#lxBody,#lbMsg
 html[data-model="2"] .lx-run{display:none!important}
 html[data-model="2"] .lx-gtop .bnd-row{display:none!important}
 }
+
+/* v137: بطاقة «ناتج الارتقاء» الداكنة في الحصة المحلولة: فقرتها كانت بلون خلفيتها، لأن قاعدة نص المقالة في طبقة الهوية (.article :is(p,li)) أخصّ من قاعدة البطاقة نفسها */
+html[data-model="2"] .article .lx-idea.depth :is(p,li,b){color:inherit}
