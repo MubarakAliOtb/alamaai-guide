@@ -25529,6 +25529,8 @@ TK_PAGES.rawi={render(M){const B=rwS();const r=hsRw(B.id);
 const HS_QB=[['العبادة',['أنوي في عبادتي طاعة الله جل جلاله.','أؤدي الصلاة في وقتها.','أؤدي العبادة على أكمل وجه.']],['العلم',['أجالس العلماء.','أشتري الكتب النافعة.','أقرأ العلوم الدينية والدنيوية.']],['العمل',['أحترم العمل ولو كان بسيطًا.','أسعى في طلب الرزق.','أجتهد في عملي.']],['الحلم',['أضبط نفسي عند الغضب.','أتقبل أعذار الآخرين.','أقابل السيئة بالحسنة.']],['الإخاء',['ألقي تحية الإسلام.','أزور إخواني المسلمين.','أقضي حاجة المحتاجين.']],['النظافة',['ألبس الثياب النظيفة.','أتطيب عند الذهاب إلى المسجد.','أرمي المخلفات في سلة المهملات.']],['برّ الوالدين',['أطيع أمي وأبي.','أقبل رأسيهما كل يوم.','أدعو لهما بالرحمة والمغفرة.']],['كفالة اليتيم',['أمسح على رأس اليتيم.','أحض على مساعدة اليتيم.','أبتعد عن أكل مال اليتيم.']],['احترام الكبير',['أبدأ بالسلام عليه إذا لقيته.','أقف احترامًا للكبير إذا دخل عليَّ.','أتحدث معه بأدبٍ واحترام.']]];
 const HS_QX=['التمسك بالكتاب والسنة','الإحسان','كف اللسان','حب الخير','الصبر'];
 const hsBare=s=>String(s||'').replace(/[ً-ْٰـ]/g,'').replace(/\s+/g,' ').trim();
+/* للمطابقة فقط: بلا علامة الترقيم الأخيرة، فـ«أجالس العلماء» و«أجالس العلماء.» عبارة واحدة */
+const hsKey=s=>hsBare(s).replace(/[.؟!،؛:\s]+$/,'');
 const HS_VAGUE=['حرص','مبادرة','اقتداء'];
 const HS_NOUN_A=['أداء','أخذ','أمر','أثر'];
 const HS_KIN=/^وأ(بي|مي|خي|ختي|هلي|قاربي|صدقائي|صحابي|ساتذتي|جدادي|سرتي|ولادي|بنائي|خواتي|بوي|عمامي|خوالي|رحامي)$/;
@@ -25547,7 +25549,7 @@ function qmInd(v,other){const t=hsBare(v);if(!t)return [];const out=[];const f=t
   else if(/^[أآ]/.test(f)){if(!out.some(x=>x[0]==='no'))out.push(['ok','فعل مضارع للمتكلم.'])}
   else if(/^[يتن]/.test(f))out.push(['tip','صيغة الغائب أو الجمع تصلح لدفتر التحضير؛ وعلى السبورة يكتبه المتعلم بصيغة المتكلم: «أ…» (ص ٤٠٠–٤٠١).']);
   else out.push(['tip','ابدأ المظهر بفعل مضارع للمتكلم: «أ…» (ص ٤٠٠).']);
-  if(other&&hsBare(other)===t)out.push(['tip','المظهران متطابقان.']);return out}
+  if(other&&hsKey(other)===hsKey(t))out.push(['tip','المظهران متطابقان.']);return out}
 const qmCk=a=>a.map(([k,x])=>`<p class="hs-ck ${k}">${tkI(k==='ok'?'check':k==='no'?'close':'flag')}<span>${esc(x)}</span></p>`).join('');
 function qmS(){const B=TK.qm=(TK.qm&&typeof TK.qm==='object')?TK.qm:{};['v','a','b'].forEach(k=>{B[k]=String(B[k]||'').slice(0,k==='v'?60:140)});return B}
 const qmDot=s=>{s=String(s||'').trim();return s&&!/[.؟!]$/.test(s)?s+'.':s};
@@ -25555,17 +25557,22 @@ function qmText(B){const L=[];if(B.v.trim())L.push('القيمة: '+B.v.trim());
 function qmOut(B){const m=[B.a,B.b].map(qmDot).filter(Boolean);if(!B.v.trim()&&!m.length)return '<p class="tk-tip">اكتب القيمة ومظهريها، أو اختر من أمثلة الكتاب، فتظهر هنا كما تُكتب على السبورة.</p>';
   return `<div class="hs-board"><small>على السبورة وفي دفتر المتعلم</small><b>${esc(B.v.trim()||'القيمة')}</b>${m.length?`<ol>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</div>`}
 const qmPlanKey=()=>{const a=tkArgs||[];return a[0]==='p'&&a[1]&&fdLessonOf(a[1])?a[1]:''};
-function qmPaint(){const B=qmS();const set=(id,h)=>{const el=document.getElementById(id);if(el)el.innerHTML=h};set('qmVc',qmCk(qmValue(B.v)));set('qmAc',qmCk(qmInd(B.a,'')));set('qmBc',qmCk(qmInd(B.b,B.a)));set('qmOut',qmOut(B));
+/* مثال الكتاب المطابق للقيمة المكتوبة الآن، ومظاهره: يُرسمان مع كل إدخال حتى لا يبقى اختيار قديم بعد تغيير القيمة باليد */
+const qmBank=B=>HS_QB.find(x=>hsKey(x[0])===hsKey(B.v));
+function qmIndHTML(B){const bank=qmBank(B);if(!bank)return '';
+  return `<div class="hs-bank"><span class="tk-lbl">مظاهر «${esc(bank[0])}» في الكتاب: اختر مظهرين</span><div class="x9-chips hs-ind">${bank[1].map((x,i)=>{const on=hsKey(B.a)===hsKey(x)||hsKey(B.b)===hsKey(x);return `<button type="button" class="x9-chip${on?' on':''}" data-tk="qmpick" data-i="${i}" aria-pressed="${on}">${esc(x)}</button>`}).join('')}</div></div>`}
+function qmPaint(){const B=qmS();const set=(id,h)=>{const el=document.getElementById(id);if(el)el.innerHTML=h};set('qmVc',qmCk(qmValue(B.v)));set('qmAc',qmCk(qmInd(B.a,'')));set('qmBc',qmCk(qmInd(B.b,B.a)));set('qmOut',qmOut(B));set('qmInd',qmIndHTML(B));
+  const bank=qmBank(B);$$('#tkMain [data-tk="qmbank"]').forEach(b=>{const on=!!bank&&HS_QB[+b.dataset.i]===bank;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
   const has=!!(B.v.trim()||B.a.trim()||B.b.trim());$$('#tkMain [data-qmneed]').forEach(b=>{b.disabled=!has})}
-TK_PAGES.qima={render(M){const B=qmS();const pk=qmPlanKey();const L=pk?fdLessonOf(pk):null;const bank=HS_QB.find(x=>hsBare(x[0])===hsBare(B.v));
+TK_PAGES.qima={render(M){const B=qmS();const pk=qmPlanKey();const L=pk?fdLessonOf(pk):null;
   M.innerHTML=`${L?`<p class="hs-from">لحصة: <b>${esc(L[2])}</b> · ما تصوغه هنا يعود إلى حقل «القيمة ومظاهرها السلوكية» في مخطط حصتك.</p>`:''}
    <div class="hs-grid"><div class="hs-col">
     <section class="tk-card"><h3>١. القيمة</h3><p class="tk-tip">كلمة أو كلمتان بصيغة المصدر، بمدلول واضح ومحدد: «الصدق»، «بر الوالدين». وقيمة واحدة مناسبة مباشرة لموضوع الدرس.</p>
      <input class="tk-in" data-tki="qmv" maxlength="60" value="${esc(B.v)}" placeholder="اكتب القيمة" aria-label="القيمة"><div class="hs-cks" id="qmVc" aria-live="polite"></div>
-     <div class="hs-bank"><span class="tk-lbl">من أمثلة الكتاب</span><div class="x9-chips">${HS_QB.map((x,i)=>`<button type="button" class="x9-chip${bank===x?' on':''}" data-tk="qmbank" data-i="${i}" aria-pressed="${bank===x}">${esc(x[0])}</button>`).join('')}</div></div>
+     <div class="hs-bank"><span class="tk-lbl">من أمثلة الكتاب</span><div class="x9-chips">${HS_QB.map((x,i)=>`<button type="button" class="x9-chip" data-tk="qmbank" data-i="${i}" aria-pressed="false">${esc(x[0])}</button>`).join('')}</div></div>
      <div class="hs-bank"><span class="tk-lbl">تمرين الكتاب: اكتب مظاهرها أنت</span><div class="x9-chips">${HS_QX.map((x,i)=>`<button type="button" class="x9-chip" data-tk="qmtry" data-i="${i}">${esc(x)}</button>`).join('')}</div></div></section>
     <section class="tk-card"><h3>٢. مظهران سلوكيان</h3><p class="tk-tip">بفعل مضارع للمتكلم كما يكتبه المتعلم: «أذاكر دروسي». مظهران فقط، وكل مظهر في عبارة بفعل واحد. ويُؤخذان من أفواه المتعلمين ثم تصوغهما.</p>
-     ${bank?`<div class="hs-bank"><span class="tk-lbl">مظاهر «${esc(bank[0])}» في الكتاب: اختر مظهرين</span><div class="x9-chips hs-ind">${bank[1].map((x,i)=>{const on=hsBare(B.a)===hsBare(x)||hsBare(B.b)===hsBare(x);return `<button type="button" class="x9-chip${on?' on':''}" data-tk="qmpick" data-i="${i}" aria-pressed="${on}">${esc(x)}</button>`}).join('')}</div></div>`:''}
+     <div id="qmInd"></div>
      <label class="tk-lb">المظهر الأول<input class="tk-in" data-tki="qma" maxlength="140" value="${esc(B.a)}" placeholder="أ…"></label><div class="hs-cks" id="qmAc" aria-live="polite"></div>
      <label class="tk-lb">المظهر الثاني<input class="tk-in" data-tki="qmb" maxlength="140" value="${esc(B.b)}" placeholder="أ…"></label><div class="hs-cks" id="qmBc" aria-live="polite"></div></section></div>
    <div class="hs-col"><section class="tk-card hs-res"><h3>٣. ما تكتبه</h3><div id="qmOut"></div>
@@ -25586,8 +25593,8 @@ TK_PAGES.qima={render(M){const B=qmS();const pk=qmPlanKey();const L=pk?fdLessonO
  act(a,t){const B=qmS();
   if(a==='qmbank'){const x=HS_QB[+t.dataset.i];if(!x)return;B.v=x[0];B.a='';B.b='';tkSave();tkRe();return}
   if(a==='qmtry'){const x=HS_QX[+t.dataset.i];if(!x)return;B.v=x;B.a='';B.b='';tkSave();tkRe();const el=$('#tkMain [data-tki="qma"]');try{el&&el.focus()}catch(e){}return}
-  if(a==='qmpick'){const x=HS_QB.find(y=>hsBare(y[0])===hsBare(B.v));const s=x&&x[1][+t.dataset.i];if(!s)return;
-    if(hsBare(B.a)===hsBare(s))B.a='';else if(hsBare(B.b)===hsBare(s))B.b='';else if(!B.a.trim())B.a=s;else if(!B.b.trim())B.b=s;else{toast('مظهران فقط: أزل أحدهما أولًا');return}tkSave();tkRe();return}
+  if(a==='qmpick'){const x=qmBank(B);const s=x&&x[1][+t.dataset.i];if(!s)return;
+    if(hsKey(B.a)===hsKey(s))B.a='';else if(hsKey(B.b)===hsKey(s))B.b='';else if(!B.a.trim())B.a=s;else if(!B.b.trim())B.b=s;else{toast('مظهران فقط: أزل أحدهما أولًا');return}tkSave();tkRe();return}
   if(a==='qmclear'){if(!tkSure(t,'اضغط ثانيةً للمسح'))return;B.v='';B.a='';B.b='';tkSave();tkRe();return}
   const tx=qmText(B);if(!tx)return;
   if(a==='qmcopy'){try{navigator.clipboard.writeText(tx).then(()=>toast('نُسخ'),()=>toast('انسخه يدويًا'))}catch(e){toast('انسخه يدويًا')}return}
