@@ -106,6 +106,15 @@ if broken:
     for f, sec, h in broken[:20]:
         print('      [%s | %s] #%s' % (f, sec, h))
 
+# مراجع الحسينان (v138): كل سنة يُحال إليها في الدليل أو في صفحة الجزء الثامن عشر لها مدخل في قائمة مراجع الملف نفسه
+for f in ('index.html', 'lxd/index.html'):
+    cited = set(re.findall(r'الحسينان،?\s*\(?(٢٠\d\d)', SRC[f]))
+    listed = set(re.findall(r'الحسينان، سالم يوسف\. \((٢٠\d\d)\)', SRC[f]))
+    miss = sorted(cited - listed)
+    if miss:
+        bad += len(miss)
+        print('  ✗ مراجع: [%s] يحيل إلى الحسينان (%s) بلا مدخل في قائمة مراجعه.' % (f, '، '.join(miss)))
+
 print('  أقسام %d، أجزاء %d' % (len(secs), len(parts)))
 # فهرس بحث «الحلول البصرية» في الدليل: يجب أن يطابق صفحات المنصة
 if subprocess.run([sys.executable, str(R / 'm2' / 'vsidx.py'), '--check'], capture_output=True).returncode:
