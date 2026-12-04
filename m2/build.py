@@ -29,6 +29,8 @@ ct_css += (M / 'vc.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'vc.j
 ct_css += (M / 'pl.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pl.js').read_text(encoding='utf-8')
 # «ملفي» (v140): الاسم والمدرسة وموجز العمل و«ما أحتاجه» و«إعداداتي» في رأس #me
 ct_css += (M / 'me.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'me.js').read_text(encoding='utf-8')
+# «قَبَس» (v141): بطاقات الحوار والتدبّر للشاشة، مع تحرير البطاقات والفئات الخاصة (#tk/qabas)
+ct_css += (M / 'qb.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'qb-data.js').read_text(encoding='utf-8') + '\n' + (M / 'qb.js').read_text(encoding='utf-8')
 # «الحلول البصرية» للمادتين وشاشة الحصة (v132): vx-data.js أمثلة المادتين، وvx.js المحرك التفاعلي، يُحقنان داخل السكربت الرئيسي في vsc/index.html، وvx.css مع أنماطها
 vx_css = (M / 'vx.css').read_text(encoding='utf-8'); vx_data = (M / 'vx-data.js').read_text(encoding='utf-8'); vx_js = '\n'.join((M / f).read_text(encoding='utf-8') for f in ('vx-tpl.js', 'vx-play.js', 'vx.js'))
 # «نظام الصور الموحّد» (v132): رأس مصوَّر بعرض الصفحة وفواصل، للحلول البصرية وهندسة تجربة التعلّم كما في رئيسية الدليل
