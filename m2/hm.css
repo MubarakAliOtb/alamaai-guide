@@ -1,0 +1,76 @@
+/* رأس الرئيسية الجديد (m2/hm.js): بلا صورة خلف النص. النص وبطاقة الحصة في عمود، والصورة المتحركة في الآخر.
+   الألوان بـrgb() وقيم الليل مكتوبة هنا صراحة، فلا تعيد طبقة الليل المولَّدة تلوينها. */
+html[data-model="2"] .al .al-hero2{--hw-stage:rgb(237,233,254);--hw-card:rgb(255,255,255);--hw-out:rgb(30,27,75);--hw-line:rgb(221,214,254);--hw-dash:rgb(196,181,253);--hw-acc:rgb(52,211,153);--hw-ring:rgb(196,181,253);padding-top:20px}
+html[data-model="2"][data-theme="dark"] .al .al-hero2{--hw-stage:rgb(59,49,118);--hw-card:rgb(245,243,255);--hw-out:rgb(20,18,58);--hw-dash:rgb(167,139,250);--hw-ring:rgb(91,75,176)}
+@media (prefers-color-scheme:dark){html[data-model="2"]:not([data-theme="light"]) .al .al-hero2{--hw-stage:rgb(59,49,118);--hw-card:rgb(245,243,255);--hw-out:rgb(20,18,58);--hw-dash:rgb(167,139,250);--hw-ring:rgb(91,75,176)}}
+html[data-model="2"] .al .al-hero2 .al-hgrid{display:grid;gap:0;padding-bottom:8px}
+html[data-model="2"] .al .al-hero2 .al-hgrid>*{min-width:0}
+html[data-model="2"] .al .al-hero2 .al-hi{margin:0;font-size:14px;color:var(--s-ink2);opacity:1}
+html[data-model="2"] .al .al-hero2 h1{margin:2px 0 12px;font-size:clamp(28px,6.4vw,44px);line-height:1.25;font-weight:700;color:var(--s-ink);text-wrap:balance}
+html[data-model="2"] .al .al-hero2 .al-wel{margin:-4px 0 12px;max-width:46ch;font-size:15.5px;line-height:1.8;color:var(--s-ink2)}
+html[data-model="2"] .al .al-hero2 .al-chip{border-color:var(--s-line2);color:var(--s-ink);background:var(--s-paper)}
+html[data-model="2"] .al .al-hero2 .al-chip:hover{background:var(--s-pri-50);border-color:var(--s-pri-200)}
+html[data-model="2"] .al .al-hero2 .al-chip[aria-pressed="true"]{background:var(--s-pri-100);border-color:var(--s-pri-300);color:var(--s-pri-d)}
+html[data-model="2"] .al .al-hero2 .al-chip:focus-visible{outline:2px solid var(--s-pri);outline-offset:3px}
+html[data-model="2"] .al .al-hero2 .al-card{position:relative;z-index:1;margin-top:-34px;border:1px solid var(--s-line)}
+html[data-model="2"] .al .hw-art{position:relative;margin:10px auto 0;max-width:520px;width:100%}
+html[data-model="2"] .al .hw-art svg{display:block;width:100%;height:auto;overflow:visible}
+html[data-model="2"] .al .hw-w{display:none}
+@media (min-width:1024px){
+  html[data-model="2"] .al .al-hero2{padding-top:36px}
+  html[data-model="2"] .al .al-hero2 .al-hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:40px;align-items:start;padding-bottom:20px}
+  html[data-model="2"] .al .al-hero2 .al-htx{grid-column:1;grid-row:1}
+  html[data-model="2"] .al .hw-art{grid-column:2;grid-row:1 / span 2;margin:0;max-width:none}
+  html[data-model="2"] .al .hw-w{display:block}html[data-model="2"] .al .hw-n{display:none}
+  html[data-model="2"] .al .al-hero2 .al-card{grid-column:1;grid-row:2;margin-top:24px}
+}
+/* الصورة: الحالة الساكنة هي الصورة النهائية، والحركة فوقها */
+.hw text{font-family:"Alm Sans Arabic",Tahoma,sans-serif;font-weight:700;text-anchor:middle;fill:var(--hw-out);user-select:none;-webkit-user-select:none}
+.hw .hw-c.off text{fill:var(--hw-dash)}
+.hw-c[data-alpick]{cursor:pointer}
+.hw-cd{transition:stroke .2s}
+.hw-c.on .hw-cd{stroke:rgb(109,40,217);stroke-width:3.5}
+.hw-lift{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.hw-c.on .hw-lift{transform:translateY(calc(var(--lift) * -1))}
+.hw-rb{transform:scaleY(0);transition:transform .2s ease-in}
+.hw-c.on .hw-rb{transform:scaleY(1);transition:transform .32s cubic-bezier(.2,.8,.2,1) .08s}
+.hw-fly{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br))}
+.hw-page{opacity:0}
+.hw.none .hw-fly{opacity:1;transform:translate(var(--sx),var(--sy)) scale(1.35)}
+@media (hover:hover) and (pointer:fine){.hw-c[data-alpick]:hover .hw-cd{stroke:rgb(109,40,217)}}
+@keyframes hwTw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes hwBobA{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hwBobB{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes hwFlip{0%,84%{opacity:0;transform:skewY(0deg) scaleX(1)}85%{opacity:1;transform:skewY(0deg) scaleX(1)}90%{opacity:1;transform:skewY(8deg) scaleX(.42)}92.5%{opacity:1;transform:skewY(9deg) scaleX(0)}95%{opacity:1;transform:skewY(-8deg) scaleX(-.42)}100%{opacity:1;transform:skewY(0deg) scaleX(-1)}}
+@keyframes hwFlow{to{stroke-dashoffset:-11}}
+.hw-tw{animation:hwTw 3.2s ease-in-out infinite}
+.hw-bob{animation:hwBobA calc(4.6s + var(--i) * .45s) ease-in-out calc(var(--i) * -1.3s) infinite}
+.hw-c.b .hw-bob{animation-name:hwBobB}
+.hw-page{animation:hwFlip 9s ease-in-out 1.5s infinite}
+.hw-tr path{animation:hwFlow 1.8s linear infinite}
+@keyframes hwBookIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes hwRise{from{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.3)}}
+@keyframes hwPop{from{opacity:0;transform:scale(.5)}}
+@keyframes hwFade{from{opacity:0}}
+@keyframes hwHide{from,to{opacity:0}}
+@keyframes hwLift{from{transform:translateY(0)}}
+@keyframes hwFly{0%{opacity:1;transform:translate(var(--sx),var(--sy)) rotate(0deg) scale(1.35)}99%{opacity:1;transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(1)}100%{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(1)}}
+.hw.is-intro .hw-book{animation:hwBookIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.hw.is-intro .hw-tr,.hw.is-intro .hw-src{animation:hwFade .5s ease-out .25s backwards}
+.hw.is-intro .hw-c{animation:hwRise .7s cubic-bezier(.2,.8,.2,1) calc(.35s + var(--i) * .11s) backwards}
+.hw.is-intro .hw-ck{animation:hwPop .3s cubic-bezier(.2,.8,.2,1) calc(1.45s + var(--i) * .09s) backwards}
+.hw.is-intro .hw-fly{animation:hwFly .75s cubic-bezier(.6,0,.3,1) 2.05s both}
+.hw.is-intro.none .hw-fly{animation:none}
+.hw.is-intro .hw-c.first .hw-rb{animation:hwHide .01s linear 2.79s backwards}
+.hw.is-intro .hw-c.first .hw-lift{animation:hwLift .35s cubic-bezier(.2,.8,.2,1) 2.8s backwards}
+.hw.is-intro .hw-bob{animation-delay:3.2s}
+.hw.is-intro .hw-page{animation-delay:4.4s}
+.hw-art.still .hw,.hw-art.still .hw *{animation:none!important}
+.hw-art.off .hw *{animation-play-state:paused}
+html[data-model="2"] .al .hw-pp{position:absolute;inset-block-start:16%;inset-inline-start:7%;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:999px;border:1px solid var(--s-line2);background:var(--s-paper);color:var(--s-ink2);cursor:pointer}
+html[data-model="2"] .al .hw-pp::before{content:"";position:absolute;inset:-6px}
+html[data-model="2"] .al .hw-pp svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html[data-model="2"] .al .hw-pp .pp-play{display:none}
+html[data-model="2"] .al .hw-pp[aria-pressed="true"] .pp-play{display:block}html[data-model="2"] .al .hw-pp[aria-pressed="true"] .pp-pause{display:none}
+@media (max-width:1023.98px){html[data-model="2"] .al .hw-pp{inset-block-start:auto;inset-block-end:46px;inset-inline-start:auto;inset-inline-end:10px}}
+@media (prefers-reduced-motion:reduce){.hw,.hw *{animation:none!important;transition:none!important}html[data-model="2"] .al .hw-pp{display:none}}
