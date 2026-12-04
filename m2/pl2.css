@@ -1,0 +1,13 @@
+/* «مخطط حصتي»: كتابة أقل (m2/pl2.js) */
+html[data-model="2"] .pl2-mode{display:inline-flex;gap:4px;padding:3px;margin-top:10px;border:1px solid var(--s-line);border-radius:12px;background:var(--s-paper)}
+html[data-model="2"] .pl2-mode button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--s-ink2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+html[data-model="2"] .pl2-mode button[aria-pressed="true"]{background:rgb(109,40,217);color:rgb(255,255,255)}
+html[data-model="2"] #fdPlan.pl2-lite .plan-tip,html[data-model="2"] #fdPlan.pl2-lite .plan-off,html[data-model="2"] #fdPlan.pl2-lite .plan-top>p{display:none}
+html[data-model="2"] .pl2-sug{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+html[data-model="2"] .pl2-sug small{width:100%;font-size:12.5px;color:var(--s-ink2)}
+html[data-model="2"] .pl2-c{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:40px;padding:6px 12px;border:1px dashed var(--s-pri-200);border-radius:12px;background:var(--s-pri-50);color:var(--s-ink);font:inherit;font-size:13.5px;text-align:start;cursor:pointer}
+html[data-model="2"] .pl2-c span{line-height:1.6}
+html[data-model="2"] .pl2-c em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--s-paper);color:var(--s-pri-d)}
+html[data-model="2"] .pl2-c:hover{border-style:solid}
+html[data-model="2"] .pl2-c.used{opacity:.55;border-style:solid}
+@media print{.pl2-sug,.pl2-mode{display:none!important}}
