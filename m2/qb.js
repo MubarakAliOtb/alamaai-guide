@@ -28,10 +28,10 @@ function face(c,x,n,o){o=o||{};const deep=o.deep!==false,isL=c.k==='lens';
   const body=isL?`<p class="qbc-ln">${esc(x.q||'')}</p>${x.tag?`<span class="qbc-tag">${esc(x.tag)}</span>`:''}<p class="qbc-lt">${esc(x.t||'')}</p>`
    :(x.a||x.b)?`<p class="qbc-ask">أيّهما تختار؟ ولماذا؟</p><div class="qbc-opt a"><span>أ</span><p>${esc(x.a||'')}</p></div><span class="qbc-or">أم</span><div class="qbc-opt b"><span>ب</span><p>${esc(x.b||'')}</p></div>`
    :`${x.ay?`<div class="qbc-ay"><p>${esc(x.ay)}</p>${x.ref?`<span>${esc(x.ref)}</span>`:''}</div>`:''}<p class="qbc-q">${esc(x.q||'')}</p>`;
-  return `<article class="qbc qbc-f${o.big?' big':''}" ><header>${disc(c,o.big?22:16)}<span class="qbc-cat"><b>${esc(c.n)}</b><small>${esc(c.sub||'')}</small></span>${n!=null?`<span class="qbc-num">${bgN(n)}</span>`:''}</header>
+  return `<article class="no-m2 qbc qbc-f${o.big?' big':''}" ><header>${disc(c,o.big?22:16)}<span class="qbc-cat"><b>${esc(c.n)}</b><small>${esc(c.sub||'')}</small></span>${n!=null?`<span class="qbc-num">${bgN(n)}</span>`:''}</header>
    <div class="qbc-mid">${body}</div>${x.dp?`<footer class="qbc-dp${deep?'':' shut'}"><span>${isL?'ثم':'غُص أعمق'}</span><p>${esc(x.dp)}</p></footer>`:''}</article>`}
 function back(c,count){const bg=c.k==='khy'?'linear-gradient(90deg,#14B8A6 50%,#2563EB 50%)':c.bg;
-  return RGB(`<span class="qbc qbc-b" style="background:${bg}"><i class="qbc-r1"></i><i class="qbc-r2"></i><span class="qbc-badge"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="${c.k==='khy'?'#2563EB':c.bg==='#DCE7FF'?NAVY:c.bg}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.ic}</svg><b>${esc(c.n)}</b><small>${esc(c.sub||'')}</small></span>${count!=null?`<span class="qbc-cnt">${bgN(count)} بطاقة</span>`:''}</span>`)}
+  return RGB(`<span class="no-m2 qbc qbc-b" style="background:${bg}"><i class="qbc-r1"></i><i class="qbc-r2"></i><span class="qbc-badge"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="${c.k==='khy'?'#2563EB':c.bg==='#DCE7FF'?NAVY:c.bg}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.ic}</svg><b>${esc(c.n)}</b><small>${esc(c.sub||'')}</small></span>${count!=null?`<span class="qbc-cnt">${bgN(count)} بطاقة</span>`:''}</span>`)}
 /* ---------- الحالة في الذاكرة ---------- */
 let tab=store.get('qbTab','draw'),cur=null,lens=null,deep=false,used={},edCat='tad',editing=null,tmr=null,left=0,newCat=false;
 function pick(d,k){const c=catOf(d,k);if(!c)return null;const L=list(d,c);if(!L.length)return null;used[k]=used[k]||[];if(used[k].length>=L.length)used[k]=[];
@@ -48,7 +48,7 @@ function vDraw(d){const C=cats(d).filter(c=>c.k!=='lens'),Ls=catOf(d,'lens');
       <button type="button" class="qb-b qb-t${tmr?' run':''}" data-tk="qb-timer">${tkI(tmr?'pause':'play')}<span id="qbT">${tmr?bgN(left):'60'}</span> ثانية</button>
       <button type="button" class="qb-b pri" data-tk="qb-draw" data-k="${cur.k}">${tkI('shuffle')}بطاقة أخرى</button>
       <button type="button" class="qb-b" data-tk="qb-full" aria-label="ملء الشاشة">${tkI('full')}</button></div>`}}
-  return `<div class="qb-deck">${tiles}<button type="button" class="qb-tile rnd" data-tk="qb-draw" data-k="*"><span class="qbc qbc-b qbc-rnd">${tkI('shuffle')}<b>عشوائي</b><small>من كل الفئات</small></span></button></div><section class="qb-stage" id="qbStage" aria-live="polite">${stage}</section>`}
+  return `<div class="qb-deck">${tiles}<button type="button" class="qb-tile rnd" data-tk="qb-draw" data-k="*"><span class="no-m2 qbc qbc-b qbc-rnd">${tkI('shuffle')}<b>عشوائي</b><small>من كل الفئات</small></span></button></div><section class="qb-stage" id="qbStage" aria-live="polite">${stage}</section>`}
 /* ---------- بطاقاتي ---------- */
 const fld=(k,l,v,ph,area)=>`<label class="qb-fl"><span>${l}</span>${area?`<textarea data-qbf="${k}" maxlength="240" rows="2" placeholder="${ph||''}">${esc(v||'')}</textarea>`:`<input data-qbf="${k}" maxlength="${k==='ay'?160:120}" value="${esc(v||'')}" placeholder="${ph||''}">`}</label>`;
 function form(c,x){const isL=c.k==='lens',two=c.k==='khy'||(x&&(x.a||x.b));x=x||{};
@@ -78,9 +78,35 @@ function vHow(){const ol=a=>`<ol class="qb-steps">${a.map(x=>`<li>${x}</li>`).jo
    <section class="qb-pane"><h3>أنماط اللعب</h3>${ol(['<b>الدائرة:</b> بطاقة واحدة للجميع، وكل إجابة تضيف فكرة جديدة لا تكرارًا.','<b>الثنائيات:</b> اسأل زميلك، ثم اعرض إجابته هو لا إجابتك.','<b>دقيقة واحدة:</b> أجب في ستين ثانية بالضبط.','<b>المناظرة المصغّرة:</b> في «بين خيرين» ينقسم الصف فريقين، ثم يتبادلان المواقع.','<b>دفتر التأمل:</b> اختر بطاقة واكتب عنها في دفترك.'])}</section>
    <section class="qb-pane"><h3>للمعلم: في الحصة</h3>${ol(['<b>شرارة البداية:</b> بطاقة واحدة في أول ثلاث دقائق من الحصة.','<b>بطاقة الخروج:</b> سؤال «غُص أعمق» يُكتب في آخر الحصة.','<b>اربط بالدرس:</b> «تدبّر» للقرآن، و«لو كنتَ هناك» للسيرة، و«بين خيرين» للفقه.','<b>مجلس الحوار:</b> عشر دقائق أسبوعيًّا مع عدسة تفكير.','<b>ملف الإنجاز:</b> أعمق إجابة مكتوبة تدخل ملف الطالب.'])}</section>
    <section class="qb-pane"><h3>آداب المجلس</h3>${ol(['أصغِ حتى يُتمّ صاحبك كلامه.','انقد الفكرة، واحترم صاحبها.','«لا أعلم» إجابة محترمة.','ما يُقال في الحلقة يبقى فيها.','لك أن تقول «أمرّر» مرة واحدة.'])}<p class="qb-sub">أسئلة «مِرآة» و«غَوص» قد تفتح شأنًا خاصًّا أو سؤالًا عقديًّا حساسًا: لا يُجبر أحد على الإجابة، وما يحتاج متابعة يُنقل إلى لقاء فردي. والمسائل الفقهية والعقدية تُجاب بما في الكتاب المدرسي، وما لا نصّ فيه يُقال فيه: الله أعلم.</p><a class="qb-lnk" href="#part-27">الملحق كاملًا في الدليل</a></section></div>`}
-const TABS=[['draw','اسحب'],['edit','بطاقاتي'],['how','طريقة اللعب']];
+/* ---------- اطبع: تسع بطاقات ٦٣×٨٨ مم في ورقة A4، والظهور في ورقة تليها معكوسة للقلب على الحافة الطويلة ---------- */
+let psel=null,pback=true,pblank=false;
+function selOf(d){const C=cats(d);if(!psel)psel=C.filter(c=>!c.custom).map(c=>c.k);psel=psel.filter(k=>C.some(c=>c.k===k));return psel}
+function items(d){const out=[];cats(d).forEach(c=>{if(!selOf(d).includes(c.k))return;list(d,c).forEach((x,i)=>out.push({c,x,n:i+1}))});
+  if(pblank){while(out.length%9)out.push(null);for(let i=0;i<9;i++)out.push({blank:true})}return out}
+function blankFace(){return `<article class="no-m2 qbc qbc-f qbc-blank"><header><span class="qbc-disc" style="background:rgb(13,27,61)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgb(255,122,26)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS.pen||'<path d="M4 20h4L19 9l-4-4L4 16z"/>'}</svg></span><span class="qbc-cat"><b>بطاقتك أنت</b><small>اكتب سؤالًا جديدًا</small></span></header>
+  <div class="qbc-mid"><p class="qbc-bl">الفئة:</p><i></i><p class="qbc-bl">سؤالي:</p><i></i><i></i><i></i></div><footer class="qbc-dp"><span>غُص أعمق</span><i></i></footer></article>`}
+const blankBack=()=>back({k:'blank',n:'بطاقتك أنت',sub:'سؤال جديد',bg:NAVY,ic:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>'});
+function sheets(d){const I=items(d),out=[];
+  const marks=()=>{let m='';[10.5,73.5,136.5,199.5].forEach(x=>{m+=`<i class="qbp-m v" style="left:${x}mm;top:11.5mm"></i><i class="qbp-m v" style="left:${x}mm;top:281.5mm"></i>`});[16.5,104.5,192.5,280.5].forEach(y=>{m+=`<i class="qbp-m h" style="top:${y}mm;left:5.5mm"></i><i class="qbp-m h" style="top:${y}mm;left:200.5mm"></i>`});return m};
+  for(let i=0;i<I.length;i+=9){const ch=I.slice(i,i+9);while(ch.length<9)ch.push(null);
+    out.push(`<section class="qbp">${marks()}<div class="qbp-g">${ch.map(t=>`<div class="qbp-c">${!t?'':t.blank?blankFace():face(t.c,t.x,t.n)}</div>`).join('')}</div></section>`);
+    if(pback){const bk=[];for(let r=0;r<3;r++)for(let col=0;col<3;col++)bk.push(ch[r*3+(2-col)]);
+      out.push(`<section class="qbp">${marks()}<div class="qbp-g">${bk.map(t=>`<div class="qbp-c">${!t?'':t.blank?blankBack():back(t.c)}</div>`).join('')}</div></section>`)}}
+  return {html:out.join(''),n:I.filter(Boolean).length,pages:out.length}}
+function doPrint(d){const P=sheets(d);if(!P.n){toast('اختر فئة واحدة على الأقل');return}
+  let el=document.getElementById('qbPrint');if(!el){el=document.createElement('div');el.id='qbPrint';document.body.appendChild(el)}el.className='no-m2';el.innerHTML=P.html;
+  let st=document.getElementById('qbPgSz');if(!st){st=document.createElement('style');st.id='qbPgSz';document.head.appendChild(st)}st.textContent='@page{size:A4 portrait;margin:0!important}';
+  document.body.classList.add('qb-printing');let gone=false;const done=()=>{if(gone)return;gone=true;document.body.classList.remove('qb-printing');el.innerHTML='';st.textContent='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
+  const go=()=>{almPrintWith('قبس - بطاقات الحوار والتدبر',()=>window.print());setTimeout(done,2500)};(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,120))}
+function vPrint(d){const C=cats(d),sel=selOf(d),P=sheets(d);
+  return `<section class="qb-pane"><h3>اطبع البطاقات</h3><p class="qb-sub">بمقاس بطاقة اللعب (63 × 88 مم)، تسع بطاقات في ورقة A4 بعلامات قص. وتعديلاتك وفئاتك الخاصة تُطبع كما هي.</p>
+   <fieldset class="qb-pc"><legend>الفئات</legend>${C.map(c=>{const n=list(d,c).length;return `<label class="qb-chk"><input type="checkbox" data-tk="qb-pcat" data-k="${c.k}"${sel.includes(c.k)?' checked':''}${n?'':' disabled'}><i style="background:${RGB(c.k==='khy'?'linear-gradient(90deg,#14B8A6 50%,#2563EB 50%)':c.bg)}"></i><span>${esc(c.n)}</span><small>${bgN(n)}</small></label>`}).join('')}</fieldset>
+   <div class="qb-opts"><label class="qb-chk"><input type="checkbox" data-tk="qb-pback"${pback?' checked':''}><span>اطبع الظهور (لون كل فئة)</span></label><label class="qb-chk"><input type="checkbox" data-tk="qb-pblank"${pblank?' checked':''}><span>أضف ورقة «بطاقتك أنت» فارغة يكتبها الطلبة</span></label></div>
+   <div class="qb-psum"><b>${bgN(P.n)} بطاقة في ${bgN(P.pages)} ورقة</b><button type="button" class="qb-b pri" data-tk="qb-print"${P.n?'':' disabled'}>${tkI('print')}اطبع أو احفظ PDF</button></div>
+   <ul class="qb-tips"><li>اطبع على الوجهين مع القلب على <b>الحافة الطويلة</b>، وبالحجم الفعلي 100٪.</li><li>ورق مقوّى 300 غرام، ثم قُصّ عند العلامات، ويمكن تدوير الزوايا بقاطعة زوايا.</li><li>لملف PDF اختر «حفظ بتنسيق PDF» في نافذة الطباعة.</li></ul></section>`}
+const TABS=[['draw','اسحب'],['edit','بطاقاتي'],['print','اطبع'],['how','طريقة اللعب']];
 function render(M){const d=S();
-  M.innerHTML=`<div class="qb"><div class="qb-tabs" role="tablist" aria-label="قبس">${TABS.map(([k,n])=>`<button type="button" role="tab" data-tk="qb-tab" data-v="${k}" aria-selected="${tab===k}">${n}</button>`).join('')}</div>${tab==='edit'?vEdit(d):tab==='how'?vHow():vDraw(d)}</div>`;
+  M.innerHTML=`<div class="qb"><div class="qb-tabs" role="tablist" aria-label="قبس">${TABS.map(([k,n])=>`<button type="button" role="tab" data-tk="qb-tab" data-v="${k}" aria-selected="${tab===k}">${n}</button>`).join('')}</div>${tab==='edit'?vEdit(d):tab==='how'?vHow():tab==='print'?vPrint(d):vDraw(d)}</div>`;
   M.querySelectorAll('.qb-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();saveCard(f)}));
   M.querySelectorAll('.qb-cform').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();saveCat(f)}));
   const f=M.querySelector('.qb-form input,.qb-form textarea,.qb-cform input');if(f&&(editing||newCat))setTimeout(()=>f.focus(),30)}
@@ -102,6 +128,10 @@ function act(a,t){const d=S();
   if(a==='qb-tab'){tab=t.dataset.v;store.set('qbTab',tab);editing=null;newCat=false;return tkRe()}
   if(a==='qb-draw'){stopT();let k=t.dataset.k;if(k==='*'){const C=cats(d).filter(c=>c.k!=='lens'&&list(d,c).length);if(!C.length)return;k=C[Math.floor(Math.random()*C.length)].k}
     cur=pick(d,k);deep=false;lens=null;tkRe();const s=document.getElementById('qbStage');if(s&&window.innerWidth<900)s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+  if(a==='qb-pcat'){const k=t.dataset.k,S0=selOf(d);psel=t.checked?[...new Set([...S0,k])]:S0.filter(x=>x!==k);return tkRe()}
+  if(a==='qb-pback'){pback=t.checked;return tkRe()}
+  if(a==='qb-pblank'){pblank=t.checked;return tkRe()}
+  if(a==='qb-print'){return doPrint(d)}
   if(a==='qb-deep'){deep=!deep;return tkRe()}
   if(a==='qb-lens'){const L=list(d,catOf(d,'lens'));if(!L.length)return;let n;do{n=Math.floor(Math.random()*L.length)}while(L.length>1&&n===lens);lens=n;return tkRe()}
   if(a==='qb-timer'){if(tmr){stopT();return tkRe()}left=60;tmr=setInterval(tick,1000);return tkRe()}
