@@ -4105,6 +4105,53 @@ html[data-model="2"] .al .hw-pp .pp-play{display:none}
 html[data-model="2"] .al .hw-pp[aria-pressed="true"] .pp-play{display:block}html[data-model="2"] .al .hw-pp[aria-pressed="true"] .pp-pause{display:none}
 @media (max-width:1023.98px){html[data-model="2"] .al .hw-pp{inset-block-start:auto;inset-block-end:46px;inset-inline-start:auto;inset-inline-end:10px}}
 @media (prefers-reduced-motion:reduce){.hw,.hw *{animation:none!important;transition:none!important}html[data-model="2"] .al .hw-pp{display:none}}
+/* «أدواتي» الجديدة (m2/tl.js) */
+html[data-model="2"] .tl-sps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 18px}
+html[data-model="2"] .tl-sp{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border:1px solid var(--s-line);border-radius:16px;background:var(--s-paper);color:var(--s-ink);text-decoration:none;transition:border-color .2s}
+html[data-model="2"] .tl-sp:hover{border-color:var(--s-pri-300)}
+html[data-model="2"] .tl-sp b{display:block;font-size:15px;line-height:1.4}
+html[data-model="2"] .tl-sp small{display:block;font-size:12.5px;line-height:1.5;color:var(--s-ink2)}
+html[data-model="2"] .tl-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--s-pri-50);color:var(--s-pri)}
+html[data-model="2"] .tl-ic .ic{width:20px;height:20px}
+html[data-model="2"] .tl-bar{position:sticky;top:var(--al-top,63px);z-index:5;display:grid;gap:10px;padding:10px 0;background:var(--s-bg);border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .tl-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+html[data-model="2"] .tl-tabs::-webkit-scrollbar{display:none}
+html[data-model="2"] .tl-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--s-ink2);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html[data-model="2"] .tl-tabs button i{font-style:normal;font-size:12px;font-weight:400;color:var(--s-ink3)}
+html[data-model="2"] .tl-tabs button[aria-selected="true"]{background:var(--s-pri-50);color:var(--s-pri)}
+html[data-model="2"] .tl-find{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--s-line2);border-radius:12px;background:var(--s-paper)}
+html[data-model="2"] .tl-find .ic{width:18px;height:18px;color:var(--s-ink3);flex:none}
+html[data-model="2"] .tl-find input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;color:var(--s-ink);outline:0}
+html[data-model="2"] .tl-find:focus-within{border-color:var(--s-pri);box-shadow:0 0 0 1px var(--s-pri)}
+html[data-model="2"] .tl-pins{display:flex;align-items:center;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+html[data-model="2"] .tl-pins::-webkit-scrollbar{display:none}
+html[data-model="2"] .tl-pins>b{flex:none;font-size:13px;color:var(--s-ink2)}
+html[data-model="2"] .tl-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--s-line2);border-radius:999px;background:var(--s-paper);color:var(--s-ink);font-size:14px;font-weight:700;text-decoration:none}
+html[data-model="2"] .tl-chip .ic{width:16px;height:16px;color:var(--s-pri)}
+html[data-model="2"] .tl-chip:hover{border-color:var(--s-pri-300)}
+html[data-model="2"] .tl-hint{display:flex;align-items:center;gap:6px;margin:14px 0 0;font-size:13.5px;color:var(--s-ink2)}
+html[data-model="2"] .tl-hint .ic{width:16px;height:16px}
+html[data-model="2"] .tl-sec{margin-top:18px}
+html[data-model="2"] .tl-h{margin:0 0 8px;font-size:18px}
+html[data-model="2"] .tl-h small{display:block;font-size:13px;font-weight:400;color:var(--s-ink2)}
+html[data-model="2"] .tl:not(.tl-q) .tl-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html[data-model="2"] .tl-fun{margin:0 0 8px;font-size:14px}
+html[data-model="2"] .tl-list{list-style:none;margin:0;padding:0;display:grid;border:1px solid var(--s-line);border-radius:16px;overflow:hidden;background:var(--s-paper)}
+html[data-model="2"] .tl-r{position:relative;display:flex;align-items:stretch;border-top:1px solid var(--s-line);min-width:0}
+html[data-model="2"] .tl-r:first-child{border-top:0}
+html[data-model="2"] .tl-r[hidden]{display:none}
+html[data-model="2"] .tl-a{flex:1;display:flex;gap:12px;align-items:flex-start;min-width:0;padding:14px 14px 14px 4px;color:var(--s-ink);text-decoration:none;transition:background-color .2s}
+html[data-model="2"] .tl-a:hover{background:var(--s-pri-50)}
+html[data-model="2"] .tl-t{min-width:0}
+html[data-model="2"] .tl-t b{display:block;font-size:15.5px;line-height:1.5}
+html[data-model="2"] .tl-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:13.5px;line-height:1.7;color:var(--s-ink2)}
+html[data-model="2"] .tl-t .tl-by{display:block;font-size:12px;color:var(--s-ink3)}
+html[data-model="2"] .tl-pin{flex:none;display:grid;place-items:center;width:48px;border:0;background:none;color:var(--s-ink3);cursor:pointer}
+html[data-model="2"] .tl-pin .ic{width:20px;height:20px}
+html[data-model="2"] .tl-pin:hover{color:var(--s-pri)}
+html[data-model="2"] .tl-pin[aria-pressed="true"]{color:var(--s-pri)}
+html[data-model="2"] .tl-pin[aria-pressed="true"] .ic{fill:currentColor}
+html[data-model="2"] .tl-none{margin-top:18px}
 /* مولَّد آليًّا من أنماط index.html بالأداة m2/auto.py: لا يُعدَّل باليد. */
 html[data-model="2"] .nbp{color:#1E1B4B}
 html[data-model="2"] .nbp-h{color:#5B5880;background:linear-gradient(#34D399,#34D399) bottom/100% .7mm no-repeat}
@@ -25990,6 +26037,43 @@ return {art,mark,wire,model};
   const txt=h.slice(i1+G.length,i2).replace(/^\s*<div>/,'<div class="al-htx">');
   setTimeout(()=>{HM.wire();HM.mark()},0);
   return h.slice(0,i0)+'<section class="al-hero2" aria-labelledby="alH1">'+G+txt+HM.art(st)+h.slice(i2)}}
+
+/* ================= صفحة «أدواتي» الجديدة (المرحلة الأولى من الواجهة الجديدة) =================
+   تحل محل tkToolsHTML: أربع مساحات في الأعلى (حقيبة الصف، دفتر المعلم، الحلول البصرية، هندسة تجربة التعلّم)،
+   ثم شريط ثابت بتبويبات لحظات اليوم وبحث، ثم المثبَّتة شرائح، ثم الأدوات صفوفًا مقروءة بلا شارات «جديد».
+   البيانات كما هي: TK_T وtkTool وtkPins، والتثبيت بمعالج الصفحة نفسه (data-tkpin) فيعيد رسم الصفحة،
+   والتبويب والبحث يبقيان بعد إعادة الرسم. البحث يشمل الأدوات كلها مهما كان التبويب. */
+const TL=(()=>{
+let tab=store.get('tlTab','b'),q='';
+const SP=[['#bag/map','ai-toolbox','حقيبة الصف','طلابك ونقاطهم ودرجاتهم وشهاداتهم'],['#nb','ai-books','دفتر المعلم','الأنظمة والخطط والمهام والقوائم'],['#vs','ai-layout','الحلول البصرية','وسائل تعمل نشاطًا على شاشة الحصة'],['lxd/index.html','ai-peak','هندسة تجربة التعلّم','صمّم الحصة وشغّلها وقِس أثرها']];
+const norm=x=>fdNorm(x||'');
+function row(t,pins){const on=pins.includes(t.id);
+  return `<li class="tl-r" data-m="${t.m}" data-q="${esc(norm(t.name+' '+t.desc+' '+(t.by||'')))}"><a class="tl-a" href="${t.href}"${t.id==='book'?' data-book':''}><span class="tl-ic">${tkIc(t.ic)}</span><span class="tl-t"><b>${esc(t.name)}</b><small>${esc(t.desc)}</small>${t.by?`<small class="tl-by">${esc(TK_FUN.name)}، إعداد وتطوير: <bdi>${esc(t.by)}</bdi></small>`:''}</span></a>
+   <button type="button" class="tl-pin" data-tkpin="${t.id}" aria-pressed="${on}" aria-label="${on?'ألغِ تثبيت':'ثبّت'} ${esc(t.name)}" title="${on?'ألغِ التثبيت':'ثبّت في الأعلى'}">${tkSvg(TK_P.star)}</button></li>`}
+function html(){const pins=tkPins(),all=TK_T.map(tkTool);if(!TK_M.some(m=>m[0]===tab))tab='b';
+  const top=(typeof tkBkNagHTML==='function'?tkBkNagHTML():'')+(typeof tkSetupCta==='function'?tkSetupCta():'')+(typeof tkCtxBarHTML==='function'?tkCtxBarHTML():'');
+  const pinned=pins.map(id=>all.find(t=>t.id===id)).filter(Boolean);
+  return `<div class="tl">
+   <div class="do-head"><h2>أدواتي</h2><p>${bgN(all.length)} أداة ولعبة مرتبة بلحظات يومك. ثبّت ما تستعمله كثيرًا بالنجمة، وابحث بكلمة من اسمها أو عملها.</p></div>${top}
+   <nav class="tl-sps" aria-label="مساحات العمل">${SP.map(s=>`<a class="tl-sp" href="${s[0]}"><span class="tl-ic">${tkIc(s[1])}</span><span><b>${s[2]}</b><small>${s[3]}</small></span></a>`).join('')}</nav>
+   <div class="tl-bar"><div class="tl-tabs" role="tablist" aria-label="لحظات اليوم">${TK_M.map(([m,h])=>`<button type="button" role="tab" data-tltab="${m}" aria-selected="${m===tab}">${h}<i>${bgN(all.filter(t=>t.m===m).length)}</i></button>`).join('')}</div>
+    <label class="tl-find">${tkI('search')}<input type="search" data-tlq value="${esc(q)}" placeholder="ابحث عن أداة أو لعبة" aria-label="ابحث في الأدوات والألعاب" autocomplete="off" enterkeyhint="search"></label></div>
+   ${pinned.length?`<div class="tl-pins" aria-label="أدواتك المثبتة"><b>المثبتة</b>${pinned.map(t=>`<a class="tl-chip" href="${t.href}">${tkIc(t.ic)}<span>${esc(t.name)}</span></a>`).join('')}</div>`:`<p class="tl-hint">${tkSvg(TK_P.star)}<span>اضغط النجمة على أي أداة لتثبيتها هنا.</span></p>`}
+   ${TK_M.map(([m,h,s])=>`<section class="tl-sec" data-tlsec="${m}"${m===tab?'':' hidden'}><h3 class="tl-h">${h}<small>${s}</small></h3>${m==='g'?`<p class="tl-fun"><a href="${TK_FUN.href}">${TK_FUN.go}</a></p>`:''}<ul class="tl-list">${all.filter(t=>t.m===m).map(t=>row(t,pins)).join('')}</ul></section>`).join('')}
+   <div class="tk-empty tl-none" hidden><b>لا أداة بهذا الاسم</b><span>جرّب كلمة أخرى، مثل: اختبار، حفظ، لعبة، مجموعات، مقاعد.</span></div></div>`}
+/* البحث: كل الأقسام ظاهرة بما يطابق، وبلا بحث يظهر قسم التبويب وحده */
+function apply(){const R=document.querySelector('.tl');if(!R)return;const n=norm(q.trim());let hits=0;
+  R.querySelectorAll('.tl-sec').forEach(sec=>{let k=0;sec.querySelectorAll('.tl-r').forEach(r=>{const ok=!n||r.dataset.q.includes(n);r.hidden=!ok;if(ok)k++});
+    sec.hidden=n?k===0:sec.dataset.tlsec!==tab;hits+=k});
+  R.classList.toggle('tl-q',!!n);const none=R.querySelector('.tl-none');if(none)none.hidden=!n||hits>0;
+  R.querySelectorAll('[data-tltab]').forEach(b=>b.setAttribute('aria-selected',!n&&b.dataset.tltab===tab))}
+document.addEventListener('input',e=>{const el=e.target;if(el&&el.matches&&el.matches('[data-tlq]')){q=el.value;apply()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tltab]');if(!b)return;tab=b.dataset.tltab;store.set('tlTab',tab);
+  const inp=document.querySelector('[data-tlq]');if(inp&&inp.value){inp.value='';q=''}apply();
+  const bar=document.querySelector('.tl-bar');if(bar){const y=bar.getBoundingClientRect().top;if(y<0)bar.scrollIntoView({block:'start'})}});
+return {html,apply};
+})();
+{const T0=tkToolsHTML;tkToolsHTML=function(){setTimeout(TL.apply,0);try{return TL.html()}catch(e){return T0.apply(this,arguments)}}}
 /*ct:end*/
 
 /* ================= v104: الإتاحة السريعة والبحث والطباعة (مراجعة النشرة ٩٩، الدفعة الأولى ١٫١١ و١٫١٢ و١٫١٣) =================
