@@ -4041,7 +4041,7 @@ html[data-model="2"] .al .al-hero2 h1{margin:2px 0 12px;font-size:clamp(28px,6.4
 html[data-model="2"] .al .al-hero2 .al-wel{margin:-4px 0 12px;max-width:46ch;font-size:15.5px;line-height:1.8;color:var(--s-ink2)}
 html[data-model="2"] .al .al-hero2 .al-chip{border-color:var(--s-line2);color:var(--s-ink);background:var(--s-paper)}
 html[data-model="2"] .al .al-hero2 .al-chip:hover{background:var(--s-pri-50);border-color:var(--s-pri-200)}
-html[data-model="2"] .al .al-hero2 .al-chip[aria-pressed="true"]{background:var(--s-pri-100);border-color:var(--s-pri-300);color:var(--s-pri-d)}
+html[data-model="2"] .al .al-hero2 .al-chip[aria-pressed="true"]{background:var(--s-pri-100);border-color:var(--s-pri-200);color:var(--s-pri-d)}
 html[data-model="2"] .al .al-hero2 .al-chip:focus-visible{outline:2px solid var(--s-pri);outline-offset:3px}
 html[data-model="2"] .al .al-hero2 .al-card{position:relative;z-index:1;margin-top:-34px;border:1px solid var(--s-line)}
 html[data-model="2"] .al .hw-art{position:relative;margin:10px auto 0;max-width:520px;width:100%}
@@ -4108,12 +4108,12 @@ html[data-model="2"] .al .hw-pp[aria-pressed="true"] .pp-play{display:block}html
 /* «أدواتي» الجديدة (m2/tl.js) */
 html[data-model="2"] .tl-sps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 18px}
 html[data-model="2"] .tl-sp{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border:1px solid var(--s-line);border-radius:16px;background:var(--s-paper);color:var(--s-ink);text-decoration:none;transition:border-color .2s}
-html[data-model="2"] .tl-sp:hover{border-color:var(--s-pri-300)}
+html[data-model="2"] .tl-sp:hover{border-color:var(--s-pri-200)}
 html[data-model="2"] .tl-sp b{display:block;font-size:15px;line-height:1.4}
 html[data-model="2"] .tl-sp small{display:block;font-size:12.5px;line-height:1.5;color:var(--s-ink2)}
 html[data-model="2"] .tl-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--s-pri-50);color:var(--s-pri)}
 html[data-model="2"] .tl-ic .ic{width:20px;height:20px}
-html[data-model="2"] .tl-bar{position:sticky;top:var(--al-top,63px);z-index:5;display:grid;gap:10px;padding:10px 0;background:var(--s-bg);border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .tl-bar{position:sticky;top:var(--al-top,63px);z-index:5;display:grid;gap:10px;padding:10px 0;background:var(--s-paper);border-bottom:1px solid var(--s-line)}
 html[data-model="2"] .tl-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 html[data-model="2"] .tl-tabs::-webkit-scrollbar{display:none}
 html[data-model="2"] .tl-tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--s-ink2);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
@@ -4128,7 +4128,7 @@ html[data-model="2"] .tl-pins::-webkit-scrollbar{display:none}
 html[data-model="2"] .tl-pins>b{flex:none;font-size:13px;color:var(--s-ink2)}
 html[data-model="2"] .tl-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--s-line2);border-radius:999px;background:var(--s-paper);color:var(--s-ink);font-size:14px;font-weight:700;text-decoration:none}
 html[data-model="2"] .tl-chip .ic{width:16px;height:16px;color:var(--s-pri)}
-html[data-model="2"] .tl-chip:hover{border-color:var(--s-pri-300)}
+html[data-model="2"] .tl-chip:hover{border-color:var(--s-pri-200)}
 html[data-model="2"] .tl-hint{display:flex;align-items:center;gap:6px;margin:14px 0 0;font-size:13.5px;color:var(--s-ink2)}
 html[data-model="2"] .tl-hint .ic{width:16px;height:16px}
 html[data-model="2"] .tl-sec{margin-top:18px}
@@ -4152,6 +4152,69 @@ html[data-model="2"] .tl-pin:hover{color:var(--s-pri)}
 html[data-model="2"] .tl-pin[aria-pressed="true"]{color:var(--s-pri)}
 html[data-model="2"] .tl-pin[aria-pressed="true"] .ic{fill:currentColor}
 html[data-model="2"] .tl-none{margin-top:18px}
+/* «وضع الحصة» وملصقات التشجيع (m2/vc.js) */
+.vc{position:fixed;inset:0;z-index:2000;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--s-paper);color:var(--s-ink);opacity:0;transform:translateY(12px);transition:opacity .2s ease-out,transform .2s ease-out}
+.vc.on{opacity:1;transform:none}
+.vc-h{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--s-line)}
+.vc-t{flex:1;min-width:0;display:grid;gap:2px}
+.vc-t b{font-size:17px;line-height:1.4}
+.vc-p{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--s-ink2)}
+.vc-bar{display:block;width:84px;height:6px;border-radius:6px;background:var(--s-line);overflow:hidden;flex:none}
+.vc-bar b{display:block;height:100%;border-radius:6px;background:rgb(52,211,153)}
+.vc-ib{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--s-line2);border-radius:999px;background:var(--s-paper);color:var(--s-ink);cursor:pointer}
+.vc-ib .b-ic{width:20px;height:20px}
+.vc-x{min-height:44px;padding:0 16px;border:1px solid var(--s-line2);border-radius:12px;background:var(--s-paper);color:var(--s-ink);font:inherit;font-weight:700;cursor:pointer}
+.vc-ch{display:flex;align-items:center;gap:10px;margin:0;padding:10px 16px;background:var(--s-pri-50);font-size:14.5px;line-height:1.7}
+.vc-ch .b-ic{width:20px;height:20px;color:var(--s-pri);flex:none}
+.vc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:16px;overflow-y:auto;align-content:start}
+.vc-grid.few{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+.vct{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;min-height:150px;padding:16px 8px 12px;border:1.5px solid var(--s-line);border-radius:18px;background:var(--s-paper);color:var(--s-ink);font:inherit;cursor:pointer;transition:border-color .2s,transform .12s;touch-action:manipulation}
+.vct:hover{border-color:var(--s-pri-200)}.vct:active{transform:scale(.97)}
+.vct b{font-size:16px;line-height:1.4;text-align:center}
+.vct.sel{border-color:var(--s-pri);background:var(--s-pri-50)}
+.vct.fair{border-color:rgb(52,211,153)}
+.vc-grid.few .vct{min-height:172px;padding-top:22px}
+.vc-av{display:grid;place-items:center;width:56px;height:56px;border-radius:999px;background:var(--s-pri-100);color:var(--s-pri-d);font-weight:700;font-size:20px}
+.vc-grid.few .vc-av{width:68px;height:68px;font-size:24px}
+.vc-bm{position:absolute;top:-1px;inset-inline-end:14px;width:16px;height:28px;background:rgb(52,211,153);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.vct-k{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;min-height:34px;padding-inline-start:8px}
+.vct-k i{display:block;margin-inline-start:-8px}
+.vct-k em{font-style:normal;font-weight:700;font-size:13px;color:var(--s-ink2);margin-inline-end:6px}
+.vc-stk{display:block;width:30px;height:30px}
+.vc-stk.off{color:var(--s-line2)}
+@keyframes vcStamp{0%{transform:scale(2.2) rotate(-24deg);opacity:0}55%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:none}}
+@keyframes vcHit{from{border-color:rgb(52,211,153)}}
+.vct-k i.stamp{animation:vcStamp .5s cubic-bezier(.2,.8,.2,1) both}
+.vct.hit{animation:vcHit 1.1s ease-out both}
+.vc-f{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--s-line)}
+.vc-f .b-btn{flex:1 1 0;min-width:0;min-height:48px;justify-content:center}
+.vc-sh{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,18,58,.5)}
+.vc-shp{width:100%;max-height:92vh;overflow:auto;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:var(--s-paper);transform:translateY(16px);opacity:0;transition:transform .2s ease-out,opacity .2s ease-out}
+.vc-sh.on .vc-shp{transform:none;opacity:1}
+.vc-shh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.vc-shh b{font-size:17px}
+.vc-gv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:480px){.vc-gv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vc-gvb{position:relative;display:grid;justify-items:center;gap:6px;padding:14px 8px 12px;border:1.5px solid var(--s-line);border-radius:16px;background:var(--s-paper);color:var(--s-ink);font:inherit;cursor:pointer;transition:border-color .2s}
+.vc-gvb:hover{border-color:var(--s-pri-200);background:var(--s-pri-50)}
+.vc-gvb .vc-stk{width:58px;height:58px}
+.vc-gvb b{font-size:14px;line-height:1.5}
+.vc-gvb span{position:absolute;top:8px;inset-inline-end:10px;font-weight:700;font-size:13px;color:var(--s-pri)}
+.vc-n{margin:12px 0 0;font-size:13.5px;color:var(--s-ink2)}
+.vc-toast{position:absolute;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;align-items:center;gap:10px;max-width:520px;margin-inline:auto;padding:10px 14px;border-radius:14px;background:var(--s-ink-bg,rgb(30,27,75));color:#fff;font-size:14.5px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.vc-toast.show{opacity:1;transform:none;pointer-events:auto}
+.vc-toast span{flex:1}
+.vc-toast .vc-stk{width:28px;height:28px;flex:none}
+.vc-toast button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@media (min-width:900px){.vc-h,.vc-ch,.vc-grid,.vc-f{padding-inline:max(24px,calc((100% - 1160px)/2))}.vc-grid.few{grid-template-columns:repeat(var(--n),minmax(0,240px));justify-content:center}.vc-shp{width:min(640px,100% - 48px);border-radius:22px;margin-bottom:auto;margin-top:auto}.vc-sh{align-items:center}}
+html[data-model="2"] #bagRoot .vc-go{margin:6px 0 10px}
+/* ألبوم الملصقات في ملف الطالب */
+.vc-alb ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.vc-alb li{display:grid;justify-items:center;gap:2px;padding:10px 4px;border:1px solid var(--s-line);border-radius:14px;text-align:center}
+.vc-alb .vc-stk{width:40px;height:40px}
+.vc-alb b{font-size:12px;line-height:1.4}
+.vc-alb li span{font-size:12px;color:var(--s-ink2)}
+@media (prefers-reduced-motion:reduce){.vc,.vc-shp,.vc-toast,.vct{transition:none}.vct-k i.stamp,.vct.hit{animation:none}}
 /* مولَّد آليًّا من أنماط index.html بالأداة m2/auto.py: لا يُعدَّل باليد. */
 html[data-model="2"] .nbp{color:#1E1B4B}
 html[data-model="2"] .nbp-h{color:#5B5880;background:linear-gradient(#34D399,#34D399) bottom/100% .7mm no-repeat}
@@ -26074,6 +26137,83 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 return {html,apply};
 })();
 {const T0=tkToolsHTML;tkToolsHTML=function(){setTimeout(TL.apply,0);try{return TL.html()}catch(e){return T0.apply(this,arguments)}}}
+
+/* ================= «وضع الحصة» وملصقات التشجيع (المرحلة الأولى من الواجهة الجديدة) =================
+   شاشة كاملة للصف: لمسة على الطالب ثم لمسة على سبب التشجيع، مع تراجع. لكل سبب من الأسباب السبعة ملصق،
+   وعلى بطاقة الطالب آخر ملصقات اليوم. اختيار عدة طلاب، واختيار عادل لمن لم يُختر بعد، وإظهار النقاط أو إخفاؤها.
+   التشجيع يُسجَّل كما تسجله الحقيبة نفسها (النقاط والسجل ورحلة الصف عبر bqAward)، فلا بيانات جديدة.
+   وفي ملف الطالب ألبوم ملصقاته. زر «ابدأ وضع الحصة» في رأس الحقيبة متى كان في الصف طلاب. */
+const VC=(()=>{
+const STK={
+ 'مشاركة فاعلة':{c:'#6D28D9',sh:'M32 4a28 28 0 1 1 0 56a28 28 0 0 1 0-56Z',g:'M24 40V28a3 3 0 0 1 6 0v8M30 34V22a3 3 0 0 1 6 0v12M36 34v-9a3 3 0 0 1 6 0v13c0 6-4 10-10 10s-8-3-8-8'},
+ 'سؤال عميق':{c:'#1E1B4B',sh:'M32 3l25 14.5v29L32 61 7 46.5v-29Z',g:'M26 27a6 6 0 1 1 9 5.2c-1.8 1-3 2.4-3 4.8M32 43v1'},
+ 'تعاون مع زميله':{c:'#047857',sh:'M10 8h44a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6Z',g:'M24 28a4.5 4.5 0 1 0 0-9a4.5 4.5 0 0 0 0 9ZM40 28a4.5 4.5 0 1 0 0-9a4.5 4.5 0 0 0 0 9ZM15 44a9 9 0 0 1 18 0M31 44a9 9 0 0 1 18 0'},
+ 'مثابرة على مهمة صعبة':{c:'#4C1D95',sh:'M32 4L60 56H4Z',g:'M19 48l8-12 5 6 4-5 8 11M27 36l3-6'},
+ 'استراتيجية حل ذكية':{c:'#6D28D9',sh:'M32 3l8 9 12-1 1 12 9 8-9 8-1 12-12-1-8 9-8-9-12 1-1-12-9-8 9-8 1-12 12 1Z',g:'M32 20a8 8 0 0 1 4.6 14.5V38h-9.2v-3.5A8 8 0 0 1 32 20ZM28.5 42h7M30 45.5h4'},
+ 'إتقان التلاوة':{c:'#047857',sh:'M12 6h40a4 4 0 0 1 4 4v50L32 50 8 60V10a4 4 0 0 1 4-4Z',g:'M21 20c4-2 7.5-2 11 0v18c-3.5-2-7-2-11 0ZM43 20c-4-2-7.5-2-11 0v18c3.5-2 7-2 11 0Z'},
+ 'مبادرة نافعة':{c:'#1E1B4B',sh:'M32 3C46 3 58 9 58 9V31C58 46 47 56 32 61C17 56 6 46 6 31V9C6 9 18 3 32 3Z',g:'M32 46V30M32 32c0-6-4-9-10-9c0 6 4 9 10 9ZM32 28c0-5 3.5-8 9-8c0 5-3.5 8-9 8Z'}};
+function stk(r,off){const s=STK[r];if(!s)return '';
+  return `<svg class="vc-stk${off?' off':''}" viewBox="-4 -4 72 72" aria-hidden="true">${off?`<path d="${s.sh}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" stroke-linejoin="round"/>`:`<path d="${s.sh}" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="${s.sh}" fill="${s.c}" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`}<path d="${s.g}" fill="none" stroke="${off?'currentColor':'#fff'}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+const IC={eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2',x:'M6 6l12 12M18 6L6 18'};
+const ic=k=>`<svg class="b-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+let multi=false,chosen=[],fair=null,undo=null,showPts=!!store.get('vcPts',false),seen={};
+const today=()=>new Date().toISOString().slice(0,10);
+const todayOf=sid=>{const d=bgD();return d?d.log.filter(l=>l.sid===sid&&l.d>0&&(l.date||'').slice(0,10)===today()&&STK[l.r]):[]};
+const $o=()=>document.getElementById('vcOv');
+function open(){const c=bgCls(),S=bgStu();if(!c||!S.length){toast('أضف صفك وطلابك أولًا');return}multi=false;chosen=[];fair=null;seen={};
+  let o=$o();if(!o){o=document.createElement('div');o.id='vcOv';o.className='vc';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','وضع الحصة');document.body.appendChild(o)}
+  document.body.classList.add('vc-on');document.body.style.overflow='hidden';draw();requestAnimationFrame(()=>o.classList.add('on'));const f=o.querySelector('.vct');f&&f.focus()}
+function close(){const o=$o();if(!o)return;document.body.classList.remove('vc-on');document.body.style.overflow='';o.classList.remove('on');
+  setTimeout(()=>{o.remove();try{fdRender()}catch(e){}},matchMedia('(prefers-reduced-motion: reduce)').matches?0:200)}
+function draw(hit){const o=$o();if(!o)return;const c=bgCls(),S=bgStu(),J=typeof bqJr==='function'?bqJr():null,ch=bgCharter();
+  const prog=J?`<span class="vc-p"><i class="vc-bar"><b style="width:${J.done?100:Math.round(J.into/J.per*100)}%"></b></i><span>${J.done?'عدنا بالدانة':'محطة «'+BQ_ST[J.st][0]+'»'}</span></span>`:'';
+  const it=ch.items[ch.idx];
+  o.innerHTML=`<header class="vc-h"><div class="vc-t"><b>${esc(c.name)}</b>${prog}</div>
+    <button type="button" class="vc-ib" data-vc="pts" aria-pressed="${showPts}" title="${showPts?'أخفِ النقاط':'أظهر النقاط'}" aria-label="${showPts?'أخفِ النقاط':'أظهر النقاط'}">${ic(showPts?'eye':'eyeoff')}</button>
+    <button type="button" class="vc-x" data-vc="x">إنهاء</button></header>
+   ${it?`<p class="vc-ch">${bgSvg(it.icon||'respect')}<span>${esc(it.text)}</span></p>`:''}
+   <div class="vc-grid${S.length<=6?' few':''}" style="--n:${S.length}">${S.map(s=>{const t=todayOf(s.id),on=chosen.includes(s.id);
+     return `<button type="button" class="vct${on?' sel':''}${fair===s.id?' fair':''}${hit&&hit.includes(s.id)?' hit':''}" data-vc="tap" data-id="${s.id}" aria-pressed="${multi?on:'false'}">${fair===s.id?'<i class="vc-bm" aria-hidden="true"></i>':''}
+      <span class="vc-av" aria-hidden="true">${esc(bgInit(s.name))}</span><b>${esc(bgFirst(s))}</b>
+      <span class="vct-k">${t.slice(-4).map((l,i,a)=>`<i${hit&&hit.includes(s.id)&&i===a.length-1?' class="stamp"':''}>${stk(l.r)}</i>`).join('')}${showPts?`<em>${bgN(s.points||0)}</em>`:''}</span></button>`}).join('')}</div>
+   <footer class="vc-f">${multi?`<button type="button" class="b-btn b-primary" data-vc="give"${chosen.length?'':' disabled'}>امنح المحددين (${bgN(chosen.length)})</button><button type="button" class="b-btn" data-vc="multi">إلغاء التحديد</button>`
+     :`<button type="button" class="b-btn" data-vc="multi">عدة طلاب</button><button type="button" class="b-btn" data-vc="fair">اختيار عادل</button>`}</footer>
+   <div class="vc-toast" role="status" aria-live="polite"></div>`}
+function give(ids){const o=$o();if(!o)return;const names=ids.map(id=>bgFirst(bgById(id))).join('، ');
+  const sh=document.createElement('div');sh.className='vc-sh';sh.innerHTML=`<div class="vc-shp" role="dialog" aria-label="سبب التشجيع"><div class="vc-shh"><b>تشجيع ${esc(names)}</b><button type="button" class="vc-ib" data-vc="shx" aria-label="أغلق">${ic('x')}</button></div>
+   <div class="vc-gv">${BG_REASONS.map((r,i)=>`<button type="button" class="vc-gvb" data-vc="award" data-i="${i}" data-ids="${ids.join(',')}">${stk(r.t)}<b>${esc(r.t)}</b><span>+${bgN(r.d)}</span></button>`).join('')}</div>
+   <p class="vc-n">امدح الجهد والاستراتيجية، لا الذكاء. والنقاط تشجيع فقط: لا خصم، ولا صلة لها بالدرجات.</p></div>`;
+  o.appendChild(sh);requestAnimationFrame(()=>sh.classList.add('on'));const b=sh.querySelector('.vc-gvb');b&&b.focus()}
+function shClose(){const s=document.querySelector('#vcOv .vc-sh');if(s)s.remove()}
+function award(ids,i){const r=BG_REASONS[i],d=bgD();if(!r||!d)return;const made=[];
+  ids.forEach(id=>{const s=bgById(id);if(!s)return;s.points=(s.points||0)+r.d;const e={sid:s.id,d:r.d,r:r.t,date:new Date().toISOString()};d.log.push(e);made.push([s,e])});
+  if(d.log.length>3000)d.log=d.log.slice(-3000);bgSave();if(made.length)try{bqAward(made[made.length-1][0],r)}catch(e){}
+  undo=made;shClose();multi=false;chosen=[];draw(ids);
+  const t=document.querySelector('#vcOv .vc-toast');if(t){t.innerHTML=`${stk(r.t)}<span>+${bgN(r.d)} لـ ${esc(made.map(m=>bgFirst(m[0])).join('، '))}، ${esc(r.t)}</span><button type="button" data-vc="undo">تراجع</button>`;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),6000)}}
+function revert(){if(!undo)return;const d=bgD();undo.forEach(([s,e])=>{s.points=Math.max(0,(s.points||0)-e.d);const k=d.log.lastIndexOf(e);if(k>=0)d.log.splice(k,1)});undo=null;bgSave();draw();
+  const t=document.querySelector('#vcOv .vc-toast');if(t){t.innerHTML='<span>تراجعت عن التشجيع</span>';clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2500)}}
+function pickFair(){const S=bgStu();const pool=S.filter(s=>!seen[s.id]);const L=pool.length?pool:S;if(!pool.length)seen={};const s=L[Math.floor(Math.random()*L.length)];seen[s.id]=1;fair=s.id;draw()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#vcOv [data-vc],#bagRoot [data-vc="open"],[data-vc="open"]');if(!t)return;const a=t.dataset.vc;
+  if(a==='open'){e.preventDefault();open();return}
+  if(a==='x')return close();
+  if(a==='tap'){const id=t.dataset.id;if(multi){const k=chosen.indexOf(id);if(k>=0)chosen.splice(k,1);else chosen.push(id);draw()}else give([id]);return}
+  if(a==='multi'){multi=!multi;chosen=[];draw();return}
+  if(a==='give'){if(chosen.length)give(chosen.slice());return}
+  if(a==='fair')return pickFair();
+  if(a==='pts'){showPts=!showPts;store.set('vcPts',showPts);draw();return}
+  if(a==='award')return award(t.dataset.ids.split(','),+t.dataset.i);
+  if(a==='shx')return shClose();
+  if(a==='undo')return revert()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!$o())return;if(document.querySelector('#vcOv .vc-sh'))shClose();else close()});
+/* زر الدخول في رأس الحقيبة، وألبوم الملصقات في ملف الطالب */
+function inject(){const R=document.getElementById('bagRoot');if(!R)return;const c=bgCls();
+  const hd=R.querySelector('header');if(hd&&c&&bgStu().length&&!hd.querySelector('.vc-go')){const b=document.createElement('button');b.type='button';b.className='b-btn b-primary vc-go';b.dataset.vc='open';b.innerHTML=bgSvg('star')+' ابدأ وضع الحصة';const row=hd.querySelector('.b-tabs');hd.insertBefore(b,row||null)}}
+function album(sid){const d=bgD();if(!d)return '';const L=d.log.filter(l=>l.sid===sid&&l.d>0);
+  return `<div class="vc-alb"><span class="b-eyebrow">ألبوم الملصقات</span><ul>${BG_REASONS.map(r=>{const n=L.filter(l=>l.r===r.t).length;return `<li>${stk(r.t,!n)}<b>${esc(r.t)}</b><span>${n?bgN(n):'لم يُنل بعد'}</span></li>`}).join('')}</ul></div>`}
+return {open,inject,album,stk};
+})();
+{const A0=fdBagAfter;fdBagAfter=function(){const r=A0.apply(this,arguments);try{VC.inject()}catch(e){}return r}}
+{const D0=bgDlgStu;bgDlgStu=function(id){const r=D0.apply(this,arguments);try{const dl=document.querySelector('#bgDlg .b-quick');const box=dl&&dl.parentElement;if(box&&!document.querySelector('#bgDlg .vc-alb'))box.insertAdjacentHTML('afterend',VC.album(id))}catch(e){}return r}}
 /*ct:end*/
 
 /* ================= v104: الإتاحة السريعة والبحث والطباعة (مراجعة النشرة ٩٩، الدفعة الأولى ١٫١١ و١٫١٢ و١٫١٣) =================
