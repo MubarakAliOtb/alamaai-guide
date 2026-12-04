@@ -21,6 +21,8 @@ hs_css = (M / 'hs.css').read_text(encoding='utf-8'); hs_js = (M / 'hs.js').read_
 ct_css = (M / 'ct.css').read_text(encoding='utf-8'); ct_js = (M / 'ct.js').read_text(encoding='utf-8')
 # «رأس الرئيسية الجديد» (v139): صورة متحركة بلا أشخاص مكان صورة الرأس، تُحقن بعد ct فتلفّ alTodayHTML
 ct_css += (M / 'hm.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'hm.js').read_text(encoding='utf-8')
+# «أدواتي الجديدة» (v139): مساحات وتبويبات وبحث ومثبتة وصفوف، تلفّ tkToolsHTML
+ct_css += (M / 'tl.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'tl.js').read_text(encoding='utf-8')
 # «الحلول البصرية» للمادتين وشاشة الحصة (v132): vx-data.js أمثلة المادتين، وvx.js المحرك التفاعلي، يُحقنان داخل السكربت الرئيسي في vsc/index.html، وvx.css مع أنماطها
 vx_css = (M / 'vx.css').read_text(encoding='utf-8'); vx_data = (M / 'vx-data.js').read_text(encoding='utf-8'); vx_js = '\n'.join((M / f).read_text(encoding='utf-8') for f in ('vx-tpl.js', 'vx-play.js', 'vx.js'))
 # «نظام الصور الموحّد» (v132): رأس مصوَّر بعرض الصفحة وفواصل، للحلول البصرية وهندسة تجربة التعلّم كما في رئيسية الدليل
