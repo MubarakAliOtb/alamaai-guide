@@ -4537,6 +4537,94 @@ html[data-model="2"] .og-c.fm2-dim{opacity:.55}
 html[data-model="2"] .og-c .fm2-fit{display:inline-block;margin-top:4px;font-style:normal;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(52,211,153,.18);color:rgb(4,120,87)}
 html[data-model="2"][data-theme="dark"] .og-c .fm2-fit{color:rgb(110,231,183)}
 @media (prefers-color-scheme:dark){html[data-model="2"]:not([data-theme="light"]) .og-c .fm2-fit{color:rgb(110,231,183)}}
+/* «سباق الإجابات» (m2/ff.js) */
+html[data-model="2"] .ff{display:grid;gap:14px}
+html[data-model="2"] .ff-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--s-pri-50)}
+html[data-model="2"] .ff-tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--s-ink2);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html[data-model="2"] .ff-tabs button[aria-selected="true"]{background:var(--s-paper);color:var(--s-pri-d);box-shadow:0 0 0 1px var(--s-pri-200)}
+html[data-model="2"] .ff-card{display:grid;gap:12px;padding:16px;border:1px solid var(--s-line);border-radius:16px;background:var(--s-paper)}
+html[data-model="2"] .ff-card h3{margin:0;font-size:17px}
+html[data-model="2"] .ff-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+html[data-model="2"] .ff-lb{font-size:13.5px;font-weight:700;color:var(--s-ink2)}
+html[data-model="2"] .ff-sub,html[data-model="2"] .ff-hint{margin:0;font-size:13.5px;color:var(--s-ink2)}
+html[data-model="2"] .ff-seg{display:inline-flex;gap:4px;padding:3px;border:1px solid var(--s-line);border-radius:12px;background:var(--s-paper);flex-wrap:wrap}
+html[data-model="2"] .ff-seg button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--s-ink2);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+html[data-model="2"] .ff-seg button[aria-pressed="true"]{background:rgb(109,40,217);color:rgb(255,255,255)}
+html[data-model="2"] .ff-tn{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+html[data-model="2"] .ff-tn label,html[data-model="2"] .ff-form label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--s-ink2)}
+html[data-model="2"] .ff-tn input{border-inline-start:4px solid var(--tc)!important}
+html[data-model="2"] .ff input,html[data-model="2"] .ff textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--s-line2);border-radius:12px;background:var(--s-paper);color:var(--s-ink);font:inherit;font-size:16px;font-weight:400}
+html[data-model="2"] .ff input:focus,html[data-model="2"] .ff textarea:focus{outline:2px solid var(--s-pri);outline-offset:1px}
+html[data-model="2"] .ff-pg{max-width:220px}
+html[data-model="2"] .ff-rules{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:14px;line-height:1.7;color:var(--s-ink2)}
+html[data-model="2"] .ff-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--s-line2);border-radius:12px;background:var(--s-paper);color:var(--s-ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html[data-model="2"] .ff-b .ic{width:18px;height:18px}
+html[data-model="2"] .ff-b.pri{background:rgb(109,40,217);border-color:rgb(109,40,217);color:rgb(255,255,255)}
+html[data-model="2"] .ff-b.pri[disabled]{opacity:.45;cursor:default}
+html[data-model="2"] .ff-b.big{min-height:52px;font-size:17px;justify-self:start}
+html[data-model="2"] .ff-b.bad{border-color:rgb(225,29,72);color:rgb(190,18,60)}
+html[data-model="2"] .ff-b.ok{border-color:rgb(5,150,105);color:rgb(4,120,87)}
+html[data-model="2"] .ff-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+html[data-model="2"] .ff-form .ff-acts{justify-content:flex-start}
+html[data-model="2"] .ff-res{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:rgba(52,211,153,.14);font-weight:700}
+html[data-model="2"] .ff-ml{list-style:none;margin:0;padding:0;border:1px solid var(--s-line);border-radius:14px;overflow:hidden}
+html[data-model="2"] .ff-ml li{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 12px}
+html[data-model="2"] .ff-ml li+li{border-top:1px solid var(--s-line)}
+html[data-model="2"] .ff-ml li.ed{display:block;background:var(--s-pri-50);padding:12px}
+html[data-model="2"] .ff-ml li>span{flex:1;display:grid;min-width:0}
+html[data-model="2"] .ff-ml small{font-size:12.5px;color:var(--s-ink2)}
+html[data-model="2"] .ff-ib{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--s-ink2);cursor:pointer}
+html[data-model="2"] .ff-ib .ic{width:18px;height:18px}
+html[data-model="2"] .ff-form{display:grid;gap:10px}
+/* المسرح */
+html[data-model="2"] .ff-stage{display:grid;gap:16px;padding:16px;border-radius:20px;background:rgb(13,27,61);color:rgb(255,255,255)}
+html[data-model="2"] .ff-stage.tk-pres-on,html[data-model="2"] .ff-stage:fullscreen{border-radius:0;min-height:100vh;align-content:center;padding:3vh 4vw}
+html[data-model="2"] .ff-top{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+html[data-model="2"] .ff-team{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:10px 16px;border:2px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.06);color:rgb(255,255,255);font:inherit;cursor:pointer;text-align:start}
+html[data-model="2"] .ff-team.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 28%,transparent)}
+html[data-model="2"] .ff-team span{display:grid;font-size:16px;font-weight:700}
+html[data-model="2"] .ff-team em{font-style:normal;font-size:12px;color:rgb(167,243,208)}
+html[data-model="2"] .ff-team b{font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+html[data-model="2"] .ff-team[disabled]{cursor:default}
+html[data-model="2"] .ff-mid{display:grid;justify-items:center;align-content:center;min-width:130px;text-align:center}
+html[data-model="2"] .ff-mid span{font-size:13px;color:rgba(255,255,255,.75)}
+html[data-model="2"] .ff-mid strong{color:rgb(52,211,153)}
+html[data-model="2"] .ff-pot{font-size:40px;line-height:1.1;color:rgb(52,211,153);font-variant-numeric:tabular-nums}
+html[data-model="2"] .ff-mid small{font-size:12px;color:rgba(255,255,255,.65)}
+html[data-model="2"] .ff-q{text-align:center;display:grid;gap:4px}
+html[data-model="2"] .ff-q h2{margin:0;font-size:clamp(22px,3.2vw,38px);line-height:1.4;color:rgb(255,255,255)}
+html[data-model="2"] .ff-q small{font-size:13px;color:rgba(255,255,255,.6)}
+html[data-model="2"] .ff-g{display:grid;gap:10px;grid-template-columns:1fr}
+html[data-model="2"] .ff-g.two{grid-template-columns:1fr 1fr}
+@media (max-width:640px){html[data-model="2"] .ff-g.two{grid-template-columns:1fr}html[data-model="2"] .ff-top{grid-template-columns:1fr 1fr}html[data-model="2"] .ff-mid{grid-column:1/-1;grid-row:1}}
+html[data-model="2"] .ff-t{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 16px;border:2px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.05);color:rgb(255,255,255);font:inherit;cursor:pointer}
+html[data-model="2"] button.ff-t{justify-content:center}
+html[data-model="2"] button.ff-t i{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,.12);font-style:normal;font-size:18px;font-weight:700}
+html[data-model="2"] button.ff-t:hover{border-color:rgba(255,255,255,.5)}
+html[data-model="2"] .ff-t.open{background:rgb(255,255,255);border-color:rgb(255,255,255);color:rgb(13,27,61);animation:ffIn 250ms cubic-bezier(.23,1,.32,1)}
+html[data-model="2"] .ff-t.open span{font-size:clamp(16px,1.8vw,22px);font-weight:700;line-height:1.4}
+html[data-model="2"] .ff-t.open b{flex:none;min-width:52px;padding:4px 10px;border-radius:10px;background:rgb(13,27,61);color:rgb(52,211,153);font-size:20px;text-align:center;font-variant-numeric:tabular-nums}
+html[data-model="2"] .ff-t.late{background:rgba(255,255,255,.14);border-color:transparent;color:rgba(255,255,255,.75);animation:none}
+html[data-model="2"] .ff-t.late b{background:transparent;color:rgba(255,255,255,.5)}
+@keyframes ffIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html[data-model="2"] .ff-t.open{animation:none}}
+html[data-model="2"] .ff-ctl{display:grid;gap:10px;justify-items:center}
+html[data-model="2"] .ff-stage .ff-b{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:rgb(255,255,255)}
+html[data-model="2"] .ff-stage .ff-b.pri{background:rgb(52,211,153);border-color:rgb(52,211,153);color:rgb(13,27,61)}
+html[data-model="2"] .ff-stage .ff-b.bad{border-color:rgb(251,113,133);color:rgb(254,205,211)}
+html[data-model="2"] .ff-stage .ff-b.ok{border-color:rgb(52,211,153);color:rgb(167,243,208)}
+html[data-model="2"] .ff-stage .ff-hint{color:rgba(255,255,255,.6);text-align:center}
+html[data-model="2"] .ff-msg{margin:0;font-size:17px;font-weight:700;text-align:center;line-height:1.7}
+html[data-model="2"] .ff-x{display:flex;gap:10px}
+html[data-model="2"] .ff-x span{display:grid;place-items:center;width:52px;height:52px;border:2px solid rgba(255,255,255,.25);border-radius:12px;font-size:26px;font-weight:700;color:rgba(255,255,255,.25)}
+html[data-model="2"] .ff-x span.on{border-color:rgb(244,63,94);background:rgb(244,63,94);color:rgb(255,255,255)}
+html[data-model="2"] .ff-over{display:grid;gap:14px;justify-items:center;padding:24px 8px;text-align:center}
+html[data-model="2"] .ff-over h2{margin:0;font-size:clamp(28px,4vw,44px);color:rgb(52,211,153)}
+html[data-model="2"] .ff-k{margin:0;color:rgba(255,255,255,.7)}
+html[data-model="2"] .ff-fs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+html[data-model="2"] .ff-fs div{display:grid;justify-items:center;min-width:160px;padding:14px;border:2px solid var(--tc);border-radius:16px}
+html[data-model="2"] .ff-fs b{font-size:44px;line-height:1.1}
+@media (min-width:641px){html[data-model="2"] .ff-top>.ff-team:nth-child(2){order:3}html[data-model="2"] .ff-top>.ff-mid{order:2}}
 /* مولَّد آليًّا من أنماط index.html بالأداة m2/auto.py: لا يُعدَّل باليد. */
 html[data-model="2"] .nbp{color:#1E1B4B}
 html[data-model="2"] .nbp-h{color:#5B5880;background:linear-gradient(#34D399,#34D399) bottom/100% .7mm no-repeat}
@@ -26901,6 +26989,107 @@ return {orgHTML,bind,fits,TAGS};
       add('h:khayr','رجّح بين خيرين','فقه الأولويات من بطاقات «قَبَس»','ascend',Q)}}
     if(sec.cats.length){const at=C.secs.findIndex(s=>s.id==='les');C.secs.splice(at<0?C.secs.length:at,0,sec)}}catch(e){console.error(e)}
   return C}}
+
+/* جولات «سباق الإجابات» للصف الثامن (الفصل الأول): كل جولة سؤال تعداد من كتاب الطالب بنص بنوده، ومعه صفحته.
+   النقاط تقدير يتناقص مع ترتيب البنود (مجموعها ١٠٠)، وليست استطلاعًا؛ ويعدّلها المعلم في «جولاتي». */
+const FF_DATA={8:[{"l":"الإيمان بالكتب السماوية","d":"العقيدة","p":17,"q":"اذكر الكتب السماوية التي ذكرها القرآن الكريم","a":[["القرآن الكريم",33],["التوراة",27],["الإنجيل",20],["الزبور",13],["صحف إبراهيم",7]]},{"l":"الإيمان بالكتب السماوية","d":"العقيدة","p":20,"q":"ما منزلة القرآن الكريم بين الكتب السماوية؟","a":[["محفوظ من الزيادة والنقصان",40],["ناسخ للكتب السماوية السابقة",30],["شامل لكل زمان ومكان",20],["مشتمل على أصول الهداية وفروعها",10]]},{"l":"الإيمان بالكتب السماوية","d":"العقيدة","p":22,"q":"من ثمرات الإيمان بالكتب السماوية","a":[["تعظيم كلام الله تعالى واحترامه",50],["محبة الرسل وتقدير دعوتهم",33],["التمييز بين الحق والباطل",17]]},{"l":"الحذر من ترك صلاة الجمعة","d":"الحديث","p":27,"q":"من فوائد المواظبة على حضور صلاة الجمعة","a":[["غفران الذنوب ومضاعفة الأجور",40],["إصلاح النفوس وتزكيتها",30],["تعليم الجاهل وتنبيه الغافل وتنشيط الكسلان",20],["تنمية روح الجماعة",10]]},{"l":"صلاة الكسوف","d":"الحديث","p":35,"q":"اذكر من سنن صلاة الكسوف والخسوف","a":[["أن تُصلّى جماعة",28],["التطويل في الصلاة",24],["كثرة الدعاء والاستغفار والصدقة",19],["أن تُصلّى في المسجد",14],["الركعة الثانية أقصر من الأولى",10],["الموعظة بعدها",5]]},{"l":"الإسراء والمعراج","d":"السيرة","p":41,"q":"من الأنبياء الذين رآهم النبي ﷺ في السماوات ليلة المعراج؟","a":[["آدم عليه السلام",25],["إبراهيم عليه السلام",21],["موسى عليه السلام",18],["عيسى ويحيى عليهما السلام",14],["يوسف عليه السلام",11],["إدريس عليه السلام",7],["هارون عليه السلام",4]]},{"l":"الإسراء والمعراج","d":"السيرة","p":45,"q":"من الدروس والعبر من رحلة الإسراء والمعراج","a":[["المحافظة على الصلاة لمكانتها في الإسلام",28],["العبودية لله تعالى أعلى المقامات",24],["الثقة بنصر الله تعالى وتأييده للمؤمنين",19],["حب الله تعالى لنبيه ﷺ وتسلية قلبه",14],["الإسلام دين الهداية والفطرة",10],["بذل النصيحة لمن يحتاجها وإن لم يطلبها",5]]},{"l":"صلاة الجماعة والجمعة","d":"الفقه","p":61,"q":"اذكر من آداب صلاة الجمعة وسننها","a":[["الاغتسال",25],["التطيب",21],["لبس أحسن الثياب",18],["قراءة سورة الكهف",14],["السواك",11],["كثرة الصلاة على النبي ﷺ",7],["الإكثار من الدعاء",4]]},{"l":"صلاة الجماعة والجمعة","d":"الفقه","p":62,"q":"من الأعذار المبيحة للتخلف عن صلاة الجمعة والجماعة","a":[["المرض الذي يشق معه الحضور",33],["السفر",27],["الخوف المحقق على النفس أو المال أو الأهل",20],["التأذي بالمطر أو البرد أو الحر الشديد",13],["مدافعة الأخبثين",7]]},{"l":"صلاة الجماعة والجمعة","d":"الفقه","p":57,"q":"ما أحوال المأموم مع إمامه؟","a":[["المتابعة",40],["المسابقة",30],["الموافقة",20],["المخالفة",10]]},{"l":"صلاة العيد","d":"الفقه","p":67,"q":"من آداب صلاة العيد وسننها","a":[["الغسل والتطيب ولبس الجديد",33],["الأكل قبل الخروج لصلاة عيد الفطر",27],["مخالفة طريق الذهاب والعودة",20],["المشي للصلاة بسكينة ووقار",13],["الأكل من الأضحية بعد صلاة عيد الأضحى",7]]},{"l":"الحذر من الغضب","d":"التهذيب","p":75,"q":"كيف يعالج المسلم الغضب؟","a":[["الاستعاذة بالله من الشيطان الرجيم",33],["الوضوء",27],["الصمت والسكوت",20],["تغيير الهيئة من قيام إلى قعود أو استلقاء",13],["تذكر فضل الكاظمين الغيظ",7]]},{"l":"الحذر من الغضب","d":"التهذيب","p":74,"q":"من أضرار الغضب على الفرد والمجتمع","a":[["انتشار العداوة والبغضاء",40],["قطع الأرحام",30],["انتشار النزاع والخصام بين الناس",20],["ضعف العلاقات الاجتماعية",10]]},{"l":"آداب التعامل مع الوالدين والأقارب","d":"الثقافة الإسلامية","p":80,"q":"من آثار بر الوالدين","a":[["سبب لدخول الجنة",33],["بركة العمر",27],["سعة الرزق",20],["بر الأبناء",13],["مغفرة الذنوب وتفريج الكروب",7]]},{"l":"آداب التعامل مع الوالدين والأقارب","d":"الثقافة الإسلامية","p":86,"q":"من أسباب قطع الأرحام","a":[["الخلافات المالية",33],["الغيرة والحسد",27],["الكبر والتعالي",20],["الأنانية وحب الذات",13],["الجهل بمنزلة صلة الأرحام",7]]},{"l":"الإيمان باليوم الآخر","d":"العقيدة","p":100,"q":"اذكر من أسماء اليوم الآخر","a":[["يوم الدين",28],["يوم البعث",24],["الساعة",19],["يوم الفصل",14],["الآزفة",10],["الصاخة",5]]},{"l":"الإيمان باليوم الآخر","d":"العقيدة","p":101,"q":"من ثمرات الإيمان باليوم الآخر","a":[["عمل الخير والبعد عن الشر",40],["الاستعداد للقاء الله تعالى",30],["طمأنينة في النفس",20],["عدم التعلق بالدنيا",10]]},{"l":"الاستسقاء","d":"الحديث","p":108,"q":"من الدروس والفوائد في حديث الاستسقاء","a":[["التوجه إلى الله بالدعاء في النوازل",33],["رفع اليدين عند الدعاء",27],["تكرار الدعاء ثلاث مرات",20],["استجابة الدعاء علامة من علامات نبوته ﷺ",13],["مشروعية الكلام مع الخطيب للحاجة",7]]},{"l":"الهجرة النبوية","d":"السيرة","p":114,"q":"من شارك في خطة الهجرة النبوية؟","a":[["أبو بكر الصديق رضي الله عنه",28],["علي بن أبي طالب رضي الله عنه",24],["أسماء بنت أبي بكر رضي الله عنهما",19],["عبدالله بن أبي بكر رضي الله عنهما",14],["عامر بن فهيرة رضي الله عنه",10],["عبدالله بن أريقط",5]]},{"l":"بناء الدولة الإسلامية","d":"السيرة","p":119,"q":"ما أسس بناء الدولة الإسلامية في المدينة المنورة؟","a":[["بناء المسجد",33],["المؤاخاة بين المهاجرين والأنصار",27],["إصدار وثيقة المدينة",20],["إعداد الجيش",13],["استمرارية البناء التربوي والعلمي والدعوي",7]]},{"l":"بناء الدولة الإسلامية","d":"السيرة","p":122,"q":"ما أهمية المعاهدات والمواثيق في بناء المجتمع؟","a":[["تحقيق الأمن والاستقرار",40],["معرفة الحقوق والواجبات",30],["قلة المشكلات والنزاعات",20],["انتعاش الاقتصاد وسهولة التنقل",10]]},{"l":"صلاة التطوع: السنن الرواتب والضحى","d":"الفقه","p":136,"q":"من فضل السنن الرواتب","a":[["بناء بيت في الجنة",33],["تجبر الخلل في الفرض",27],["محبة الله تعالى للعبد",20],["زيادة القرب من الله تعالى",13],["مرافقة النبي ﷺ في الجنة",7]]},{"l":"صلاة التطوع: التراويح والوتر والاستخارة","d":"الفقه","p":143,"q":"من فوائد صلاة الاستخارة","a":[["الاعتماد على الله وتفويض الأمر إليه",50],["راحة القلب والطمأنينة لقضاء الله",33],["وقاية من الندم",17]]},{"l":"خُلق التواضع","d":"التهذيب","p":146,"q":"كيف يتحقق التواضع؟","a":[["في اللسان: كلام لين والبدء بالسلام",33],["في المشي: لا نتبختر",27],["في العين: لا ننظر بفخر أو ازدراء",20],["في الهيئة: لا نتفاخر باللباس",13],["في اليد: نصافح باحترام",7]]},{"l":"خُلق التواضع","d":"التهذيب","p":149,"q":"من الوسائل المعينة على التواضع","a":[["معرفة العبد نفسه وتأمل عيوبه",40],["ملاحظة نعم الله تعالى عليه",30],["مجالسة المتواضعين والبعد عن أهل الكبر",20],["الاعتبار بمصير المتكبرين",10]]},{"l":"خُلق الأمانة","d":"التهذيب","p":156,"q":"بماذا يُعرف الأمين؟","a":[["الصدق",50],["الوفاء بالعهود وكتمان الأسرار",33],["العدل والإنصاف",17]]},{"l":"خُلق الأمانة","d":"التهذيب","p":157,"q":"ما الأمور التي تعين على اكتساب خلق الأمانة؟","a":[["تقوى الله تعالى",50],["محاسبة النفس والمراقبة الدائمة",33],["العلم بما يجب أداؤه من الحقوق",17]]}]};
+
+/* ================= «سباق الإجابات»: لعبة على نظام Family Feud (#tk/feud) =================
+   فريقان، وجولات تعداد من المنهج: لكل جولة سؤال «اذكر من…» وبنوده من كتاب الطالب مخفية على اللوحة.
+   يقول الفريق بندًا، فيكشفه المعلم إن كان في القائمة، أو يضغط «خطأ». ثلاثة أخطاء تعطي الفريق الآخر فرصة سرقة واحدة.
+   نقاط الجولة لمن فاز بها، والجولة الأخيرة مضاعفة. والمعلم يضيف جولاته لأي صف في «جولاتي».
+   البيانات في dms:ff (الجولات الخاصة، والإعداد، واللعبة الجارية). */
+const FF=(()=>{
+const S=()=>{const d=store.get('ff',null)||{};if(!Array.isArray(d.mine))d.mine=[];if(!d.cfg||typeof d.cfg!=='object')d.cfg={};return d};
+const save=d=>store.set('ff',d);
+const uid=()=>Math.random().toString(36).slice(2,8);
+const TC=['rgb(37,99,235)','rgb(234,88,12)'];
+let tab=store.get('ffTab','play'),edit=null;
+function ptsFor(n){const w=Array.from({length:n},(_,i)=>n-i),s=w.reduce((a,b)=>a+b,0),p=w.map(x=>Math.round(100*x/s));p[0]+=100-p.reduce((a,b)=>a+b,0);return p}
+function grades(){return [6,7,8,9].filter(g=>FD_PLANS[g])}
+function cfg(d){const c=d.cfg;if(!grades().includes(+c.g)){let g=8;try{g=dkS().g||fdGr()}catch(e){}c.g=grades().includes(+g)?+g:8}if(![3,5,7].includes(+c.n))c.n=5;if(!['now','all'].includes(c.sc))c.sc='now';if(!Array.isArray(c.tn))c.tn=['',''];return c}
+const tn=(d,i)=>String((cfg(d).tn||[])[i]||'').trim()||(i?'الفريق البرتقالي':'الفريق الأزرق');
+/* أسبوع الدرس في خطة الصف، ليُقصر النطاق على ما دُرس */
+function weekOf(g,l){const P=FD_PLANS[g]||[];for(let w=0;w<P.length;w++)if(P[w].some(x=>String(x[2]||'').split('·')[0].trim()===l))return w;return -1}
+function pool(d){const c=cfg(d),g=c.g,cur=(()=>{try{return tkWeek()}catch(e){return 99}})();
+  const B=(FF_DATA[g]||[]).filter(r=>c.sc==='all'||weekOf(g,r.l)<0||weekOf(g,r.l)<=cur).map((r,i)=>({id:'b'+g+'.'+i,...r}));
+  const M=d.mine.filter(r=>+r.g===g).map(r=>({...r,mine:1}));return B.concat(M)}
+/* ---------- اللعب ---------- */
+function newRun(d){const c=cfg(d),P=tkShuffle(pool(d));if(P.length<1)return null;const n=Math.min(c.n,P.length);
+  return {rounds:P.slice(0,n).map(r=>({q:r.q,l:r.l||'',p:r.p||'',a:r.a.map(x=>[x[0],+x[1]||0]),open:[]})),k:0,sc:[0,0],team:0,x:0,steal:false,done:false,won:-1,over:false,tn:[tn(d,0),tn(d,1)]}}
+const mult=R=>R.rounds.length>=5&&R.k===R.rounds.length-1?2:1;
+const pot=(R,r)=>r.open.reduce((s,i)=>s+(r.a[i][1]||0),0)*mult(R);
+function stage(R){if(R.over){const w=R.sc[0]===R.sc[1]?-1:R.sc[0]>R.sc[1]?0:1;
+    return `<div class="ff-over"><p class="ff-k">انتهت الجولات</p><h2>${w<0?'تعادل!':`فاز ${esc(R.tn[w])}`}</h2><div class="ff-fs">${[0,1].map(i=>`<div style="--tc:${TC[i]}"><b>${bgN(R.sc[i])}</b><span>${esc(R.tn[i])}</span></div>`).join('')}</div><div class="ff-acts"><button type="button" class="ff-b pri" data-tk="ff-again">${tkI('reset')}العب مرة أخرى</button><button type="button" class="ff-b" data-tk="ff-quit">الإعداد</button></div></div>`}
+  const r=R.rounds[R.k],m=mult(R),all=r.open.length===r.a.length,P=pot(R,r);
+  const head=`<div class="ff-top">${[0,1].map(i=>`<button type="button" class="ff-team${R.team===i&&!R.done?' on':''}" style="--tc:${TC[i]}" data-tk="ff-team" data-v="${i}"${R.done?' disabled':''} aria-pressed="${R.team===i}"><span>${esc(R.tn[i])}${R.team===i&&!R.done?'<em>يجيب الآن</em>':''}</span><b>${bgN(R.sc[i])}</b></button>`).join('')}
+    <div class="ff-mid"><span>الجولة ${bgN(R.k+1)} من ${bgN(R.rounds.length)}${m>1?' · <strong>نقاط مضاعفة</strong>':''}</span><b class="ff-pot">${bgN(P)}</b><small>نقاط الجولة</small></div></div>`;
+  const tiles=r.a.map((x,i)=>{const o=r.open.includes(i)||R.done;return o?`<div class="ff-t open${r.open.includes(i)?'':' late'}"><span>${esc(x[0])}</span><b>${bgN(x[1]*m)}</b></div>`:`<button type="button" class="ff-t" data-tk="ff-open" data-i="${i}" aria-label="اكشف الإجابة ${i+1}"><i>${bgN(i+1)}</i></button>`}).join('');
+  let ctl='';
+  if(R.done)ctl=`<p class="ff-msg">${R.won>=0?`ذهبت ${bgN(P)} نقطة إلى ${esc(R.tn[R.won])}`:'لا نقاط في هذه الجولة'}</p><div class="ff-acts"><button type="button" class="ff-b pri" data-tk="ff-next">${R.k===R.rounds.length-1?'النتيجة':'الجولة التالية'}</button></div>`;
+  else if(R.steal)ctl=`<p class="ff-msg">ثلاثة أخطاء! فرصة سرقة واحدة لـ <b style="color:${TC[1-R.team]}">${esc(R.tn[1-R.team])}</b>: يتشاورون ويقولون إجابة واحدة.</p><div class="ff-acts"><button type="button" class="ff-b ok" data-tk="ff-steal" data-v="1">أصابوا: سرقوا النقاط</button><button type="button" class="ff-b" data-tk="ff-steal" data-v="0">أخطؤوا: النقاط لـ ${esc(R.tn[R.team])}</button></div><p class="ff-hint">إن أصابوا فاكشف إجابتهم أولًا من اللوحة.</p>`;
+  else ctl=`<div class="ff-x" aria-label="الأخطاء">${[0,1,2].map(i=>`<span class="${i<R.x?'on':''}">✕</span>`).join('')}</div><div class="ff-acts"><button type="button" class="ff-b bad" data-tk="ff-wrong">${tkI('close')}خطأ</button>${all?`<button type="button" class="ff-b pri" data-tk="ff-award">امنح النقاط لـ ${esc(R.tn[R.team])}</button>`:''}<button type="button" class="ff-b" data-tk="ff-full" aria-label="ملء الشاشة">${tkI('full')}</button></div><p class="ff-hint">إذا قال الفريق إجابة في القائمة فاضغط خانتها، وإلا فاضغط «خطأ».</p>`;
+  return head+`<div class="ff-q"><h2>${esc(r.q)}</h2>${r.p?`<small>كتاب الطالب ص ${bgN(r.p)}${r.l?'، '+esc(r.l):''}</small>`:''}</div><div class="ff-g${r.a.length>5?' two':''}">${tiles}</div><div class="ff-ctl">${ctl}</div>`}
+/* ---------- الإعداد ---------- */
+function vSetup(d){const c=cfg(d),P=pool(d),R=d.run;
+  return `${R&&!R.over?`<div class="ff-res"><span>لعبة لم تكتمل: الجولة ${bgN(R.k+1)} من ${bgN(R.rounds.length)}</span><button type="button" class="ff-b pri" data-tk="ff-resume">أكمل اللعبة</button></div>`:''}
+   <section class="ff-card"><h3>الصف والنطاق</h3><div class="ff-row"><div class="ff-seg" role="group" aria-label="الصف">${grades().map(g=>`<button type="button" data-tk="ff-g" data-v="${g}" aria-pressed="${g===c.g}">${FD_GRN[g]}</button>`).join('')}</div>
+     <div class="ff-seg" role="group" aria-label="النطاق"><button type="button" data-tk="ff-sc" data-v="now" aria-pressed="${c.sc==='now'}">ما دُرس حتى الآن</button><button type="button" data-tk="ff-sc" data-v="all" aria-pressed="${c.sc==='all'}">الفصل كله</button></div></div>
+     <p class="ff-sub">${P.length?`${bgN(P.length)} جولة متاحة${d.mine.some(r=>+r.g===c.g)?'، منها جولاتك':''}.`:`لا جولات جاهزة لهذا الصف بعد. أضف جولاتك من «جولاتي».`}${FF_DATA[c.g]?'':' الجولات الجاهزة الآن للصف الثامن.'}</p></section>
+   <section class="ff-card"><h3>اللعبة</h3><div class="ff-row"><span class="ff-lb">عدد الجولات</span><div class="ff-seg" role="group" aria-label="عدد الجولات">${[3,5,7].map(n=>`<button type="button" data-tk="ff-n" data-v="${n}" aria-pressed="${n===c.n}">${bgN(n)}</button>`).join('')}</div></div>
+     <div class="ff-tn">${[0,1].map(i=>`<label style="--tc:${TC[i]}"><span>اسم الفريق ${i?'الثاني':'الأول'}</span><input data-tki="ff-tn" data-i="${i}" maxlength="24" value="${esc(c.tn[i]||'')}" placeholder="${i?'الفريق البرتقالي':'الفريق الأزرق'}"></label>`).join('')}</div>
+     <ul class="ff-rules"><li>يقول الفريق بندًا، فتكشفه إن كان في القائمة، أو تضغط «خطأ».</li><li>ثلاثة أخطاء تعطي الفريق الآخر فرصة سرقة بإجابة واحدة.</li><li>تذهب نقاط الجولة كلها إلى من فاز بها${c.n>=5?'، والجولة الأخيرة مضاعفة':''}.</li></ul>
+     <button type="button" class="ff-b pri big" data-tk="ff-start"${P.length?'':' disabled'}>${tkI('play')}ابدأ اللعبة</button></section>`}
+function vMine(d){const c=cfg(d),L=d.mine.filter(r=>+r.g===c.g);
+  const form=r=>{r=r||{q:'',a:[]};return `<form class="ff-form" data-id="${r.id||''}"><label><span>السؤال</span><input data-ff="q" maxlength="120" value="${esc(r.q||'')}" placeholder="مثل: اذكر من سنن الوضوء"></label>
+    <label><span>الإجابات: إجابة في كل سطر، والأهم أولًا. ولك أن تكتب النقاط بعد «|»</span><textarea data-ff="a" rows="6" placeholder="المضمضة | 30&#10;الاستنشاق&#10;السواك">${esc((r.a||[]).map(x=>x[0]+(x[1]!=null?' | '+x[1]:'')).join('\n'))}</textarea></label>
+    <label class="ff-pg"><span>صفحة الكتاب (اختياري)</span><input data-ff="p" maxlength="4" inputmode="numeric" value="${esc(r.p||'')}"></label>
+    <p class="ff-hint">انقل البنود بنصها من كتاب الطالب. من ٣ إلى ٨ إجابات. إن تركت النقاط وُزّعت ١٠٠ نقطة بحسب الترتيب.</p>
+    <div class="ff-acts"><button type="submit" class="ff-b pri">${tkI('check')}احفظ الجولة</button><button type="button" class="ff-b" data-tk="ff-cancel">ألغِ</button></div></form>`};
+  return `<section class="ff-card"><h3>جولاتي للصف ${FD_GRN[c.g]}</h3><div class="ff-seg" role="group" aria-label="الصف">${grades().map(g=>`<button type="button" data-tk="ff-g" data-v="${g}" aria-pressed="${g===c.g}">${FD_GRN[g]}</button>`).join('')}</div>
+   ${L.length?`<ul class="ff-ml">${L.map(r=>edit===r.id?`<li class="ed">${form(r)}</li>`:`<li><span><b>${esc(r.q)}</b><small>${bgN(r.a.length)} إجابات${r.p?'، ص '+bgN(r.p):''}</small></span><button type="button" class="ff-ib" data-tk="ff-edit" data-id="${r.id}" aria-label="عدّل الجولة">${tkI('edit')}</button><button type="button" class="ff-ib" data-tk="ff-del" data-id="${r.id}" aria-label="احذف الجولة">${tkI('trash')}</button></li>`).join('')}</ul>`:'<p class="ff-sub">لا جولات خاصة لهذا الصف بعد.</p>'}
+   ${edit==='new'?form(null):`<button type="button" class="ff-b pri" data-tk="ff-new">${tkI('plus')}أضف جولة</button>`}</section>`}
+function render(M){const d=S(),R=d.run;
+  if(tab==='game'&&R){M.innerHTML=`<div class="ff-stage" id="ffStage" tabindex="-1">${stage(R)}</div>`;return}
+  if(tab==='game')tab='play';
+  M.innerHTML=`<div class="ff"><div class="ff-tabs" role="tablist" aria-label="سباق الإجابات">${[['play','اللعب'],['mine','جولاتي']].map(([k,n])=>`<button type="button" role="tab" data-tk="ff-tab" data-v="${k}" aria-selected="${tab===k}">${n}</button>`).join('')}</div>${tab==='mine'?vMine(d):vSetup(d)}</div>`;
+  M.querySelectorAll('.ff-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();saveRound(f)}))}
+function saveRound(f){const d=S(),q=f.querySelector('[data-ff=q]').value.trim(),lines=f.querySelector('[data-ff=a]').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8),pg=f.querySelector('[data-ff=p]').value.trim().replace(/[^0-9٠-٩]/g,'');
+  if(!q){toast('اكتب السؤال');return}if(lines.length<3){toast('اكتب ثلاث إجابات على الأقل');return}
+  const A=lines.map(l=>{const [t,p]=l.split('|').map(x=>x.trim());return [t.slice(0,80),p?+String(p).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632):null]});
+  if(A.some(x=>x[1]==null||!(x[1]>0))){const P=ptsFor(A.length);A.forEach((x,i)=>x[1]=P[i])}
+  const r={q:q.slice(0,120),a:A,p:pg?+pg.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632):'',g:cfg(d).g};const id=f.dataset.id;
+  if(id){const i=d.mine.findIndex(x=>x.id===id);if(i>=0)d.mine[i]={...d.mine[i],...r}}else d.mine.push({id:'m'+uid(),...r});
+  save(d);edit=null;toast('حُفظت الجولة');tkRe()}
+const reG=()=>{const S0=document.getElementById('ffStage');if(S0){const d=S();S0.innerHTML=stage(d.run)}else tkRe()};
+const snd=()=>{try{if(TK.gm&&TK.gm.snd)gmSnd(1)}catch(e){}};
+function act(a,t){const d=S(),R=d.run,c=cfg(d);
+  if(a==='ff-tab'){tab=t.dataset.v;store.set('ffTab',tab);edit=null;return tkRe()}
+  if(a==='ff-g'){c.g=+t.dataset.v;save(d);edit=null;return tkRe()}
+  if(a==='ff-sc'){c.sc=t.dataset.v;save(d);return tkRe()}
+  if(a==='ff-n'){c.n=+t.dataset.v;save(d);return tkRe()}
+  if(a==='ff-start'||a==='ff-again'){if(a==='ff-start'&&R&&!R.over&&!tkSure(t,'اضغط ثانيةً: تُحذف اللعبة غير المكتملة'))return;const N=newRun(d);if(!N){toast('لا جولات في هذا النطاق');return}d.run=N;save(d);tab='game';tkRe();window.scrollTo(0,0);return}
+  if(a==='ff-resume'){tab='game';tkRe();window.scrollTo(0,0);return}
+  if(a==='ff-quit'){tab='play';tkUnpresent();return tkRe()}
+  if(a==='ff-full'){return tkPresent(document.getElementById('ffStage'))}
+  if(!R)return;const r=R.rounds[R.k];
+  if(a==='ff-team'){if(R.done)return;R.team=+t.dataset.v;save(d);return reG()}
+  if(a==='ff-open'){const i=+t.dataset.i;if(r.open.includes(i))return;r.open.push(i);snd();
+    if(R.steal){R.sc[1-R.team]+=pot(R,r);R.won=1-R.team;R.done=true;R.steal=false}
+    save(d);return reG()}
+  if(a==='ff-wrong'){R.x=Math.min(3,R.x+1);try{tkBeep(1)}catch(e){}if(R.x>=3)R.steal=true;save(d);return reG()}
+  if(a==='ff-award'){R.sc[R.team]+=pot(R,r);R.won=R.team;R.done=true;save(d);return reG()}
+  if(a==='ff-steal'){const w=t.dataset.v==='1'?1-R.team:R.team;R.sc[w]+=pot(R,r);R.won=w;R.steal=false;R.done=true;save(d);return reG()}
+  if(a==='ff-next'){if(R.k>=R.rounds.length-1){R.over=true}else{R.k++;R.x=0;R.steal=false;R.done=false;R.won=-1;R.team=R.sc[0]<=R.sc[1]?0:1}save(d);return reG()}
+  if(a==='ff-new'){edit='new';return tkRe()}
+  if(a==='ff-edit'){edit=t.dataset.id;return tkRe()}
+  if(a==='ff-cancel'){edit=null;return tkRe()}
+  if(a==='ff-del'){if(!tkSure(t,'اضغط ثانيةً للحذف'))return;d.mine=d.mine.filter(x=>x.id!==t.dataset.id);save(d);return tkRe()}}
+function input(n,t){if(n!=='ff-tn')return;const d=S(),c=cfg(d);c.tn[+t.dataset.i]=t.value.slice(0,24);save(d)}
+return {render,act,input,leave(){}};
+})();
+TK_PAGES.feud=FF;
+if(!TK_T.some(x=>x[0]==='feud')){const i=TK_T.findIndex(x=>x[0]==='diwan');TK_T.splice(i<0?TK_T.length:i+1,0,['feud','سباق الإجابات','ai-trophy','فريقان يتسابقان إلى بنود الدرس: سؤال «اذكر من…» وإجاباته مخفية على اللوحة، وثلاثة أخطاء تفتح فرصة السرقة','#tk/feud','g',2])}
 /*ct:end*/
 
 /* ================= v104: الإتاحة السريعة والبحث والطباعة (مراجعة النشرة ٩٩، الدفعة الأولى ١٫١١ و١٫١٢ و١٫١٣) =================
