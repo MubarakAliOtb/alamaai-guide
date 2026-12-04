@@ -5,8 +5,8 @@
 const ME=(()=>{
 const chev=`<svg class="ic me2-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`;
 function stats(){let taught=0,total=0,given=0,kids=0,steps=0;
-  try{const P=store.get('pl',null)||{};taught=Object.values(P.st||{}).filter(s=>s&&s.done).length;(P.goals||[]).forEach(g=>(g.steps||[]).forEach(s=>{if(s.done)steps++}))}catch(e){}
-  try{tkGrades().forEach(g=>FD_PLAN.forEach((x,w)=>{total+=tkPeriods(g,w).length}))}catch(e){}
+  try{const P=store.get('pl',null)||{};(P.goals||[]).forEach(g=>(g.steps||[]).forEach(s=>{if(s.done)steps++}))}catch(e){}
+  try{tkGrades().forEach(g=>FD_PLAN.forEach((x,w)=>{tkPeriods(g,w).forEach(id=>{total++;if(plGiven(tkLesson(id)))taught++})}))}catch(e){}
   try{bgLoad();const wk=Date.now()-7*864e5;(BG.classes||[]).forEach(c=>{const d=BG.data[c.id]||{};kids+=(d.students||[]).length;(d.log||[]).forEach(l=>{if(l.d>0&&new Date(l.date).getTime()>wk)given++})})}catch(e){}
   return {taught,total,given,kids,steps}}
 function html(){bgLoad();const S=stats(),f=gzIsF(),nm=BG.teacher||'';

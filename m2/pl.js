@@ -3,9 +3,22 @@
    الدروس من خطة التوزيع لصف المعلم (tkPeriods)، وأيامها من جدول «إعدادي» إن وُجد.
    لكل حصة: «حضّرتها» و«أعطيتها» وملاحظة قصيرة. ولكل يوم مواعيد، ولكل أسبوع تركيز، وللمعلم أهداف بخطوات.
    المهام هي مهام «لوحة يومي» نفسها (TK.todo). والبيانات في dms:pl فتدخل في النسخة الاحتياطية الشاملة. */
+/* «أعطيتها» و«درّستُه» حالة واحدة: تُقرأ وتُكتب في مكانها الأصلي في الموقع.
+   شعب الحقيبة لصف الدرس: d.taught[مفتاح الدرس] لكل شعبة. وبلا شعبة في الحقيبة: TK.done['g:<الصف>|<الدرس>'] كما في «لوحة يومي». */
+const plSecs=g=>{bgLoad();return (BG.classes||[]).filter(c=>+c.grade===+g)};
+const plSecOn=(c,L)=>{const d=tkBagD(c.id);return !!(d&&L.key&&d.taught[L.key])};
+const plTkOn=L=>{tkLoad();return Object.keys(TK.done).some(k=>TK.done[k]&&k.endsWith('|'+L.id))};
+function plGiven(L){if(!L)return false;return plSecs(L.g).some(c=>plSecOn(c,L))||plTkOn(L)}
+function plSetGiven(L,cid,on){const today=new Date().toISOString().slice(0,10);tkLoad();
+  if(cid){const d=tkBagD(cid);if(d&&L.key){if(on)d.taught[L.key]=d.taught[L.key]||today;else delete d.taught[L.key];bgSave()}}
+  else{const S=plSecs(L.g);if(on){if(S.length&&L.key){S.forEach(c=>{const d=tkBagD(c.id);d.taught[L.key]=d.taught[L.key]||today});bgSave()}else TK.done['g:'+L.g+'|'+L.id]=1}
+    else{S.forEach(c=>{const d=tkBagD(c.id);if(d&&L.key)delete d.taught[L.key]});bgSave()}}
+  if(!on)Object.keys(TK.done).forEach(k=>{if(k.endsWith('|'+L.id))delete TK.done[k]});tkSave()}
 const PL=(()=>{
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'],MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const P=()=>{const d=store.get('pl',null)||{};['st','ev','focus','goals'].forEach(k=>{if(!d[k]||typeof d[k]!=='object')d[k]=k==='goals'?[]:{}});if(!Array.isArray(d.goals))d.goals=[];return d};
+const P=()=>{const d=store.get('pl',null)||{};['st','ev','focus','goals'].forEach(k=>{if(!d[k]||typeof d[k]!=='object')d[k]=k==='goals'?[]:{}});if(!Array.isArray(d.goals))d.goals=[];
+  if(!d.mig){d.mig=1;Object.keys(d.st).forEach(id=>{const x=d.st[id];if(x&&x.done){try{const L=tkLesson(id);if(L&&!plGiven(L))plSetGiven(L,'',true)}catch(e){}delete x.done}});store.set('pl',d)}
+  return d};
 const save=d=>store.set('pl',d);
 let tab=store.get('plTab','week'),wSel=null,mOff=0,g=null;
 const iso=d=>d.toISOString().slice(0,10);
@@ -17,13 +30,15 @@ function lessons(w){return tkPeriods(grade(),w).map(tkLesson).filter(Boolean)}
 /* أيام الحصص من الجدول: {lessonId: day} */
 function dayMap(w){const m={};try{if(!tdHasTT())return m;for(let d=0;d<5;d++)for(let p=0;p<7;p++){const x=tdLessonFor(d,p,w);if(x&&+x.g===grade()&&x.L&&m[x.L.id]==null)m[x.L.id]=d}}catch(e){}return m}
 const st=(d,id)=>d.st[id]||{};
-function lsRow(d,L){const s=st(d,L.id),q=L.subj==='quran';
-  return `<li class="pl-l${s.done?' done':''}"><span class="pl-dot ${q?'q':'i'}" aria-hidden="true"></span><div class="pl-lt"><b>${esc(L.title)}</b><small>${q?'القرآن الكريم':'التربية الإسلامية'}${L.dom?'، '+esc(L.dom):''}</small>
+function lsRow(d,L){const s=st(d,L.id),q=L.subj==='quran',S=plSecs(L.g),on=plGiven(L);
+  const give=S.length>1?S.map(c=>`<button type="button" class="pl-b" data-tk="pl-give" data-id="${L.id}" data-sec="${c.id}" aria-pressed="${plSecOn(c,L)}">${tkI('check')}أعطيتها: ${esc(c.name)}</button>`).join('')
+    :`<button type="button" class="pl-b" data-tk="pl-give" data-id="${L.id}" data-sec="${S[0]?S[0].id:''}" aria-pressed="${on}">${tkI('check')}أعطيتها</button>`;
+  return `<li class="pl-l${on?' done':''}"><span class="pl-dot ${q?'q':'i'}" aria-hidden="true"></span><div class="pl-lt"><b>${esc(L.title)}</b><small>${q?'القرآن الكريم':'التربية الإسلامية'}${L.dom?'، '+esc(L.dom):''}</small>
    <input class="pl-note" data-tki="note" data-id="${L.id}" value="${esc(s.note||'')}" maxlength="120" placeholder="ملاحظة قصيرة: ما الذي أغيّره؟" aria-label="ملاحظة على ${esc(L.title)}"></div>
-   <div class="pl-ck"><button type="button" class="pl-b" data-tk="pl-st" data-f="prep" data-id="${L.id}" aria-pressed="${!!s.prep}">${tkI('check')}حضّرتها</button><button type="button" class="pl-b" data-tk="pl-st" data-f="done" data-id="${L.id}" aria-pressed="${!!s.done}">${tkI('check')}أعطيتها</button>
+   <div class="pl-ck"><button type="button" class="pl-b" data-tk="pl-st" data-f="prep" data-id="${L.id}" aria-pressed="${!!s.prep}">${tkI('check')}حضّرتها</button>${give}
    ${L.built?`<a class="pl-b" href="#bag/lesson/${L.id}">صفحة الدرس</a>`:''}</div></li>`}
 function evList(d,date){const E=d.ev[date]||[];return E.map(e=>`<li class="pl-ev">${esc(e.t)}<button type="button" data-tk="pl-evx" data-date="${date}" data-id="${e.id}" aria-label="احذف ${esc(e.t)}">${tkI('close')}</button></li>`).join('')}
-function vWeek(d){const w=wSel==null?tkWeek():wSel,L=lessons(w),dm=dayMap(w),start=tkWStart(w),done=L.filter(x=>st(d,x.id).done).length;
+function vWeek(d){const w=wSel==null?tkWeek():wSel,L=lessons(w),dm=dayMap(w),start=tkWStart(w),done=L.filter(plGiven).length;
   const has=Object.keys(dm).length>0;
   const days=DAYS.map((n,i)=>{const date=start?addD(start,i):'',ls=L.filter(x=>dm[x.id]===i);
     return `<section class="pl-day${date===tkToday()?' on':''}"><h3>${n}&nbsp; <small>${date?fmt(date):''}</small></h3>${has?(ls.length?`<ul class="pl-ls">${ls.map(x=>lsRow(d,x)).join('')}</ul>`:'<p class="pl-none">لا حصص لهذا الصف</p>'):''}
@@ -40,7 +55,7 @@ function vMonth(d){const t=new Date(),base=new Date(Date.UTC(t.getFullYear(),t.g
   return `<div class="pl-wh"><button type="button" class="pl-ib" data-tk="pl-m" data-v="-1" aria-label="الشهر السابق">${tkI('back')}</button><div><b>${MON[m]} ${y}</b><small>المواعيد التي أضفتها في الأسبوع</small></div><button type="button" class="pl-ib" data-tk="pl-m" data-v="1" aria-label="الشهر التالي">${tkI('next')}</button>${mOff?'<button type="button" class="pl-b" data-tk="pl-m" data-v="0">هذا الشهر</button>':''}</div>
    <div class="pl-mg"><div class="pl-mh">${['ح','ن','ث','ر','خ','ج','س'].map(x=>`<span>${x}</span>`).join('')}</div><div class="pl-mb">${cells.join('')}</div></div>`}
 function vTerm(d){const cur=tkWeek();
-  return `<p class="pl-sub">خطة التوزيع للصف ${FD_GRN[grade()]}: ما أعطيته من كل أسبوع. اضغط الأسبوع لتفتحه.</p><ol class="pl-tm">${FD_PLAN.map((x,w)=>{const L=lessons(w),dn=L.filter(l=>st(d,l.id).done).length,pc=L.length?Math.round(dn/L.length*100):0;
+  return `<p class="pl-sub">خطة التوزيع للصف ${FD_GRN[grade()]}: ما أعطيته من كل أسبوع. اضغط الأسبوع لتفتحه.</p><ol class="pl-tm">${FD_PLAN.map((x,w)=>{const L=lessons(w),dn=L.filter(plGiven).length,pc=L.length?Math.round(dn/L.length*100):0;
     return `<li class="${w===cur?'on':''}${pc===100?' full':''}"><button type="button" data-tk="pl-open" data-w="${w}"><b>الأسبوع ${FD_WK[w]}</b><small>${tkWRange(w)}</small><span class="pl-bar"><i style="width:${pc}%"></i></span><em>${bgN(dn)} / ${bgN(L.length)}</em></button></li>`}).join('')}</ol>`}
 function vGoals(d){const sug=['أجرّب استراتيجية حوار جديدة في الأسابيع القادمة','أسمع كل طالب يتلو آية كل أسبوع','أوثّق ملاحظة عن موهبة طالب كل أسبوع'];
   return `<p class="pl-sub">أهدافك المهنية بخطوات صغيرة. تبقى على جهازك.</p>
@@ -74,7 +89,8 @@ function act(a,t){const d=P();
   if(a==='pl-w'){const v=+t.dataset.v,w=wSel==null?tkWeek():wSel;wSel=v===0?null:Math.max(0,Math.min(FD_PLAN.length-1,w+v));return tkRe()}
   if(a==='pl-m'){const v=+t.dataset.v;mOff=v===0?0:mOff+v;return tkRe()}
   if(a==='pl-open'){wSel=+t.dataset.w;tab='week';store.set('plTab',tab);return tkRe()}
-  if(a==='pl-st'){const s=d.st[t.dataset.id]=d.st[t.dataset.id]||{};s[t.dataset.f]=!s[t.dataset.f];if(t.dataset.f==='done'&&s.done)s.prep=true;save(d);return tkRe()}
+  if(a==='pl-st'){const s=d.st[t.dataset.id]=d.st[t.dataset.id]||{};s[t.dataset.f]=!s[t.dataset.f];save(d);return tkRe()}
+  if(a==='pl-give'){const L=tkLesson(t.dataset.id);if(!L)return;const on=t.getAttribute('aria-pressed')!=='true';plSetGiven(L,t.dataset.sec,on);if(on){const s=d.st[L.id]=d.st[L.id]||{};s.prep=true;save(d)}return tkRe()}
   if(a==='pl-evx'){const E=d.ev[t.dataset.date]||[];d.ev[t.dataset.date]=E.filter(x=>x.id!==t.dataset.id);if(!d.ev[t.dataset.date].length)delete d.ev[t.dataset.date];save(d);return tkRe()}
   if(a==='pl-gsug'){d.goals.push({id:uid(),t:t.dataset.t,steps:[]});save(d);return tkRe()}
   if(a==='pl-gx'){if(!tkSure(t,'اضغط ثانيةً لحذف الهدف'))return;d.goals=d.goals.filter(x=>x.id!==t.dataset.id);save(d);return tkRe()}
