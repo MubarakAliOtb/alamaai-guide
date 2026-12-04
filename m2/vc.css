@@ -1,0 +1,63 @@
+/* «وضع الحصة» وملصقات التشجيع (m2/vc.js) */
+.vc{position:fixed;inset:0;z-index:2000;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--s-paper);color:var(--s-ink);opacity:0;transform:translateY(12px);transition:opacity .2s ease-out,transform .2s ease-out}
+.vc.on{opacity:1;transform:none}
+.vc-h{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--s-line)}
+.vc-t{flex:1;min-width:0;display:grid;gap:2px}
+.vc-t b{font-size:17px;line-height:1.4}
+.vc-p{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--s-ink2)}
+.vc-bar{display:block;width:84px;height:6px;border-radius:6px;background:var(--s-line);overflow:hidden;flex:none}
+.vc-bar b{display:block;height:100%;border-radius:6px;background:rgb(52,211,153)}
+.vc-ib{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--s-line2);border-radius:999px;background:var(--s-paper);color:var(--s-ink);cursor:pointer}
+.vc-ib .b-ic{width:20px;height:20px}
+.vc-x{min-height:44px;padding:0 16px;border:1px solid var(--s-line2);border-radius:12px;background:var(--s-paper);color:var(--s-ink);font:inherit;font-weight:700;cursor:pointer}
+.vc-ch{display:flex;align-items:center;gap:10px;margin:0;padding:10px 16px;background:var(--s-pri-50);font-size:14.5px;line-height:1.7}
+.vc-ch .b-ic{width:20px;height:20px;color:var(--s-pri);flex:none}
+.vc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:16px;overflow-y:auto;align-content:start}
+.vc-grid.few{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}
+.vct{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;min-height:150px;padding:16px 8px 12px;border:1.5px solid var(--s-line);border-radius:18px;background:var(--s-paper);color:var(--s-ink);font:inherit;cursor:pointer;transition:border-color .2s,transform .12s;touch-action:manipulation}
+.vct:hover{border-color:var(--s-pri-200)}.vct:active{transform:scale(.97)}
+.vct b{font-size:16px;line-height:1.4;text-align:center}
+.vct.sel{border-color:var(--s-pri);background:var(--s-pri-50)}
+.vct.fair{border-color:rgb(52,211,153)}
+.vc-grid.few .vct{min-height:172px;padding-top:22px}
+.vc-av{display:grid;place-items:center;width:56px;height:56px;border-radius:999px;background:var(--s-pri-100);color:var(--s-pri-d);font-weight:700;font-size:20px}
+.vc-grid.few .vc-av{width:68px;height:68px;font-size:24px}
+.vc-bm{position:absolute;top:-1px;inset-inline-end:14px;width:16px;height:28px;background:rgb(52,211,153);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.vct-k{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;min-height:34px;padding-inline-start:8px}
+.vct-k i{display:block;margin-inline-start:-8px}
+.vct-k em{font-style:normal;font-weight:700;font-size:13px;color:var(--s-ink2);margin-inline-end:6px}
+.vc-stk{display:block;width:30px;height:30px}
+.vc-stk.off{color:var(--s-line2)}
+@keyframes vcStamp{0%{transform:scale(2.2) rotate(-24deg);opacity:0}55%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:none}}
+@keyframes vcHit{from{border-color:rgb(52,211,153)}}
+.vct-k i.stamp{animation:vcStamp .5s cubic-bezier(.2,.8,.2,1) both}
+.vct.hit{animation:vcHit 1.1s ease-out both}
+.vc-f{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--s-line)}
+.vc-f .b-btn{flex:1 1 0;min-width:0;min-height:48px;justify-content:center}
+.vc-sh{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,18,58,.5)}
+.vc-shp{width:100%;max-height:92vh;overflow:auto;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:var(--s-paper);transform:translateY(16px);opacity:0;transition:transform .2s ease-out,opacity .2s ease-out}
+.vc-sh.on .vc-shp{transform:none;opacity:1}
+.vc-shh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.vc-shh b{font-size:17px}
+.vc-gv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:480px){.vc-gv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vc-gvb{position:relative;display:grid;justify-items:center;gap:6px;padding:14px 8px 12px;border:1.5px solid var(--s-line);border-radius:16px;background:var(--s-paper);color:var(--s-ink);font:inherit;cursor:pointer;transition:border-color .2s}
+.vc-gvb:hover{border-color:var(--s-pri-200);background:var(--s-pri-50)}
+.vc-gvb .vc-stk{width:58px;height:58px}
+.vc-gvb b{font-size:14px;line-height:1.5}
+.vc-gvb span{position:absolute;top:8px;inset-inline-end:10px;font-weight:700;font-size:13px;color:var(--s-pri)}
+.vc-n{margin:12px 0 0;font-size:13.5px;color:var(--s-ink2)}
+.vc-toast{position:absolute;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;align-items:center;gap:10px;max-width:520px;margin-inline:auto;padding:10px 14px;border-radius:14px;background:var(--s-ink-bg,rgb(30,27,75));color:#fff;font-size:14.5px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.vc-toast.show{opacity:1;transform:none;pointer-events:auto}
+.vc-toast span{flex:1}
+.vc-toast .vc-stk{width:28px;height:28px;flex:none}
+.vc-toast button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@media (min-width:900px){.vc-h,.vc-ch,.vc-grid,.vc-f{padding-inline:max(24px,calc((100% - 1160px)/2))}.vc-grid.few{grid-template-columns:repeat(var(--n),minmax(0,240px));justify-content:center}.vc-shp{width:min(640px,100% - 48px);border-radius:22px;margin-bottom:auto;margin-top:auto}.vc-sh{align-items:center}}
+html[data-model="2"] #bagRoot .vc-go{margin:6px 0 10px}
+/* ألبوم الملصقات في ملف الطالب */
+.vc-alb ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.vc-alb li{display:grid;justify-items:center;gap:2px;padding:10px 4px;border:1px solid var(--s-line);border-radius:14px;text-align:center}
+.vc-alb .vc-stk{width:40px;height:40px}
+.vc-alb b{font-size:12px;line-height:1.4}
+.vc-alb li span{font-size:12px;color:var(--s-ink2)}
+@media (prefers-reduced-motion:reduce){.vc,.vc-shp,.vc-toast,.vct{transition:none}.vct-k i.stamp,.vct.hit{animation:none}}
