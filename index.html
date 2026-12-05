@@ -4646,6 +4646,52 @@ html[data-model="2"] .bt-sub a[aria-current="page"]{background:var(--s-paper);co
 html[data-model="2"] .bt-exp{text-decoration:none}
 html[data-model="2"] .bt-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0 0 12px;font-size:14px;font-weight:700;color:var(--s-pri);text-decoration:none}
 @media (max-width:600px){html[data-model="2"] .bt-tabs{gap:2px}html[data-model="2"] .bt-tabs .b-tab{flex:1 1 0;justify-content:center;padding-inline:6px;font-size:14px;gap:4px;min-width:0}html[data-model="2"] .bt-tabs .b-tab svg{width:16px;height:16px}}
+/* بطاقات الدليل: إخراج إنفوجرافي لكل نوع (m2/cd.js) */
+html[data-model="2"] .post.cd{border-radius:20px}
+html[data-model="2"] .post.cd .p-kind{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:3px 11px 4px;border-radius:999px 999px 999px 4px}
+html[data-model="2"] .post.cd .p-kind svg{width:14px;height:14px;flex:none}
+html[data-model="2"] .post.cd .p-body>:is(h2,h3){font-size:20px;line-height:1.45;letter-spacing:0}
+/* رقم: لوح بنفسجي فاتح، والرقم كبير */
+html[data-model="2"] .post.cd[data-k="stat"] .p-stat{display:block;margin:8px 0 0;padding:18px 18px 4px;border-radius:18px 18px 0 0;background:var(--s-pri-100)}
+html[data-model="2"] .post.cd[data-k="stat"] .p-stat b{display:block;font-size:clamp(44px,6vw,64px);line-height:1;color:rgb(109,40,217)}
+html[data-model="2"] .post.cd[data-k="stat"] .p-stat+:is(h2,h3){margin:0 0 10px;padding:6px 18px 18px;border-radius:0 0 18px 18px;background:var(--s-pri-100)}
+/* خلاصة: لوح نيلي بعلامة اقتباس نعناعية */
+html[data-model="2"] .post.cd[data-k="quote"] .p-quote{position:relative;margin:8px 0 12px;padding:30px 20px 20px;border-radius:18px;background:rgb(30,27,75);color:rgb(255,255,255);font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.7}
+html[data-model="2"] .post.cd[data-k="quote"] .p-quote::before{content:"”";position:absolute;top:-6px;inset-inline-start:16px;font-size:72px;line-height:1;color:rgb(52,211,153);font-family:Georgia,serif}
+/* افعل / لا تفعل: بلاطتان بعلامتين */
+html[data-model="2"] .post.cd .p-dd{grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+@media (max-width:520px){html[data-model="2"] .post.cd .p-dd{grid-template-columns:1fr}}
+html[data-model="2"] .post.cd .p-dd>div{position:relative;padding:44px 14px 14px;border-radius:16px;font-size:15px;line-height:1.75}
+html[data-model="2"] .post.cd .p-dd .y{background:rgba(52,211,153,.16);color:var(--s-ink)}
+html[data-model="2"] .post.cd .p-dd .n{background:var(--s-pri-50);color:var(--s-ink)}
+html[data-model="2"] .post.cd .p-dd b{position:absolute;top:12px;inset-inline-start:14px;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+html[data-model="2"] .post.cd .p-dd b::before{display:grid;place-items:center;width:22px;height:22px;border-radius:999px;font-size:13px;font-weight:700}
+html[data-model="2"] .post.cd .p-dd .y b{color:rgb(4,120,87)}
+html[data-model="2"] .post.cd .p-dd .y b::before{content:"✓";background:rgb(52,211,153);color:rgb(30,27,75)}
+html[data-model="2"] .post.cd .p-dd .n b{color:rgb(109,40,217)}
+html[data-model="2"] .post.cd .p-dd .n b::before{content:"✕";background:rgb(30,27,75);color:rgb(255,255,255)}
+html[data-model="2"][data-theme="dark"] .post.cd .p-dd .y b{color:rgb(110,231,183)}
+html[data-model="2"][data-theme="dark"] .post.cd .p-dd .n b{color:rgb(196,181,253)}
+@media (prefers-color-scheme:dark){html[data-model="2"]:not([data-theme="light"]) .post.cd .p-dd .y b{color:rgb(110,231,183)}html[data-model="2"]:not([data-theme="light"]) .post.cd .p-dd .n b{color:rgb(196,181,253)}}
+/* اختبر نفسك: خيارات أقراصًا في عمودين بحرف */
+html[data-model="2"] .post.cd .p-poll{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));counter-reset:op}
+html[data-model="2"] .post.cd .p-poll button{display:flex;align-items:center;gap:10px;min-height:52px;border-radius:14px;border-width:1.5px;text-align:start}
+html[data-model="2"] .post.cd .p-poll button::before{counter-increment:op;content:counter(op,arabic-indic);display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:999px;background:var(--s-pri-100);color:var(--s-pri-d);font-size:14px;font-weight:700}
+/* معضلة وجرّب هذا الأسبوع وأداة: العنوان في لوح ملوّن */
+html[data-model="2"] .post.cd[data-k="dilemma"] .p-body>:is(h2,h3),html[data-model="2"] .post.cd[data-k="try"] .p-body>:is(h2,h3),html[data-model="2"] .post.cd[data-k="tool"] .p-body>:is(h2,h3){position:relative;margin:8px 0 12px;padding:16px 18px 16px 64px;border-radius:18px}
+html[data-model="2"] .post.cd[data-k="dilemma"] .p-body>:is(h2,h3){background:var(--s-pri-100)}
+html[data-model="2"] .post.cd[data-k="try"] .p-body>:is(h2,h3){background:rgba(52,211,153,.16)}
+html[data-model="2"] .post.cd[data-k="tool"] .p-body>:is(h2,h3){background:var(--s-pri-50);border:1px solid var(--s-pri-200)}
+html[data-model="2"] .post.cd[data-k="dilemma"] .p-body>:is(h2,h3)::after,html[data-model="2"] .post.cd[data-k="try"] .p-body>:is(h2,h3)::after,html[data-model="2"] .post.cd[data-k="tool"] .p-body>:is(h2,h3)::after{position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;border-radius:12px 12px 12px 4px;font-size:20px;font-weight:700}
+html[data-model="2"] .post.cd[data-k="dilemma"] .p-body>:is(h2,h3)::after{content:"؟";background:rgb(109,40,217);color:rgb(255,255,255)}
+html[data-model="2"] .post.cd[data-k="try"] .p-body>:is(h2,h3)::after{content:"";background:rgb(52,211,153)}
+html[data-model="2"] .post.cd[data-k="try"] .p-body>:is(h2,h3)::before{content:"";position:absolute;inset-inline-end:24px;top:50%;transform:translateY(-50%);width:20px;height:20px;z-index:1;background:rgb(30,27,75);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v14H4zM4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v14H4zM4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-model="2"] .post.cd[data-k="tool"] .p-body>:is(h2,h3)::after{content:"";background:rgb(30,27,75)}
+html[data-model="2"] .post.cd[data-k="tool"] .p-body>:is(h2,h3)::before{content:"";position:absolute;inset-inline-end:24px;top:50%;transform:translateY(-50%);width:20px;height:20px;z-index:1;background:rgb(255,255,255);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* فكرة: شريط بنفسجي قصير تحت العنوان */
+html[data-model="2"] .post.cd[data-k="idea"] .p-body>:is(h2,h3)::after{content:"";display:block;width:44px;height:4px;margin-top:8px;border-radius:4px;background:rgb(109,40,217)}
+/* المخططات والصور: لوح مستدير */
+html[data-model="2"] .post.cd .p-dg,html[data-model="2"] .post.cd .p-img{border-radius:18px;overflow:hidden}
 /* مولَّد آليًّا من أنماط index.html بالأداة m2/auto.py: لا يُعدَّل باليد. */
 html[data-model="2"] .nbp{color:#1E1B4B}
 html[data-model="2"] .nbp-h{color:#5B5880;background:linear-gradient(#34D399,#34D399) bottom/100% .7mm no-repeat}
@@ -27161,6 +27207,16 @@ function wrap(h){const v=bgView;if(/^lesson\//.test(v))return h;
 return {wrap,grOf};
 })();
 {const BH0=fdBagHTML;fdBagHTML=function(){if(/^#bag\/?$/.test(location.hash||''))bgView='students';const h=BH0.apply(this,arguments);try{return BT.wrap(h)}catch(e){console.error(e);return h}}}
+
+/* ================= بطاقات الدليل: إخراج إنفوجرافي لكل نوع =================
+   مستلهم من لوحتي «School» و«Figma» في Behance: لوح لوني لكل نوع، وعناوين عريضة، وملصق النوع بأيقونته،
+   وأرقام كبيرة، وبلاطات «افعل / لا تفعل» بعلامتيهما. بهوية الدليل وألوانها الثلاثة ودرجاتها الفاتحة، بلا ظلال ولا تدرجات.
+   لا يتغير نص بطاقة ولا ترتيبها: يُضاف إلى البطاقة نوعها (data-k) ورمز النوع، والباقي في cd.css. */
+const CD_IC={idea:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',tool:'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',quiz:'M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.2-1.5 2.4M12 17.5v.5',dd:'M5 12l4 4 10-10',quote:'M7 7h4v4c0 3-2 5-4 6M15 7h4v4c0 3-2 5-4 6',stat:'M4 20V10M10 20V4M16 20v-7M22 20H2',dilemma:'M12 3v18M5 7h14M3 13l2-6 2 6a2 2 0 0 1-4 0zM17 13l2-6 2 6a2 2 0 0 1-4 0z',try:'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4',tmr:'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4'};
+{const PH0=fdPostHTML;fdPostHTML=function(p){let h=PH0.apply(this,arguments);try{
+  h=h.replace('<article class="post','<article data-k="'+(p.k||'')+'" class="post cd');
+  const d=CD_IC[p.k];if(d)h=h.replace(/<span class="p-kind" style="([^"]*)">/,(m,st)=>`<span class="p-kind" style="${st}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`)}catch(e){}
+  return h}}
 /*ct:end*/
 
 /* ================= v104: الإتاحة السريعة والبحث والطباعة (مراجعة النشرة ٩٩، الدفعة الأولى ١٫١١ و١٫١٢ و١٫١٣) =================
