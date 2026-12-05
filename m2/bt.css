@@ -1,0 +1,8 @@
+/* حقيبة الصف: أربعة تبويبات (m2/bt.js) */
+html[data-model="2"] .bt-sub{display:inline-flex;gap:4px;padding:4px;margin:0 0 14px;border-radius:12px;background:var(--s-pri-50);max-width:100%;overflow-x:auto;scrollbar-width:none}
+html[data-model="2"] .bt-sub::-webkit-scrollbar{display:none}
+html[data-model="2"] .bt-sub a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:9px;color:var(--s-ink2);font-size:14.5px;font-weight:700;text-decoration:none}
+html[data-model="2"] .bt-sub a[aria-current="page"]{background:var(--s-paper);color:var(--s-pri-d);box-shadow:0 0 0 1px var(--s-pri-200)}
+html[data-model="2"] .bt-exp{text-decoration:none}
+html[data-model="2"] .bt-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0 0 12px;font-size:14px;font-weight:700;color:var(--s-pri);text-decoration:none}
+@media (max-width:600px){html[data-model="2"] .bt-tabs{gap:2px}html[data-model="2"] .bt-tabs .b-tab{flex:1 1 0;justify-content:center;padding-inline:6px;font-size:14px;gap:4px;min-width:0}html[data-model="2"] .bt-tabs .b-tab svg{width:16px;height:16px}}
