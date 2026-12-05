@@ -39,6 +39,8 @@ ct_js += '\n' + (M / 'dw2.js').read_text(encoding='utf-8')
 ct_css += (M / 'ff.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'ff-data.js').read_text(encoding='utf-8') + '\n' + (M / 'ff.js').read_text(encoding='utf-8')
 # «مخطط حصتي» بكتابة أقل (v145): اقتراحات من بنك أسئلة الدرس، ووضع مختصر
 ct_css += (M / 'pl2.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pl2.js').read_text(encoding='utf-8')
+# حقيبة الصف بأربعة تبويبات (v146): صفّي، الحصص، التحفيز، الميثاق؛ والتصدير زر في الرأس
+ct_css += (M / 'bt.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'bt.js').read_text(encoding='utf-8')
 # «الحلول البصرية» للمادتين وشاشة الحصة (v132): vx-data.js أمثلة المادتين، وvx.js المحرك التفاعلي، يُحقنان داخل السكربت الرئيسي في vsc/index.html، وvx.css مع أنماطها
 vx_css = (M / 'vx.css').read_text(encoding='utf-8'); vx_data = (M / 'vx-data.js').read_text(encoding='utf-8'); vx_js = '\n'.join((M / f).read_text(encoding='utf-8') for f in ('vx-tpl.js', 'vx-play.js', 'vx.js'))
 # «نظام الصور الموحّد» (v132): رأس مصوَّر بعرض الصفحة وفواصل، للحلول البصرية وهندسة تجربة التعلّم كما في رئيسية الدليل
