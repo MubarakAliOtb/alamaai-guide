@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0D1F">
+<title>نداء المنارات · دليل المعلم الألمعي</title>
+<meta name="claude:search" content="نداء المنارات لعبة مغامرات تعليمية ثلاثية الأبعاد بالعربية لطلاب المرحلة المتوسطة في التربية الإسلامية والقرآن الكريم. يتجول اللاعب في جزيرة ويجتاز محطات تحدٍّ من دروس صفه ليوقد سبع منارات، ثم ينال شهادة تقدير. واجهتها داكنة بنفسجية ونعناعية فوق عالم مجسّم قليل الأضلاع، وتعمل بلوحة المفاتيح واللمس.">
+<meta name="description" content="لعبة مغامرات ثلاثية الأبعاد من دروس التربية الإسلامية والقرآن الكريم للصفوف من السادس إلى التاسع: محطات تحدٍّ، وألغاز منطقية، ومنارات تُوقد بالعلم، وشهادة في الختام.">
+<link rel="icon" type="image/svg+xml" href="../m2/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../m2/fav-32.png">
+<link rel="apple-touch-icon" href="../m2/touch-180.png">
+<link rel="stylesheet" href="mnr.css">
+<!--
+  «نداء المنارات»: لعبة مغامرات ثلاثية الأبعاد للمتعلم، ضمن «الألعاب التفاعلية» في دليل المعلم الألمعي.
+  المحتوى كله من مصادر الدليل (خطط الصفوف وبنك الأسئلة وجلسات الدروس) عبر m2/manarat_data.py، فلا يُكتب سؤال باليد.
+  التقدّم يُحفظ في متصفح المتعلم وحده بالمفتاح mnr.v1، ولا يُرسل شيء. الصوت نغمات قصيرة بلا موسيقى.
+  الضوابط: لا عنف ولا حظ ولا رهان، ولا ترتيب بين اللاعبين، ولا شخصية بهيئة امرأة، ولا يتحرك نص شرعي ولا يوضع على أرض أو مجسّم.
+-->
+</head>
+<body>
+<canvas id="gl" tabindex="-1" aria-label="عالم اللعبة"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="goal" hidden aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l8 13h-5v5H9v-5H4z"/></svg></i><b></b></div>
+<div id="hud" hidden></div>
+<div id="ui"></div>
+<div id="toast" role="status" hidden></div>
+<div id="print"></div>
+<div id="boot"><div><b>نداء المنارات</b><div class="bar"><i style="width:40%"></i></div><p>تُجهَّز الجزيرة…</p></div></div>
+<noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#0E0D1F;color:#ECEAFB;padding:24px;text-align:center;z-index:99">تحتاج اللعبة إلى تفعيل JavaScript في المتصفح.</div></noscript>
+<script>
+/* إن لم تعمل اللعبة خلال مدة (متصفح قديم أو ملف لم يصل) ظهرت رسالة بدل شاشة فارغة */
+setTimeout(function(){if(!window.__ready){var b=document.getElementById('boot');if(b)b.innerHTML='<div><b>نداء المنارات</b><p>لم تكتمل اللعبة على هذا المتصفح. جرّب متصفحًا أحدث (Chrome أو Edge أو Safari)، أو أعد تحميل الصفحة.</p></div>'}},20000);
+</script>
+<script src="../lib/three.min.js"></script>
+<script src="js/00-core.js"></script>
+<script src="js/10-data.js"></script>
+<script src="js/20-build.js"></script>
+<script src="js/21-avatar.js"></script>
+<script src="js/22-world.js"></script>
+<script src="js/23-places.js"></script>
+<script src="js/30-game.js"></script>
+<script src="js/40-ui.js"></script>
+<script src="js/41-challenge.js"></script>
+<script src="js/42-puzzles.js"></script>
+<script src="js/43-race.js"></script>
+<script src="js/44-cert.js"></script>
+<script src="js/50-main.js"></script>
+</body>
+</html>
