@@ -1,0 +1,45 @@
+{
+ "v": 1,
+ "seasons": [
+  {
+   "n": 1,
+   "name": "فجر المنارات",
+   "term": "الفصل الدراسي الأول",
+   "year": "2026/2027"
+  }
+ ],
+ "packs": [
+  {
+   "season": 1,
+   "grade": 6,
+   "file": "s1-g6.json",
+   "lessons": 30,
+   "questions": 440,
+   "hash": "4f3c3e396f"
+  },
+  {
+   "season": 1,
+   "grade": 7,
+   "file": "s1-g7.json",
+   "lessons": 30,
+   "questions": 418,
+   "hash": "e70d55f265"
+  },
+  {
+   "season": 1,
+   "grade": 8,
+   "file": "s1-g8.json",
+   "lessons": 31,
+   "questions": 482,
+   "hash": "aadcb72fa2"
+  },
+  {
+   "season": 1,
+   "grade": 9,
+   "file": "s1-g9.json",
+   "lessons": 31,
+   "questions": 448,
+   "hash": "15a3e478d8"
+  }
+ ]
+}
