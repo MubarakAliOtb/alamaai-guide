@@ -40,7 +40,7 @@
   MNR.emit = function (ev, a, b) { (subs[ev] || []).forEach(function (fn) { try { fn(a, b); } catch (e) { console.error(e); } }); };
 
   /* ---------- التخزين: على هذا الجهاز وحده، ولا يُرسل شيء ---------- */
-  var DEF = { v: 1, cur: null, players: {}, set: { snd: true, q: 'auto', follow: true }, pre: {}, open: false };
+  var DEF = { v: 1, cur: null, players: {}, set: { snd: true, amb: true, q: 'auto', follow: true }, pre: {}, open: false };
   var store = MNR.store = {
     data: JSON.parse(JSON.stringify(DEF)), ok: true,
     load: function () {
@@ -68,6 +68,8 @@
 
   /* ---------- الصوت: نغمات قصيرة مولَّدة (بلا موسيقى ولا ملفات)، ويُكتم من الإعدادات ---------- */
   var AC = null;
+  /* سياق الصوت المشترك (للنغمات ولأصوات البيئة)؛ يُنشأ بعد أول لمسة من المتعلم */
+  MNR.ac = function () { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
   function tone(f, at, d, type, vol, f2) {
     var t0 = AC.currentTime + at, o = AC.createOscillator(), g = AC.createGain();
     o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
@@ -89,6 +91,12 @@
       else if (k === 'chest') { tone(523, 0, 0.1); tone(784, 0.09, 0.1); tone(1047, 0.18, 0.24); }
       else if (k === 'jump') tone(300, 0, 0.12, 'sine', 0.07, 520);
       else if (k === 'gate') tone(900, 0, 0.1, 'sine', 0.12, 1400);
+      else if (k === 'place') tone(520, 0, 0.07, 'triangle', 0.13, 600);
+      else if (k === 'perfect') { tone(880, 0, 0.08, 'sine', 0.13); tone(1320, 0.07, 0.14, 'sine', 0.12); }
+      else if (k === 'drop') tone(300, 0, 0.32, 'triangle', 0.14, 110);
+      else if (k === 'zap') tone(190, 0, 0.18, 'sawtooth', 0.07, 120);
+      else if (k === 'eat') tone(660, 0, 0.06, 'square', 0.05, 880);
+      else if (k === 'over') { tone(440, 0, 0.16, 'triangle', 0.13, 330); tone(330, 0.15, 0.3, 'triangle', 0.11, 220); }
     } catch (e) { /* الصوت غير متاح: اللعبة تعمل بدونه */ }
   };
 
@@ -134,6 +142,8 @@
     trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8M10 17h4"/>',
     run: '<circle cx="14" cy="4.5" r="2"/><path d="M6 21l3-6 3 2v4M9 10l3-2 3 3 3 1M12 8l-1 6"/>',
     board: '<path d="M3 15c3-2 15-2 18 0l-1.5 3h-15z"/><path d="M8 20h.01M16 20h.01"/>',
+    bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    joy: '<rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><path d="M15.5 12h.01M17.5 14h.01"/>',
     gift: '<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12M12 9C9.5 9 7.5 8 7.5 6s3-2.5 4.5 3c1.5-5.5 4.5-5 4.5-3s-2 3-4.5 3z"/>',
     spark: '<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',

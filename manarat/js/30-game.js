@@ -28,7 +28,7 @@
     scene = G.scene = new THREE.Scene(); camera = G.camera = new THREE.PerspectiveCamera(58, 1, 0.3, 3200);
     W.build(scene, G.quality); W.makePearls();
     avatar = G.avatar = new MNR.Avatar(); scene.add(avatar.group); avatar.group.visible = false;
-    buddy = G.buddy = MNR.makeDrone('#34D399'); scene.add(buddy); buddy.visible = false;
+    buddy = G.buddy = MNR.makeDrone('#34D399'); buddy.userData.hex = '#34D399'; scene.add(buddy); buddy.visible = false;
     /* عمود ضوء فوق المهمة الحالية */
     beamT = G.targetBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 60, 8, 1, true), new THREE.MeshBasicMaterial({ color: B.col('#34D399'), transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     beamT.visible = false; scene.add(beamT);
@@ -115,6 +115,7 @@
   /* ---------- اللاعب ---------- */
   G.spawn = function (P) {
     MNR.G = P.g; avatar.build(P.av, P.g); avatar.group.visible = true; buddy.visible = true;
+    var bud = MNR.item(P.av.bud || 'b_mint'); G.setBuddy(bud && bud.hex ? bud.hex : '#34D399');
     var s = W.spawn, x = s.x, z = s.z; if (P.pos && isFinite(P.pos[0])) { x = P.pos[0]; z = P.pos[1]; }
     pl.x = x; pl.z = z; pl.y = W.floor(x, z, 50); pl.vx = pl.vz = pl.vy = 0; pl.yaw = cam.yaw = s.yaw; pl.ground = true; G.ride = false;
     cam.tx = pl.x; cam.ty = pl.y + 1.5; cam.tz = pl.z; cam.pitch = 0.3; cam.dist = 7.6;
@@ -122,6 +123,12 @@
   };
   G.teleport = function (x, z, yaw) { pl.x = x; pl.z = z; pl.y = W.floor(x, z, 60); pl.vx = pl.vz = pl.vy = 0; if (yaw != null) { pl.yaw = cam.yaw = yaw; } cam.tx = x; cam.ty = pl.y + 1.5; cam.tz = z; };
   G.cheer = function () { avatar.cheer = 1.6; };
+  /* لون الرفيق «نبراس» من المتجر: يُبنى من جديد في موضعه */
+  G.setBuddy = function (hex) {
+    if (buddy.userData.hex === hex) return; var nb = MNR.makeDrone(hex); nb.userData.hex = hex;
+    nb.position.copy(buddy.position); nb.userData.baseY = buddy.userData.baseY; nb.visible = buddy.visible;
+    scene.remove(buddy); scene.add(nb); buddy = G.buddy = nb;
+  };
   function canStand(x, z, feet) { var r = Math.sqrt(x * x + z * z); return r < 244 && W.floor(x, z, feet) > -0.42; }
   function movePlayer(dt) {
     var k = inp.keys, ix = (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0) + inp.jx, iz = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0) + inp.jz;
@@ -286,7 +293,7 @@
   function loop(t) {
     if (!G.running) return; requestAnimationFrame(loop);
     var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
-    if (document.hidden) return;
+    if (document.hidden || G.paused) return;     // تتوقف الجزيرة حين تُفتح صالة الألعاب
     G.step(dt); G.render();
     /* إن ثقل الرسم على الجهاز خُففت الدقة والظلال تلقائيًّا */
     acc += dt; frames++; if (acc >= 2) { G.fps = frames / acc; if (G.fps < 26 && G.time > 6) slow++; else slow = 0; acc = 0; frames = 0; if (slow >= 2 && !G.degraded) { G.degraded = 1; slow = 0; renderer.shadowMap.enabled = false; W.sun.castShadow = false; renderer.setPixelRatio(1); G.resize(); } else if (slow >= 3 && G.degraded === 1) { G.degraded = 2; renderer.setPixelRatio(0.7); G.resize(); } }
