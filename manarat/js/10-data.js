@@ -80,13 +80,19 @@
     return '';
   };
 
-  /* ---------- الشخصيات والمقتنيات ----------
-     «الطالب» بقميص أبيض وبنطال رمادي للمتعلم؛ والشخصيات الرمزية للجميع. لا شخصية بهيئة امرأة.
-     only:'m' تُعرض للمتعلم وحده. والمقتنيات: غطاء رأس الطالب، وما يُحمل على الظهر، وأثر الخطى، ولوح التنقل. */
+  /* ---------- الشخصيات والمقتنيات (المتجر) ----------
+     «الطالب» بقميص أبيض وبنطال رمادي للمتعلم وحده (only:'m')؛ والفراشة والوردة والأرنب واللؤلؤة للمتعلمة وحدها (only:'f')؛
+     والشخصيات الرمزية الباقية للجميع. لا شخصية بهيئة امرأة.
+     كل قطعة تُنال بواحد مما يلي: free مجانية، cost لآلئ تُشترى بها من المتجر، lv مستوى، cond إنجاز. */
   MNR.ACCENTS = ['#34D399', '#6D28D9', '#2563EB', '#E2725B', '#C99A3B', '#0EA5A4', '#1E1B4B', '#B4533A'];
+  MNR.ACCENTS_F = ['#F472B6', '#C084FC', '#FB7185', '#FDBA74', '#2DD4BF', '#7DD3FC', '#A78BFA', '#FDE047'];
   MNR.SKINS = ['#F3D2B3', '#E0B48C', '#C68E63', '#8D5B3C'];
   MNR.ITEMS = [
     { id: 'student', cat: 'char', name: 'الطالب', d: 'قميص أبيض وبنطال رمادي', only: 'm', free: 1, head: 1, back: 1 },
+    { id: 'bfly', cat: 'char', name: 'الفراشة', d: 'ترفرف بجناحين ملوّنين', only: 'f', free: 1, acc: 1, pal: 'f' },
+    { id: 'rose', cat: 'char', name: 'الوردة', d: 'وردة في أصيصها تقفز', only: 'f', free: 1, acc: 1, pal: 'f' },
+    { id: 'bunny', cat: 'char', name: 'الأرنب', d: 'أذنان طويلتان وقفز خفيف', only: 'f', cost: 40, acc: 1, pal: 'f' },
+    { id: 'pearl', cat: 'char', name: 'اللؤلؤة', d: 'تضيء في محارتها', only: 'f', cost: 60, acc: 1, pal: 'f' },
     { id: 'robot', cat: 'char', name: 'الآلي', d: 'رجل آلي بشاشة وهوائي', free: 1, back: 1 },
     { id: 'astro', cat: 'char', name: 'بدلة الفضاء', d: 'بدلة كاملة وخوذة', free: 1 },
     { id: 'pen', cat: 'char', name: 'القلم', d: 'قلم يمشي: رمز العلم', lv: 4 },
@@ -98,10 +104,17 @@
     { id: 'gahfiya', cat: 'head', name: 'قحفية', free: 1 },
     { id: 'cap', cat: 'head', name: 'قبعة', cost: 15 },
     { id: 'helmet', cat: 'head', name: 'خوذة المستكشف', cost: 30 },
+    { id: 'gradcap', cat: 'head', name: 'قبعة التخرّج', cond: 'final' },
+    /* زينة شخصيات المتعلمة */
+    { id: 'a_none', cat: 'acc', name: 'بلا زينة', only: 'f', free: 1 },
+    { id: 'bow', cat: 'acc', name: 'فيونكة', only: 'f', free: 1 },
+    { id: 'wreath', cat: 'acc', name: 'إكليل ورد', only: 'f', cost: 20 },
+    { id: 'tiara', cat: 'acc', name: 'تاج اللؤلؤ', only: 'f', cond: 'final' },
     /* الظهر (للطالب والآلي) */
     { id: 'none', cat: 'back', name: 'بلا شيء', free: 1 },
     { id: 'bag', cat: 'back', name: 'حقيبة المدرسة', free: 1 },
     { id: 'satchel', cat: 'back', name: 'جراب المخطوطات', cost: 20 },
+    { id: 'kite', cat: 'back', name: 'طائرة ورقية', cost: 45 },
     { id: 'lamp', cat: 'back', name: 'فانوس الرحلة', lv: 6 },
     { id: 'cape', cat: 'back', name: 'وشاح المنارات', lv: 14 },
     { id: 'pcape', cat: 'back', name: 'وشاح الروّاد', cond: 'pioneer' },
@@ -110,11 +123,22 @@
     { id: 't_mint', cat: 'trail', name: 'شرر النعناع', lv: 5, color: 0x34D399 },
     { id: 't_gold', cat: 'trail', name: 'غبار الذهب', lv: 12, color: 0xE9C46A },
     { id: 't_star', cat: 'trail', name: 'درب النجوم', lv: 18, color: 0xC4B5FD },
+    { id: 't_petal', cat: 'trail', name: 'بتلات الورد', cost: 15, color: 0xF9A8D4 },
+    { id: 't_bubble', cat: 'trail', name: 'فقاعات البحر', cost: 15, color: 0x9BE7FF },
+    /* ألوان مميزة تُشترى (تُضاف إلى ألوان الشخصية المجانية) */
+    { id: 'c_gold', cat: 'color', name: 'ذهبي', hex: '#E9C46A', cost: 25 },
+    { id: 'c_pearl', cat: 'color', name: 'لؤلؤي', hex: '#EFEAFB', cost: 25 },
+    /* لون الرفيق «نبراس» */
+    { id: 'b_mint', cat: 'buddy', name: 'نبراس', d: 'لونه الأول', hex: '#34D399', free: 1 },
+    { id: 'b_violet', cat: 'buddy', name: 'نبراس البنفسجي', hex: '#A78BFA', cost: 80 },
+    { id: 'b_gold', cat: 'buddy', name: 'نبراس الذهبي', hex: '#E9C46A', cost: 120 },
     /* لوح التنقل: يُفتح بإيقاد أول منارة */
     { id: 'board', cat: 'ride', name: 'لوح المنارات', cond: 'beacon1' }
   ];
-  /* الشخصية الابتدائية: الطالب للمتعلم، والآلي للمتعلمة */
-  MNR.defaultAvatar = function (g) { return g === 'f' ? { kind: 'robot', c: '#6D28D9', skin: 1, head: 'hair', back: 'none', trail: 't_none' } : { kind: 'student', c: '#34D399', skin: 1, head: 'hair', back: 'bag', trail: 't_none' }; };
+  /* الشخصية الابتدائية: الطالب للمتعلم، والفراشة للمتعلمة */
+  MNR.defaultAvatar = function (g) { return g === 'f' ? { kind: 'bfly', c: '#F472B6', skin: 1, head: 'hair', back: 'none', trail: 't_none', acc: 'bow' } : { kind: 'student', c: '#34D399', skin: 1, head: 'hair', back: 'bag', trail: 't_none' }; };
+  /* هل تناسب الشخصيةُ صيغةَ المخاطبة؟ */
+  MNR.fits = function (kind, g) { var it = MNR.item(kind); return !!it && (!it.only || it.only === g); };
   MNR.item = function (id) { return MNR.ITEMS.filter(function (x) { return x.id === id; })[0]; };
   MNR.owns = function (it) {
     var P = prog.P(); if (it.only && it.only !== MNR.G) return false;
@@ -136,13 +160,14 @@
   };
   /* مسار الموسم: مكافأة عند كل مستوى مذكور (تُكسب باللعب وحده) */
   MNR.PASS = [
-    { lv: 2, t: 'pearls', n: 15 }, { lv: 3, t: 'hint', n: 2 }, { lv: 4, t: 'item', id: 'pen' }, { lv: 5, t: 'item', id: 't_mint' },
-    { lv: 6, t: 'item', id: 'lamp' }, { lv: 8, t: 'pearls', n: 30 }, { lv: 10, t: 'item', id: 'hover' }, { lv: 12, t: 'item', id: 't_gold' },
+    { lv: 2, t: 'pearls', n: 15 }, { lv: 3, t: 'arcade' }, { lv: 4, t: 'item', id: 'pen' }, { lv: 5, t: 'item', id: 't_mint' },
+    { lv: 6, t: 'item', id: 'lamp' }, { lv: 7, t: 'hint', n: 2 }, { lv: 8, t: 'pearls', n: 30 }, { lv: 10, t: 'item', id: 'hover' }, { lv: 12, t: 'item', id: 't_gold' },
     { lv: 14, t: 'item', id: 'cape' }, { lv: 16, t: 'pearls', n: 50 }, { lv: 18, t: 'item', id: 't_star' }, { lv: 20, t: 'pearls', n: 80 }
   ];
   MNR.passLabel = function (r) {
     if (r.t === 'pearls') return r.n + ' لؤلؤة';
     if (r.t === 'hint') return 'بوصلتان';
+    if (r.t === 'arcade') return 'صالة الألعاب';
     var it = MNR.item(r.id); return it ? (it.cat === 'char' ? 'شخصية ' : '') + it.name : '';
   };
 

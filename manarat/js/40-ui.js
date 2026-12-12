@@ -1,6 +1,6 @@
 /* ================= «نداء المنارات» — الواجهات (manarat/js/40-ui.js) =================
    شاشة البداية، وإعداد اللاعب (المخاطبة والصف والموسم والاسم والشخصية)، وواجهة اللعب، والحوار،
-   والخريطة، والدفتر (المهام ومسار الموسم والأوسمة)، وخزانة الشخصيات، والإعدادات، ولوحة المعلم، وإعلان الموسم الثاني. */
+   والخريطة، والدفتر (المهام ومسار الموسم والأوسمة)، والمتجر، والإعدادات، ولوحة المعلم، وإعلان الموسم الثاني. */
 (function () {
   'use strict';
   var MNR = window.MNR, T = MNR.T, $ = MNR.$, esc = MNR.esc, ic = MNR.ic, G = MNR.game, W = MNR.W, prog = MNR.prog, store = MNR.store;
@@ -47,7 +47,7 @@
     root.appendChild(el);
   };
   function hideTitle() { var t = $('#title'); if (t) t.remove(); }
-  acts.snd = function (b) { store.data.set.snd = !store.data.set.snd; store.save(); MNR.snd('tap'); if ($('#title')) UI.title(); else UI.settings(); };
+  acts.snd = function (b) { store.data.set.snd = !store.data.set.snd; store.save(); MNR.snd('tap'); if (MNR.amb) MNR.amb.sync(); if ($('#title')) UI.title(); else UI.settings(); };
   acts.close = function () { MNR.snd('tap'); UI.close(); };
   acts.continue = function () { MNR.snd('tap'); hideTitle(); UI.enter(store.player()); };
   acts.new = function () { MNR.snd('tap'); hideTitle(); UI.setup(); };
@@ -99,7 +99,7 @@
   };
   function keepName() { var i = $('#pname'); if (i) draft.name = i.value.trim(); }
   acts.setupX = function () { draft = null; UI.close(true); UI.title(); };
-  acts.sg = function (b) { keepName(); draft.g = b.dataset.v; if (draft.g === 'f' && draft.av.kind === 'student') draft.av = MNR.defaultAvatar('f'); if (draft.g === 'm' && !draft.touched) draft.av = MNR.defaultAvatar('m'); UI.setup(); };
+  acts.sg = function (b) { keepName(); draft.g = b.dataset.v; if (!draft.touched || !MNR.fits(draft.av.kind, draft.g)) { draft.av = MNR.defaultAvatar(draft.g); draft.touched = 0; } UI.setup(); };
   acts.sgr = function (b) { keepName(); draft.grade = +b.dataset.v; UI.setup(); };
   acts.sse = function (b) { keepName(); draft.season = +b.dataset.v; UI.setup(); };
   acts.toChar = function () {
@@ -108,61 +108,94 @@
     MNR.snd('tap'); UI.setup(2);
   };
 
-  /* خزانة الشخصيات: تُستعمل عند إنشاء اللاعب ومن داخل اللعبة */
-  var wtab = 'char';
+  /* المتجر: الشخصيات والألوان والزينة ولون «نبراس». تُجرَّب القطعة على الشخصية قبل شرائها باللآلئ.
+     وعند إنشاء اللاعب: اختيار الشخصية المجانية وحده. */
+  var wtab = 'char', trial = null;     // trial: {it, av} قطعة تُجرَّب على نسخة من الشخصية ولا تُحفظ
+  var TABS = { char: 'الشخصيات', color: 'الألوان', head: 'الرأس', acc: 'الزينة', back: 'الظهر', trail: 'الأثر', buddy: 'نبراس' };
+  function avNow() { return UI._new ? draft.av : store.player().av; }
+  function avShown() { return trial ? trial.av : avNow(); }
+  function apply(av, it) {
+    if (it.cat === 'char') { av.kind = it.id; if (it.acc && !av.acc) av.acc = 'bow'; }
+    else if (it.cat === 'head') av.head = it.id; else if (it.cat === 'back') av.back = it.id; else if (it.cat === 'trail') av.trail = it.id;
+    else if (it.cat === 'acc') av.acc = it.id; else if (it.cat === 'color') av.c = it.hex; else if (it.cat === 'buddy') av.bud = it.id;
+  }
+  function budHex(av) { var b = av && MNR.item(av.bud || 'b_mint'); return b && b.hex ? b.hex : '#34D399'; }
+  function show(av) { G.avatar.build(av); G.setBuddy(budHex(av)); }
   function creator(isNew) {
-    var P = isNew ? null : store.player(), av = isNew ? draft.av : P.av, cat = MNR.item(av.kind) || MNR.item('robot');
-    function tile(it, on, extra) {
-      var own = isNew ? !!it.free : MNR.owns(it), why = own ? (it.d || '') : (isNew ? 'تُفتح باللعب' : MNR.lockWhy(it));
-      return '<button class="tile' + (own ? '' : ' lock') + '" data-act="wear" data-id="' + it.id + '" data-cat="' + it.cat + '" aria-pressed="' + on + '"><b>' + it.name + '</b><small>' + (own ? '' : ic('lock', 12) + ' ') + why + '</small></button>';
+    UI._new = isNew;
+    var P = isNew ? null : store.player(), av = avShown(), cat = MNR.item(av.kind) || MNR.item('robot');
+    function state(it) { return isNew ? (it.free ? 'own' : 'lock') : (MNR.owns(it) ? 'own' : (it.cost ? 'buy' : 'lock')); }
+    function worn(it) {
+      var a = avNow(); if (it.cat === 'char') return a.kind === it.id; if (it.cat === 'color') return a.c === it.hex; if (it.cat === 'buddy') return (a.bud || 'b_mint') === it.id;
+      if (it.cat === 'trail') return (a.trail || 't_none') === it.id; if (it.cat === 'acc') return (a.acc || 'a_none') === it.id; return a[it.cat] === it.id;
+    }
+    function tile(it) {
+      var st = state(it), on = worn(it), tr = trial && trial.it.id === it.id, sub, chip = it.hex ? '<i class="cdot" style="--c:' + it.hex + '"></i>' : '';
+      if (tr) sub = ic('eye', 12) + ' تجربة';
+      else if (on) sub = ic('check', 12) + ' ' + (it.cat === 'char' ? (isNew ? 'مختارة' : 'شخصيتك') : 'مختار');
+      else if (st === 'own') sub = esc(it.d || 'لك');
+      else if (st === 'buy') sub = ic('pearl', 12) + ' <bdi>' + it.cost + '</bdi>';
+      else sub = ic('lock', 12) + ' ' + (isNew ? 'تُفتح باللعب' : MNR.lockWhy(it));
+      return '<button class="tile ' + st + (st === 'buy' && P && P.pearls >= it.cost ? ' can' : '') + '" data-act="wear" data-id="' + it.id + '" aria-pressed="' + (on || tr) + '"><b>' + chip + esc(it.name) + '</b><small>' + sub + '</small></button>';
     }
     function list(c) { return MNR.ITEMS.filter(function (it) { return it.cat === c && (!it.only || it.only === MNR.G); }); }
-    var tabs = [['char', 'الشخصية'], ['color', 'اللون']]; if (cat.head) tabs.push(['head', 'الرأس']); if (cat.back) tabs.push(['back', 'الظهر']); if (!isNew) tabs.push(['trail', 'الأثر']);
-    if (!tabs.some(function (t) { return t[0] === wtab; })) wtab = 'char';
-    var body = '';
-    if (wtab === 'char') body = '<div class="tiles">' + list('char').map(function (it) { return tile(it, av.kind === it.id); }).join('') + '</div>';
-    else if (wtab === 'color') body = '<span class="lbl">لون الشخصية</span><div class="sws" style="margin-block:8px 14px">' + MNR.ACCENTS.map(function (c) { return '<button class="sw" style="--c:' + c + '" data-act="col" data-v="' + c + '" aria-pressed="' + (av.c === c) + '" aria-label="لون"></button>'; }).join('') + '</div>' +
-      (av.kind === 'student' ? '<span class="lbl">لون البشرة</span><div class="sws" style="margin-top:8px">' + MNR.SKINS.map(function (c, i) { return '<button class="sw" style="--c:' + c + '" data-act="skin" data-v="' + i + '" aria-pressed="' + (av.skin === i) + '" aria-label="لون البشرة"></button>'; }).join('') + '</div>' : '');
-    else if (wtab === 'head') body = '<div class="tiles">' + list('head').map(function (it) { return tile(it, av.head === it.id); }).join('') + '</div>';
-    else if (wtab === 'back') body = '<div class="tiles">' + list('back').map(function (it) { return tile(it, av.back === it.id); }).join('') + '</div>';
-    else if (wtab === 'trail') body = '<div class="tiles">' + list('trail').map(function (it) { return tile(it, (av.trail || 't_none') === it.id); }).join('') + '</div>';
-    var h = '<div class="side" role="dialog" aria-label="خزانة الشخصيات"><div class="sh-head"><div><span class="kicker">' + (isNew ? 'الخطوة 2 من 2' : ic('pearl', 14) + ' ' + P.pearls + ' لؤلؤة') + '</span><h2>' + (isNew ? T('اختر شخصيتك', 'اختاري شخصيتكِ') : 'خزانة الشخصيات') + '</h2></div>' +
+    function tiles(c) { return '<div class="tiles">' + list(c).map(tile).join('') + '</div>'; }
+    var tabs = ['char', 'color']; if (cat.head) tabs.push('head'); if (cat.acc) tabs.push('acc'); if (cat.back) tabs.push('back'); if (!isNew) tabs.push('trail', 'buddy');
+    if (tabs.indexOf(wtab) < 0) wtab = 'char';
+    var body;
+    if (wtab === 'color') {
+      var pal = cat.pal === 'f' ? MNR.ACCENTS_F : MNR.ACCENTS;
+      body = '<span class="lbl">ألوان مجانية</span><div class="sws" style="margin-block:8px 14px">' + pal.map(function (c) { return '<button class="sw" style="--c:' + c + '" data-act="col" data-v="' + c + '" aria-pressed="' + (avNow().c === c && !trial) + '" aria-label="لون"></button>'; }).join('') + '</div>' +
+        (isNew ? '' : '<span class="lbl">ألوان مميزة</span>' + tiles('color')) +
+        (av.kind === 'student' ? '<span class="lbl" style="display:block;margin-top:14px">لون البشرة</span><div class="sws" style="margin-top:8px">' + MNR.SKINS.map(function (c, i) { return '<button class="sw" style="--c:' + c + '" data-act="skin" data-v="' + i + '" aria-pressed="' + (avNow().skin === i) + '" aria-label="لون البشرة"></button>'; }).join('') + '</div>' : '');
+    } else body = tiles(wtab);
+    var foot;
+    if (isNew) foot = '<button class="btn pri lg" data-act="begin">' + ic('play') + ' ' + T('ابدأ المغامرة', 'ابدئي المغامرة') + '</button>';
+    else if (trial) {
+      var it = trial.it, need = it.cost ? it.cost - P.pearls : 0;
+      foot = '<div class="buy"><span><b>' + esc(it.name) + '</b><small>' + (it.cost ? (need > 0 ? 'ينقصك <bdi>' + need + '</bdi> لؤلؤة: تُجمع من المحطات ودروب الجزيرة' : 'السعر <bdi>' + it.cost + '</bdi> لؤلؤة، ومعك <bdi>' + P.pearls + '</bdi>') : 'تُفتح بـ: ' + MNR.lockWhy(it)) + '</small></span>' +
+        (it.cost ? '<button class="btn pri" data-act="buy"' + (need > 0 ? ' disabled' : '') + ' data-focus>' + ic('pearl', 18) + ' ' + T('اشترِ', 'اشتري') + ' بـ <bdi>' + it.cost + '</bdi></button>' : '') + '<button class="btn" data-act="untry">تراجع</button></div>';
+    } else foot = '<button class="btn pri" data-act="wardDone">تم</button>';
+    var h = '<div class="side shop" role="dialog" aria-label="' + (isNew ? 'اختيار الشخصية' : 'المتجر') + '"><div class="sh-head"><div><span class="kicker">' + (isNew ? 'الخطوة 2 من 2' : ic('pearl', 14) + ' معك <bdi>' + P.pearls + '</bdi> لؤلؤة') + '</span><h2>' + (isNew ? T('اختر شخصيتك', 'اختاري شخصيتكِ') : 'المتجر') + '</h2></div>' +
       '<button class="sh-x" data-act="' + (isNew ? 'backSetup' : 'wardDone') + '" aria-label="' + (isNew ? 'رجوع' : 'إغلاق') + '">' + ic(isNew ? 'next' : 'x', 18) + '</button></div>' +
-      '<div class="tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" data-act="wtab" data-v="' + t[0] + '" aria-selected="' + (wtab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' + body +
-      '<p class="hint" style="margin-top:12px">اسحب على الشخصية لتديرها.</p>' +
-      '<div class="sh-foot">' + (isNew ? '<button class="btn pri lg" data-act="begin">' + ic('play') + ' ' + T('ابدأ المغامرة', 'ابدئي المغامرة') + '</button>' : '<button class="btn pri" data-act="wardDone">تم</button>') + '</div></div>';
+      '<div class="tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" data-act="wtab" data-v="' + t + '" aria-selected="' + (wtab === t) + '">' + TABS[t] + '</button>'; }).join('') + '</div>' + body +
+      '<p class="hint" style="margin-top:12px">' + (isNew ? 'اسحب على الشخصية لتديرها. وفي المتجر شخصيات وزينة تُشترى باللآلئ.' : T('اضغط أي قطعة لتجرّبها على شخصيتك قبل شرائها. واسحب على الشخصية لتديرها.', 'اضغطي أي قطعة لتجرّبيها على شخصيتكِ قبل شرائها. واسحبي على الشخصية لتديريها.')) + '</p>' +
+      '<div class="sh-foot">' + foot + '</div></div>';
     UI.open(h, { cls: 'host' }); UI._new = isNew;
   }
   acts.wtab = function (b) { wtab = b.dataset.v; creator(UI._new); };
   acts.backSetup = function () { UI.setup(); };
-  function avNow() { return UI._new ? draft.av : store.player().av; }
-  function rebuild() { G.avatar.build(avNow()); if (!UI._new) store.save(); creator(UI._new); }
-  acts.col = function (b) { avNow().c = b.dataset.v; if (UI._new) draft.touched = 1; rebuild(); };
-  acts.skin = function (b) { avNow().skin = +b.dataset.v; rebuild(); };
+  function rebuild() { show(avShown()); if (!UI._new) store.save(); creator(UI._new); }
+  function untry() { trial = null; }
+  acts.col = function (b) { untry(); avNow().c = b.dataset.v; if (UI._new) draft.touched = 1; rebuild(); };
+  acts.skin = function (b) { untry(); avNow().skin = +b.dataset.v; rebuild(); };
   acts.wear = function (b) {
-    var it = MNR.item(b.dataset.id), av = avNow(), P = store.player(), own = UI._new ? !!it.free : MNR.owns(it);
-    if (!own) {
-      if (!UI._new && it.cost) {
-        if (P.pearls < it.cost) { MNR.toast('تحتاج ' + it.cost + ' لؤلؤة، ومعك ' + P.pearls); return; }
-        if (!b.dataset.sure) { b.dataset.sure = 1; b.querySelector('small').textContent = T('اضغط ثانية لتشتري بـ ', 'اضغطي ثانية لتشتري بـ ') + it.cost + ' لؤلؤة'; return; }
-        P.pearls -= it.cost; P.inv[it.id] = 1; MNR.snd('chest'); MNR.emit('hud');
-      } else { MNR.toast(UI._new ? 'هذه الشخصية تُفتح باللعب' : 'تُفتح بـ: ' + MNR.lockWhy(it)); return; }
-    }
-    if (it.cat === 'char') { av.kind = it.id; if (UI._new) draft.touched = 1; } else if (it.cat === 'head') av.head = it.id; else if (it.cat === 'back') av.back = it.id; else if (it.cat === 'trail') av.trail = it.id;
+    var it = MNR.item(b.dataset.id), own = UI._new ? !!it.free : MNR.owns(it);
+    if (UI._new && !own) { MNR.toast('تُفتح باللعب: تجدها في المتجر داخل الجزيرة'); return; }
+    if (!own) { var a = JSON.parse(JSON.stringify(avNow())); apply(a, it); trial = { it: it, av: a }; MNR.snd('tap'); rebuild(); return; }
+    untry(); apply(avNow(), it); if (UI._new && it.cat === 'char') draft.touched = 1;
     MNR.snd('tap'); rebuild();
+  };
+  acts.untry = function () { untry(); MNR.snd('tap'); rebuild(); };
+  acts.buy = function () {
+    var P = store.player(), it = trial && trial.it; if (!it || !it.cost) return;
+    if (P.pearls < it.cost) { MNR.toast('ينقصك ' + (it.cost - P.pearls) + ' لؤلؤة'); return; }
+    P.pearls -= it.cost; P.inv[it.id] = 1; apply(P.av, it); untry(); store.save(); MNR.emit('hud');
+    var s = W.spawn; MNR.snd('chest'); G.cheer(); G.burst(s.x, W.H(s.x, s.z) + 1.4, s.z, '#E9C46A', 10, 1.1, 1.6);
+    MNR.toast(ic('bag', 18) + ' صار لك «' + esc(it.name) + '»', 2800); rebuild();
   };
   acts.begin = function () {
     var P = store.create({ name: draft.name, g: draft.g, grade: draft.grade, season: draft.season, av: draft.av }); draft = null; MNR.snd('level'); UI.close(true); UI.enter(P);
   };
-  acts.wardDone = function () { UI.close(true); G.mode = 'play'; G.avatar.group.rotation.y = G.player.yaw; $('#hud').hidden = false; W.refresh(true); UI.hud(); };
-  UI.wardrobe = function () { wtab = 'char'; G.mode = 'creator'; G.creatorYaw = Math.PI - 0.35; $('#hud').hidden = true; creator(false); };
+  acts.wardDone = function () { if (trial) { untry(); show(avNow()); } UI.close(true); G.mode = 'play'; G.avatar.group.rotation.y = G.player.yaw; $('#hud').hidden = false; W.refresh(true); UI.hud(); };
+  UI.wardrobe = function () { wtab = 'char'; trial = null; G.mode = 'creator'; G.creatorYaw = Math.PI - 0.35; $('#hud').hidden = true; creator(false); };
 
   /* ---------- دخول العالم ---------- */
   UI.enter = function (P) {
     MNR.G = P.g; store.data.cur = P.id; P.last = Date.now(); store.save();
     MNR.toast('تُجهَّز جزيرة الصف ' + MNR.GRADES[P.grade] + '…', 1500);
     MNR.data.loadPack(P.season, P.grade).then(function () {
-      W.setPack(MNR.data.pack); W.refresh(true); G.spawn(P); G.mode = 'play'; $('#hud').hidden = false; UI.hud(); UI.quest();
+      W.setPack(MNR.data.pack); W.refresh(true); G.spawn(P); G.mode = 'play'; $('#hud').hidden = false; UI.hud(); UI.quest(); if (MNR.amb) MNR.amb.start();
       if (P.season >= 2 && store.data.pre.s2) MNR.award('pioneer');
       if (!P.flags.intro) intro(P); else if (!P.cert && P.fin && P.fin.passed) MNR.cert.offer();
     }).catch(function () { MNR.toast('تعذّر تحميل دروس هذا الصف. تحقق من الاتصال ثم أعد المحاولة.', 5000); UI.title(); });
@@ -238,7 +271,8 @@
       if (pt.kind === 'drone') return T('تحدّث مع ', 'تحدّثي مع ') + pt.b.drone;
       if (pt.kind === 'chest') return T('افتح صندوق الحكمة', 'افتحي صندوق الحكمة');
       if (pt.kind === 'scroll') return T('اقرأ المخطوطة', 'اقرئي المخطوطة');
-      if (pt.kind === 'shop') return 'خزانة الشخصيات';
+      if (pt.kind === 'shop') return 'المتجر';
+      if (pt.kind === 'arcade') return (MNR.arcade.open_(store.player()) ? '' : ic('lock', 18) + ' ') + 'صالة الألعاب';
       if (pt.kind === 'scope') return T('انظر عبر المنظار', 'انظري عبر المنظار');
       if (pt.kind === 'gate') return W.gate.open ? T('ادخل ساحة التحدي الكبرى', 'ادخلي ساحة التحدي الكبرى') : ic('lock', 18) + ' البوابة مغلقة';
       if (pt.kind === 'race') return 'مضمار البوابات';
@@ -253,6 +287,7 @@
       else if (pt.kind === 'chest') MNR.puzzles.open(pt.C);
       else if (pt.kind === 'scroll') UI.scroll(pt.S);
       else if (pt.kind === 'shop') UI.wardrobe();
+      else if (pt.kind === 'arcade') MNR.arcade.open();
       else if (pt.kind === 'scope') { if (MNR.data.seasonOpen(2)) MNR.toast(P.season >= 2 ? 'هذه رحلة الموسم الثاني: أوقد مناراتها من جديد.' : 'انطلق الموسم الثاني: ابدأه من شاشة البداية.', 3200); else UI.teaser(); }
       else if (pt.kind === 'gate') { if (!W.gate.open) { MNR.toast('تُفتح البوابة حين تضيء المنارات كلها (' + prog.lit() + ' من ' + prog.litOf() + ')'); return; } MNR.ch.final(); }
       else if (pt.kind === 'race') MNR.race.intro();
@@ -298,9 +333,9 @@
         (seen ? '<button class="btn sm" data-act="go" data-id="' + b.id + '">انتقل</button>' : '<span class="hint">' + T('زُرها أولًا', 'زوريها أولًا') + '</span>') + '</div>';
     }).join('');
     UI.open(sheet('خريطة جزيرة المنارات', '<div class="mapgrid"><canvas id="bigmap" width="620" height="620" aria-label="خريطة الجزيرة"></canvas><div class="rows">' + rows +
-      '<div class="row"><span class="dotc" style="--c:#CFC8BB"></span><div class="grow"><b>الفرضة</b><small>البداية، وخزانة الشخصيات، ومنظار الموسم الثاني</small></div><button class="btn sm" data-act="go" data-id="harbor">انتقل</button></div>' +
+      '<div class="row"><span class="dotc" style="--c:#CFC8BB"></span><div class="grow"><b>الفرضة</b><small>البداية، والمتجر، وصالة الألعاب، ومنظار الموسم الثاني</small></div><button class="btn sm" data-act="go" data-id="harbor">انتقل</button></div>' +
       '<div class="row"><span class="dotc" style="--c:#9C97B8"></span><div class="grow"><b>الساحة الكبرى</b><small>بوابة ساحة التحدي ومضمار البوابات</small></div><button class="btn sm" data-act="go" data-id="center">انتقل</button></div></div></div>' +
-      '<p class="hint" style="margin-top:10px">الانتقال السريع متاح إلى كل منطقة حدّثتَ حارسها.</p>', { size: 'wide' }));
+      '<p class="hint" style="margin-top:10px">الانتقال السريع متاح إلى كل منطقة ' + T('حدّثتَ', 'حدّثتِ') + ' حارسها.</p>', { size: 'wide' }));
     G.drawMap($('#bigmap'), true);
   };
   acts.map = function () { MNR.snd('tap'); UI.map(); };
@@ -327,7 +362,7 @@
       if (tk.length) body += '<h3 style="font-size:16px;margin-block:16px 8px">مهامي خارج الشاشة</h3><div class="rows">' + tk.map(function (x) { return '<label class="row task"><input type="checkbox" data-act="tkDone" data-id="' + x.L.id + '"' + (x.s === 2 ? ' checked disabled' : '') + '><div class="grow"><b>' + esc(x.L.title) + '</b><small>' + MNR.rich(x.L.task) + '</small></div></label>'; }).join('') + '</div><p class="hint" style="margin-top:8px">' + T('أنجزها ثم علّم عليها بصدق؛ ومعلمك يسألك عنها.', 'أنجزيها ثم علّمي عليها بصدق؛ ومعلمتك تسألك عنها.') + '</p>';
     } else if (jtab === 'pass') {
       body = '<div class="row" style="margin-bottom:10px"><div class="lvb" style="width:44px;height:44px;border-radius:10px;background:var(--pri);display:grid;place-items:center;font-weight:700">' + L.lv + '</div><div class="grow"><b>' + MNR.titleOf(L.lv) + '</b><small>' + MNR.frac(L.into, L.need) + ' خبرة إلى المستوى ' + (L.lv + 1) + '</small>' + bar(L.into, L.need) + '</div></div><div class="pass">' +
-        MNR.PASS.map(function (r) { var got = L.lv >= r.lv; return '<div class="row' + (got ? ' got' : '') + '"><span class="lvb">' + r.lv + '</span><div class="grow"><b>' + MNR.passLabel(r) + '</b><small>' + (got ? 'نلتَها' : 'عند المستوى ' + r.lv) + '</small></div>' + (got ? ic('check') : ic('lock', 16)) + '</div>'; }).join('') +
+        MNR.PASS.map(function (r) { var got = L.lv >= r.lv; return '<div class="row' + (got ? ' got' : '') + '"><span class="lvb">' + r.lv + '</span><div class="grow"><b>' + MNR.passLabel(r) + '</b><small>' + (got ? T('نلتَها', 'نلتِها') : 'عند المستوى ' + r.lv) + '</small></div>' + (got ? ic('check') : ic('lock', 16)) + '</div>'; }).join('') +
         '<div class="row' + (P.fin && P.fin.passed ? ' got' : '') + '"><span class="lvb">' + ic('trophy', 18) + '</span><div class="grow"><b>شخصية حارس المنارات</b><small>لمن يجتاز ساحة التحدي الكبرى</small></div></div></div>';
     } else if (jtab === 'badges') {
       body = '<div class="bdgs">' + MNR.BADGES.map(function (b) { return '<div class="bdg' + (P.bd[b.id] ? ' got' : '') + '">' + ic(b.ic, 24) + '<b>' + b.name + '</b><small>' + b.d + '</small></div>'; }).join('') + '</div>';
@@ -349,13 +384,15 @@
     var s = store.data.set, P = store.player();
     UI.open(sheet('استراحة', '<div class="rows">' +
       '<div class="row">' + ic(s.snd ? 'sound' : 'mute') + '<div class="grow"><b>المؤثرات الصوتية</b><small>نغمات قصيرة عند الجمع والإجابة. لا موسيقى في اللعبة.</small></div><button class="btn sm" data-act="snd" aria-pressed="' + !!s.snd + '">' + (s.snd ? 'تعمل' : 'مكتومة') + '</button></div>' +
+      '<div class="row">' + ic('spark') + '<div class="grow"><b>أصوات البيئة</b><small>موج ونوارس وريح وعصافير وصرصار الليل، تتبع المكان والفجر.</small></div><button class="btn sm" data-act="amb" aria-pressed="' + !!(s.snd && s.amb !== false) + '"' + (s.snd ? '' : ' disabled') + '>' + (s.snd && s.amb !== false ? 'تعمل' : 'متوقفة') + '</button></div>' +
       '<div class="row">' + ic('eye') + '<div class="grow"><b>الكاميرا تتبع الاتجاه</b><small>تدور خلف الشخصية أثناء الحركة.</small></div><button class="btn sm" data-act="follow" aria-pressed="' + !!s.follow + '">' + (s.follow ? 'تعمل' : 'متوقفة') + '</button></div>' +
       '<div class="row wrapr">' + ic('bolt') + '<div class="grow"><b>جودة الرسم</b><small>اختر «خفيفة» إن ثقلت الحركة. يُعاد تحميل اللعبة.</small></div><div class="seg">' + [['auto', 'تلقائية'], ['high', 'عالية'], ['med', 'متوسطة'], ['low', 'خفيفة']].map(function (q) { return '<button data-act="qual" data-v="' + q[0] + '" aria-pressed="' + (s.q === q[0]) + '">' + q[1] + '</button>'; }).join('') + '</div></div></div>' +
       '<p class="note" style="margin-top:12px">' + (G.touch ? 'العصا في يسار الشاشة للحركة، والسحب في يمينها للنظر، وزر القفز في الزاوية.' : 'الحركة: الأسهم أو WASD · الجري: Shift · القفز: المسافة · التفاعل: E · اللوح: R · الخريطة: M · الدفتر: J') + '</p>' +
       '<p class="note acc" style="margin-top:8px">إذا حضرت الصلاة فأوقف اللعب: الصلاة أولًا.</p>' +
-      '<div class="sh-foot"><button class="btn pri" data-act="close" data-focus>' + ic('play') + ' عودة إلى اللعب</button><button class="btn" data-act="toTitle">شاشة البداية</button><span class="sp"></span><button class="link" data-act="teacher">للمعلم</button></div>', { kicker: P ? esc(P.name) + ' · لعبتَ ' + Math.round(P.t / 60) + ' دقيقة' : '' }));
+      '<div class="sh-foot"><button class="btn pri" data-act="close" data-focus>' + ic('play') + ' عودة إلى اللعب</button><button class="btn" data-act="toTitle">شاشة البداية</button><span class="sp"></span><button class="link" data-act="teacher">للمعلم</button></div>', { kicker: P ? esc(P.name) + ' · ' + T('لعبتَ ', 'لعبتِ ') + Math.round(P.t / 60) + ' دقيقة' : '' }));
   };
   acts.settings = function () { MNR.snd('tap'); UI.settings(); };
+  acts.amb = function () { var s = store.data.set; s.amb = s.amb === false; store.save(); if (MNR.amb) MNR.amb.sync(); UI.settings(); };
   acts.follow = function () { store.data.set.follow = !store.data.set.follow; store.save(); UI.settings(); };
   acts.qual = function (b) { store.data.set.q = b.dataset.v; store.save(); var P = store.player(); if (P) { P.pos = [+G.player.x.toFixed(1), +G.player.z.toFixed(1)]; store.save(); } location.reload(); };
   acts.toTitle = function () { var P = store.player(); if (P) { P.pos = [+G.player.x.toFixed(1), +G.player.z.toFixed(1)]; store.save(); } UI.close(true); UI.title(); };

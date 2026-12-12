@@ -8,9 +8,9 @@
   function hudHTML() {
     return '<div class="hud-top"><div><button class="who" data-act="journal" aria-label="الدفتر"><span class="lv" id="hLv">1</span><span><b id="hName"></b><small id="hTitle"></small><span class="bar"><i id="hXp"></i></span></span></button>' +
       '<button class="quest" id="quest" data-act="journal" aria-label="المهمة الحالية"></button></div>' +
-      '<div class="hud-end"><div class="hud-row"><span class="stat pearl" title="اللآلئ">' + ic('pearl', 18) + '<b id="hPearl">0</b></span><span class="stat" title="المنارات الموقدة">' + ic('tower', 18) + '<b id="hLit">0</b></span><span class="stat" title="النجوم">' + ic('star', 18) + '<b id="hStar">0</b></span></div>' +
+      '<div class="hud-end"><div class="hud-row"><button class="stat pearl" data-act="wardrobe" title="اللآلئ: افتح المتجر" aria-label="اللآلئ، وافتح المتجر">' + ic('pearl', 18) + '<b id="hPearl">0</b></button><span class="stat" title="المنارات الموقدة">' + ic('tower', 18) + '<b id="hLit">0</b></span><span class="stat" title="النجوم">' + ic('star', 18) + '<b id="hStar">0</b></span></div>' +
       '<div class="hud-row"><button class="icon-btn" data-act="map" aria-label="الخريطة" title="الخريطة (M)">' + ic('map') + '</button><button class="icon-btn" data-act="journal" aria-label="الدفتر" title="الدفتر (J)">' + ic('list') + '<i class="dot" id="jDot" hidden></i></button>' +
-      '<button class="icon-btn" data-act="wardrobe" aria-label="خزانة الشخصيات" title="خزانة الشخصيات">' + ic('user') + '</button><button class="icon-btn" data-act="settings" aria-label="استراحة وإعدادات" title="استراحة (Esc)">' + ic('pause') + '</button></div>' +
+      '<button class="icon-btn" data-act="wardrobe" aria-label="المتجر" title="المتجر">' + ic('bag') + '</button><button class="icon-btn" data-act="settings" aria-label="استراحة وإعدادات" title="استراحة (Esc)">' + ic('pause') + '</button></div>' +
       '<canvas id="mini" width="256" height="256" aria-label="خريطة مصغّرة"></canvas></div></div>' +
       '<button id="prompt" class="btn pri lg" data-act="interact" hidden></button><div id="stick" hidden><i></i></div>' +
       '<button class="tb touch-only" id="bJump" aria-label="قفز">' + ic('up', 28) + '</button><button class="tb" id="bRide" data-act="ride" aria-label="لوح المنارات" title="لوح المنارات (R)" style="display:grid" hidden>' + ic('board', 26) + '</button>';
