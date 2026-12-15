@@ -43,6 +43,8 @@ ct_css += (M / 'pl2.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pl2
 ct_css += (M / 'bt.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'bt.js').read_text(encoding='utf-8')
 # بطاقات الدليل (v147): إخراج إنفوجرافي لكل نوع، مستلهم من لوحتي School وFigma
 ct_css += (M / 'cd.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'cd.js').read_text(encoding='utf-8')
+# «صانع الأوامر» (v150): أمر لأداة الذكاء الاصطناعي بالإطار الخماسي في الجزء العاشر، وفاحص للأوامر، وتعليمات دائمة وصيغ للطلاب (#tk/prompt)
+ct_css += (M / 'pm.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pm.js').read_text(encoding='utf-8')
 # «الحلول البصرية» للمادتين وشاشة الحصة (v132): vx-data.js أمثلة المادتين، وvx.js المحرك التفاعلي، يُحقنان داخل السكربت الرئيسي في vsc/index.html، وvx.css مع أنماطها
 vx_css = (M / 'vx.css').read_text(encoding='utf-8'); vx_data = (M / 'vx-data.js').read_text(encoding='utf-8'); vx_js = '\n'.join((M / f).read_text(encoding='utf-8') for f in ('vx-tpl.js', 'vx-play.js', 'vx.js'))
 # «نظام الصور الموحّد» (v132): رأس مصوَّر بعرض الصفحة وفواصل، للحلول البصرية وهندسة تجربة التعلّم كما في رئيسية الدليل
