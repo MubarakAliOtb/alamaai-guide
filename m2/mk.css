@@ -38,7 +38,7 @@ html[data-model="2"] .mk-pen{fill:none;stroke:var(--s-pen);stroke-width:2.5;stro
 html[data-model="2"] .mk-tag{display:inline-block;padding:1px 14px 3px;background:var(--s-acc);color:var(--s-acc-on);font-family:var(--f-hand);font-weight:700;font-size:15px;line-height:1.6;transform:rotate(var(--r,-3deg));clip-path:polygon(2% 8%,99% 0,97.5% 52%,100% 94%,1% 100%,2.6% 50%)}
 /* الصورة المطبوعة الملقاة: حافة بيضاء وميل خفيف وظل */
 html[data-model="2"] .mk-photo{position:relative;display:block;margin:0;padding:9px;background:rgb(255,255,255);border-radius:4px;box-shadow:0 18px 40px rgba(21,22,28,.2);transform:rotate(var(--r,-1.3deg))}
-html[data-model="2"] .mk-photo>img{display:block;width:100%;aspect-ratio:var(--ar,1.5);object-fit:cover;border-radius:2px}
+html[data-model="2"] .mk-photo>img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,1.5);object-fit:cover;border-radius:2px}
 html[data-model="2"] .mk-photo>figcaption{font-family:var(--f-hand);color:rgb(30,51,216);text-align:center;font-size:16px;line-height:1.5;padding:8px 4px 0}
 /* الشريط المسطّر: خانة لاسم المكان وخانة للعدد */
 html[data-model="2"] .mk-bar{display:grid;grid-template-columns:1fr auto;align-items:stretch;border-block:1px solid var(--s-line);color:var(--s-ink2);font-size:14.5px;font-weight:400}
@@ -94,6 +94,14 @@ html[data-model="2"] :is(.chip[aria-pressed="true"],.rate button[aria-pressed="t
 html[data-model="2"] .tag{border-radius:999px}
 html[data-model="2"] :is(.seg,.tk-seg){border-radius:999px!important}
 html[data-model="2"] :is(.seg,.tk-seg) button{border-radius:999px!important}
+/* على الهاتف ينكسر الشريط إلى صفوف: زاويته نصف ارتفاع الصف (حبّة في السطر الواحد، ومستطيل مستدير يحتوي أزراره في الصفوف)،
+   وأربعة الأزرار 2×2 لا 3+1. و--seg-c يضبطه m2/mk.js بعد قياس الأزرار: عدد الأعمدة الذي يملأ الصفوف بالتساوي. */
+@media (max-width:640px){
+  html[data-model="2"] :is(.seg.wrap,.tk-seg){border-radius:24px!important}
+  html[data-model="2"] :is(.seg.wrap,.tk-seg):not(.mk-seg-g,.mk-seg-1):has(>:nth-child(4):last-child)>*{flex-basis:40%}
+  html[data-model="2"] :is(.seg.wrap,.tk-seg).mk-seg-g>*{flex:1 1 calc(100%/var(--seg-c) - 4px);min-width:0!important}
+  html[data-model="2"] :is(.seg.wrap,.tk-seg).mk-seg-1>*{flex:1 1 auto;white-space:nowrap}
+}
 html[data-model="2"] .seg button:is([aria-selected="true"],[aria-pressed="true"]),html[data-model="2"] .tk-seg button:is([aria-pressed="true"],[aria-checked="true"],.on){background:var(--s-paper)!important;color:var(--s-pri)!important;box-shadow:0 0 0 1.5px var(--s-pri)!important}
 
 /* ---------- الحقول: حدّ يُرى (3:1) وزاوية ورقة ---------- */

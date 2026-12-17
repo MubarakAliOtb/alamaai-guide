@@ -49,6 +49,14 @@ ct_css += (M / 'pm.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pm.j
 # هوية «سبورة ودفتر وقلم» (v152): أقنعة آثار القلم، والطبقة العامة (أزرار حبّات، خطوط شعرية، خط اليد، الصورة المطبوعة)، وأيقونات القلم (m2/mk/sprite.svg)، والرئيسية الجديدة
 import mk_icons as _mki; _mki.build()
 ct_css += (M / 'mk-ink.css').read_text(encoding='utf-8') + (M / 'mk.css').read_text(encoding='utf-8') + (M / 'mkh.css').read_text(encoding='utf-8') + (M / 'gs.css').read_text(encoding='utf-8')
+# صفحة «الدليل» بالهوية (v158): رأس ورقي وصورة مطبوعة، ومختارات على السبورة، وموضوعات صفوفًا بأيقونات القلم (قوالبها في kb.js)
+ct_css += (M / 'gd.css').read_text(encoding='utf-8')
+# «دروسي» وصفحة الدرس بالهوية (v158): ln.js يحلّ محل n5LessonsHTML و n5Week و n5Row
+ct_css += (M / 'ln.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'ln.js').read_text(encoding='utf-8')
+# «حلول المواقف» بالهوية (v158): dx.js يحلّ محل fdDoHTML
+ct_css += (M / 'dx.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'dx.js').read_text(encoding='utf-8')
+# طبقة الصفحات بالهوية (v158): رؤوس الصفحات والأدوات، وأيقونات القلم مكان الرموز في صناديقها، والصورة المطبوعة مكان شريط الصورة
+ct_css += (M / 'pk.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pk.js').read_text(encoding='utf-8')
 ct_js = (M / 'mk.js').read_text(encoding='utf-8') + '\n' + (M / 'gs.js').read_text(encoding='utf-8') + '\n' + ct_js + '\n' + (M / 'mkh.js').read_text(encoding='utf-8')
 # «سبورة العرض» (v154): إخراج شاشات الحصة — طبقة CSS فوق عرض الدرس، وكسوة lsScrHTML برمز الطباشير
 ct_css += (M / 'lxb.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'lxb.js').read_text(encoding='utf-8')
@@ -60,12 +68,17 @@ vx_css = (M / 'vx.css').read_text(encoding='utf-8'); vx_data = (M / 'vx-data.js'
 band_css = (M / 'band.css').read_text(encoding='utf-8'); band_js = (M / 'band.js').read_text(encoding='utf-8')
 # «هندسة تجربة التعلّم» (v132): المختبر كله في lx.js وأنماطه في lx.css، يُحقن في lxd/index.html
 lx_css = (M / 'lx.css').read_text(encoding='utf-8') if (M / 'lx.css').exists() else ''; lx_js = (M / 'lx.js').read_text(encoding='utf-8') if (M / 'lx.js').exists() else ''
+# الهوية في الصفحتين التابعتين (v158): الطبقة العامة نفسها (mk-ink.css و mk.css و mk.js) ثم طبقة تخصّهما (sk.css و sk.js):
+# رؤوس ورقية وصور مطبوعة وأيقونات القلم وخط اليد لوسوم البطاقات، بدل أن تبقيا بالألوان وحدها. تُغلَّف الشيفرة في دالة
+# حتى لا تصطدم أسماؤها بأسماء السكربت الرئيسي في كل صفحة.
+sk_css = (M / 'mk-ink.css').read_text(encoding='utf-8') + (M / 'mk.css').read_text(encoding='utf-8') + ((M / 'sk.css').read_text(encoding='utf-8') if (M / 'sk.css').exists() else '')
+sk_js = '\n;(function(){\n/*SKBASE*/\nconst esc=s=>String(s==null?\'\':s).replace(/[&<>"]/g,c=>({\'&\':\'&amp;\',\'<\':\'&lt;\',\'>\':\'&gt;\',\'"\':\'&quot;\'}[c]));\n' + (M / 'mk.js').read_text(encoding='utf-8') + '\n' + ((M / 'sk.js').read_text(encoding='utf-8') if (M / 'sk.js').exists() else '') + '\n})();\n'
 for page, up in PAGES:
     p = R / page
     if not p.exists(): continue
     out = f'm2/auto-{page.replace("/", "-").replace(".html", "")}.css'
     subprocess.run([sys.executable, str(M / 'auto.py'), page, out], check=True)
-    css = (R / out).read_text(encoding='utf-8') + core_css + (kb_css + arc_css + sj_css + hs_css + ct_css + nb_in if page == 'index.html' else band_css + vx_css if page == 'vsc/index.html' else band_css + lx_css if page == 'lxd/index.html' else '')
+    css = (R / out).read_text(encoding='utf-8') + core_css + (kb_css + arc_css + sj_css + hs_css + ct_css + nb_in if page == 'index.html' else band_css + vx_css + sk_css if page == 'vsc/index.html' else band_css + lx_css + sk_css if page == 'lxd/index.html' else '')
     # الوضع الليلي: قواعد مولَّدة لكل لون مكتوب في الصفحة وفي الطبقة الفاتحة (m2/dark.py)
     light = M / ('_light-' + page.replace('/', '-').replace('.html', '') + '.css'); light.write_text(css, encoding='utf-8')
     dk = f'm2/dark-{page.replace("/", "-").replace(".html", "")}.css'
@@ -73,7 +86,7 @@ for page, up in PAGES:
     css += (R / dk).read_text(encoding='utf-8')
     if up: css = css.replace('url("fonts/', f'url("{up}fonts/').replace('url("m2/', f'url("{up}m2/').replace('url("vid/', f'url("{up}vid/')
     js_p = js.replace("var M2_BASE = '';", f"var M2_BASE = '{up}';")
-    if page != 'index.html': js_p += band_js
+    if page != 'index.html': js_p += band_js + sk_js.replace('/*SKBASE*/', "var M2_BASE='" + up + "';")
     if page == 'index.html': js_p += '\nwindow.NB_PCSS_M2 = ' + _json.dumps(nb_ex, ensure_ascii=False).replace('</', '<\\/') + ';\n'
     s = p.read_text(encoding='utf-8')
     if page == 'index.html':

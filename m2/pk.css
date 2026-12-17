@@ -1,0 +1,205 @@
+/* ================= طبقة الصفحات بهوية «سبورة ودفتر وقلم» (m2/pk.css) =================
+   رؤوس الصفحات التي لم يُعَد بناؤها واحدة واحدة: عنوان خفيف كبير، وسطر بخط اليد فوقه، وأيقونة مرسومة بلا صندوق،
+   وصورة مطبوعة مائلة بحافة بيضاء مكان شريط الصورة المستدير، وأرقام خفيفة بلون القلم بين خطوط شعرية مكان بطاقات الأرقام.
+   حافة الصورة البيضاء وظلها مكتوبان بـrgb() عمدًا (لا يتبدلان ليلًا). */
+
+/* ---------- ٠) عناصر مشتركة ---------- */
+html[data-model="2"] .mk-chip{display:grid!important;place-items:center;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;height:auto!important;padding:0!important;color:var(--s-pen)!important}
+html[data-model="2"] .mk-eb{display:inline-block;margin:0 0 2px!important;font-size:19.5px!important;font-weight:400!important;line-height:1.5!important;color:var(--s-pen-ink)!important;transform:rotate(-2deg);transform-origin:100% 50%}
+html[data-model="2"] :is(.tk-back,.nb-back,.fd-back,.pg-back){color:var(--s-ink2);font-weight:400;font-size:15px}
+html[data-model="2"] .fd-back{padding:6px 0!important;background:none!important;box-shadow:none!important;border:0!important}
+html[data-model="2"] :is(.tk-back,.nb-back,.fd-back,.pg-back):hover{color:var(--s-ink);text-decoration:underline;text-underline-offset:5px}
+
+/* ---------- ١) الصورة المطبوعة مكان شريط الصورة في رؤوس الصفحات ---------- */
+html[data-model="2"] :is(section.lab,section.ch,section.block:has(> #mapBody),article.about,.bf-hero-in,header.b-top)::before,html[data-model="2"] header.nb-hero::after{box-sizing:border-box;width:min(66%,280px)!important;height:auto!important;aspect-ratio:1.42;margin:8px 12px 26px 0!important;border:9px solid rgb(255,255,255)!important;border-bottom-width:30px!important;border-radius:4px!important;background-color:rgb(255,255,255);box-shadow:0 16px 34px rgba(21,22,28,.2);transform:rotate(-1.6deg);filter:none}
+html[data-model="2"] section.ch::before{transform:rotate(1.4deg)}
+html[data-model="2"] article.about::before{transform:rotate(1.2deg)}
+html[data-model="2"][data-theme="dark"] :is(section.lab,section.ch,section.block:has(> #mapBody),article.about,.bf-hero-in,header.b-top)::before,html[data-model="2"][data-theme="dark"] header.nb-hero::after{filter:none;box-shadow:0 16px 34px rgba(0,0,0,.45)}
+@media (min-width:861px){
+  html[data-model="2"] :is(section.lab,section.ch,section.block:has(> #mapBody),article.about)::before{float:left;width:340px!important;margin:6px 0 26px 48px!important}
+}
+
+/* ---------- ٢) رأس صفحة الأداة (#tk/…) ---------- */
+html[data-model="2"] .tk-hero{gap:16px;align-items:center;margin:10px 0 22px;padding-bottom:20px;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .tk-hero h1{margin:0 0 4px;font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1.3;color:var(--s-ink)}
+html[data-model="2"] .tk-hero p{max-width:44em;margin:0;font-size:16.5px;line-height:1.8;color:var(--s-ink2)}
+@media (max-width:640px){html[data-model="2"] .tk-hero{align-items:flex-start}html[data-model="2"] .tk-hero-ic.mk-chip .mk-i{--s:48px!important}}
+
+/* ---------- ٣) رأس صفحات النماذج والأدوات القديمة (.plan-top) ---------- */
+html[data-model="2"] .plan-top.pk-has{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .plan-top .pk-ic{grid-row:1/3;align-self:center}
+html[data-model="2"] .plan-top h2{margin:0!important;font-weight:400;font-size:clamp(30px,4.4vw,52px)!important;line-height:1.3;color:var(--s-ink)}
+html[data-model="2"] .plan-top>p{max-width:44em;margin:0!important;font-size:16.5px!important;line-height:1.8;color:var(--s-ink2)}
+html[data-model="2"] .plan-top.pk-has>:not(.pk-ic,h2,p){grid-column:1/-1}
+@media (max-width:640px){html[data-model="2"] .plan-top.pk-has{grid-template-columns:minmax(0,1fr)}html[data-model="2"] .plan-top .pk-ic{grid-row:auto;justify-self:start}html[data-model="2"] .plan-top .pk-ic .mk-i{--s:48px!important}}
+
+/* ---------- ٤) دفتر المعلم وحقيبة الصف ---------- */
+html[data-model="2"] header.nb-hero{align-items:center;gap:16px;margin:10px 0 24px}
+html[data-model="2"] .nb-hero h1{margin:0 0 4px;font-weight:400;font-size:clamp(32px,4.6vw,56px);line-height:1.3}
+html[data-model="2"] .nb-hero p{max-width:44em;font-size:16.5px;line-height:1.8;color:var(--s-ink2)}
+html[data-model="2"] header.nb-hero::after{margin:4px 12px 18px 0!important}
+@media (min-width:861px){html[data-model="2"] header.nb-hero::after{flex:0 0 300px!important;width:300px!important;margin:0 auto 0 0!important}}
+html[data-model="2"] .bag header.b-top{background:none!important;border:0!important;border-bottom:1px solid var(--s-line)!important;border-radius:0!important;box-shadow:none!important}
+html[data-model="2"] .bag .b-mark h1{font-weight:400;font-size:clamp(30px,4.2vw,48px);line-height:1.3}
+html[data-model="2"] .bag .b-mark p{font-size:14.5px}
+html[data-model="2"] .bag header.b-top::before{margin:8px 12px 20px 0!important}
+
+/* ---------- ٥) التدرّب، والتحدي، والرأي، والملاحظات ---------- */
+html[data-model="2"] :is(.lab-top h1,section.ch>h1,section.rv>h1,.block-h h1){font-weight:400;font-size:clamp(34px,5vw,60px)!important;line-height:1.3;color:var(--s-ink)}
+html[data-model="2"] :is(.lab-top p:not(.eyebrow),section.ch>h1+p,section.rv>h1+p,.block-h p){font-size:16.5px;line-height:1.85;color:var(--s-ink2)}
+html[data-model="2"] :is(.lab-score,.stat-row){gap:0;border-block:1px solid var(--s-line)}
+html[data-model="2"] .stat-row{max-width:none!important;margin-top:20px!important}
+html[data-model="2"] :is(.lab-score>div,.stat-row .stat){padding:14px 16px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:center}
+html[data-model="2"] :is(.lab-score>div,.stat-row .stat)+:is(div,.stat){border-inline-start:1px solid var(--s-line)!important}
+html[data-model="2"] :is(.lab-score b,.stat-row .stat b){font-weight:400!important;font-size:clamp(34px,4.6vw,56px);line-height:1.1;color:var(--s-pen-ink)}
+html[data-model="2"] :is(.lab-score span,.stat-row .stat span){font-size:14.5px;color:var(--s-ink2)}
+html[data-model="2"] .lab-top{align-items:flex-end}
+html[data-model="2"] .lab-score{flex:1 1 280px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-model="2"] .rv-card{border-radius:8px!important;background:var(--s-paper);border:1px solid var(--s-line)}
+html[data-model="2"] .rv-card h2{font-weight:400;font-size:26px}
+
+/* ---------- ٦) عن الدليل والمراجع والخريطة والخلاصة ---------- */
+html[data-model="2"] article.about>h2:first-of-type:not(.a9-h3){font-weight:400;font-size:clamp(34px,5vw,60px)!important;line-height:1.3}
+html[data-model="2"] .about-lead{font-size:17px;line-height:1.9;color:var(--s-ink2)}
+html[data-model="2"] .about-by{border-radius:0!important;background:none!important;border:0!important;border-block:1px solid var(--s-line)!important;padding:16px 4px!important}
+html[data-model="2"] .about-by span{font-family:var(--f-hand);font-size:18px;color:var(--s-pen-ink)!important}
+html[data-model="2"] .map-door-h .arch{width:10px;height:34px;border-radius:0;background:var(--s-pen)!important;-webkit-mask:var(--mk-i-line-v) center/100% 100% no-repeat;mask:var(--mk-i-line-v) center/100% 100% no-repeat}
+html[data-model="2"] .map-door-h h2{font-weight:400;font-size:clamp(24px,3vw,34px)}
+html[data-model="2"] .map-door-h small{font-size:14.5px;color:var(--s-ink2)}
+html[data-model="2"] body .bf-hero-in{background:none!important;border:0!important;border-bottom:1px solid var(--s-line)!important;border-radius:0!important;padding:8px 0 26px!important;overflow:visible}
+html[data-model="2"] .bf-hero-in h1{font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.3}
+html[data-model="2"] .bf-hero-in::before{grid-column:auto!important;order:2;justify-self:center;margin:8px 0 10px!important;transform:rotate(1.5deg)}
+
+/* ---------- ٧) صفحات القراءة: رأس الجزء ---------- */
+html[data-model="2"] .part-hero{padding:10px 0 24px;margin-top:6px;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none!important;overflow:visible}
+html[data-model="2"] .part-hero::after{content:none}
+html[data-model="2"] .part-hero .sadu{width:132px;height:9px;margin-bottom:14px;border-radius:0;background:var(--s-pen)!important;-webkit-mask:var(--mk-i-underline) 0 0/100% 100% no-repeat;mask:var(--mk-i-underline) 0 0/100% 100% no-repeat}
+html[data-model="2"] .part-hero h1{font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.3;color:var(--s-ink)}
+html[data-model="2"] .part-hero .part-num{font-size:16px;font-weight:700;color:var(--s-ink2)}
+html[data-model="2"] .part-hero .lede{color:var(--s-ink2)!important}
+
+/* ---------- ٨) بطاقات الدليل: الغلاف سبورة، والأيقونة بالقلم ---------- */
+html[data-model="2"] #kb .kbc-cover,html[data-model="2"] #kb .kbc-cover.ph{background:rgb(36,38,47)!important;background-image:none!important;border-color:rgb(36,38,47)!important;color:rgb(243,239,230)}
+html[data-model="2"][data-theme="dark"] #kb .kbc-cover,html[data-model="2"][data-theme="dark"] #kb .kbc-cover.ph{background:rgb(21,22,28)!important;border-color:rgb(63,65,74)!important}
+html[data-model="2"] #kb .kbc-cover h1{font-weight:400;color:rgb(243,239,230)}
+html[data-model="2"] #kb .kbc-cover .kb-ic.mk-chip{justify-self:start;place-items:start}
+html[data-model="2"] #kb .kbc-cover .kb-ic .mk-i{color:rgb(157,176,255)}
+html[data-model="2"] #kb .kbc-cover .kb-k.mk-eb{color:rgb(195,206,255)!important}
+html[data-model="2"] #kb .kb-bulb.mk-chip{justify-self:start;place-items:start}
+html[data-model="2"] #kb .kbc-cover .kb-k.mk-eb{background:none!important;padding:0!important;border:0!important;border-radius:0!important;font-size:19px!important}
+html[data-model="2"] header.nb-hero::after{width:min(56%,230px)!important}
+
+/* ---------- ٩) «ملفي»: خطوط شعرية لا بطاقات، وأرقام خفيفة بلون القلم، وأيقونات القلم ---------- */
+html[data-model="2"] .me2{gap:0}
+html[data-model="2"] .me2-h{padding:18px 4px 22px;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none}
+html[data-model="2"] .me2-av{position:relative;background:none;color:var(--s-pen-ink);font-family:var(--f-hand);font-weight:400;font-size:30px;isolation:isolate}
+html[data-model="2"] .me2-av::after{content:"";position:absolute;inset:-2px -6px;background:var(--s-pen);-webkit-mask:var(--mk-i-ring-number) center/100% 100% no-repeat;mask:var(--mk-i-ring-number) center/100% 100% no-repeat;pointer-events:none}
+html[data-model="2"] .me2-f label{font-size:14.5px}
+html[data-model="2"] .me2-f input{border:0;border-bottom:1.5px solid var(--s-field);border-radius:0;background:none;padding:8px 2px;font-size:18px}
+html[data-model="2"] .me2-f input:focus{outline:0;border-bottom-color:var(--s-pri);box-shadow:0 1.5px 0 var(--s-pri)}
+html[data-model="2"] .me2-st{gap:0;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .me2-st li{padding:20px 10px;border:0;border-radius:0;background:none;text-align:center;justify-items:center}
+html[data-model="2"] .me2-st li+li{border-inline-start:1px solid var(--s-line)}
+html[data-model="2"] .me2-st b,html[data-model="2"] .me2-st li:first-child b{font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1.1;color:var(--s-pen-ink)}
+html[data-model="2"] .me2-st span{font-size:15px}
+html[data-model="2"] .me2-st small{font-size:13.5px}
+html[data-model="2"] .me2-two{gap:0 clamp(24px,5vw,64px);padding-top:10px}
+html[data-model="2"] .me2-two h3{margin:22px 0 8px;font-weight:400;font-size:clamp(24px,2.8vw,32px)}
+html[data-model="2"] .me2-rs,html[data-model="2"] .me2-set{border:0;border-top:1px solid var(--s-line);border-radius:0;background:none;overflow:visible}
+html[data-model="2"] .me2-rs li{border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .me2-rs li+li{border-top:0}
+html[data-model="2"] .me2-r{min-height:72px;padding:10px 4px;gap:12px}
+html[data-model="2"] .me2-r:hover{background:var(--s-pri-100)}
+html[data-model="2"] .me2-r b{font-size:17px}
+html[data-model="2"] .me2-r small{font-size:14.5px}
+html[data-model="2"] .me2-ic{width:44px;height:44px;border-radius:0;background:none}
+html[data-model="2"] .me2-sr{min-height:72px;padding:12px 4px;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .me2-sr+.me2-sr{border-top:0}
+html[data-model="2"] .me2-sr b{font-size:17px}
+html[data-model="2"] .me2-sr small{font-size:14.5px}
+html[data-model="2"] .me2-seg{padding:0;gap:2px;border-radius:999px;background:none;box-shadow:inset 0 0 0 1.5px var(--s-field)}
+html[data-model="2"] .me2-seg button{min-height:44px;padding:0 18px;border-radius:999px;font-weight:400}
+html[data-model="2"] .me2-seg button[aria-pressed="true"]{background:var(--s-pri-bg);color:rgb(255,255,255);box-shadow:none;font-weight:700}
+html[data-model="2"] .me2-b{min-height:44px;padding:0 20px;border:0;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--s-field)}
+html[data-model="2"] .me2-b:hover{background:var(--s-pri-100)}
+@media (max-width:700px){
+  html[data-model="2"] .me2-st li:nth-child(3){border-inline-start:0}
+  html[data-model="2"] .me2-st li:nth-child(n+3){border-top:1px solid var(--s-line)}
+}
+/* «ملفي»: ما تحت الرأس (تقدّمك، والشارات، وأدوات الدليل، وما تتابعه) */
+html[data-model="2"] body .me-card{margin:0 0 6px;padding:24px 4px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html[data-model="2"] .me-card::before{content:none!important}
+html[data-model="2"] .me-card h2{font-weight:400!important;font-size:clamp(24px,2.8vw,32px);margin:0 0 4px}
+html[data-model="2"] .me-stats{gap:0;margin-top:12px;border-block:1px solid var(--s-line)}
+html[data-model="2"] .me-stats>div{padding:16px 6px;border:0!important;border-radius:0!important;background:none!important}
+html[data-model="2"] .me-stats>div+div{border-inline-start:1px solid var(--s-line)!important}
+html[data-model="2"] .me-stats b{font-weight:400!important;font-size:clamp(30px,4vw,48px);line-height:1.1;color:var(--s-pen-ink)!important}
+html[data-model="2"] .me-stats span{font-size:13.5px;color:var(--s-ink2)!important}
+html[data-model="2"] #fdList>.me-sec,html[data-model="2"] .me-more .me-sec{margin:30px 0 8px;font-weight:400;font-size:clamp(24px,2.8vw,32px);line-height:1.4}
+html[data-model="2"] .me-sec small{font-size:14.5px;font-weight:400;color:var(--s-ink2);margin-inline-start:8px}
+html[data-model="2"] .fd-gr.big{gap:8px}
+html[data-model="2"] .fd-gr.big button{min-height:46px;height:auto;padding:0 18px;font-size:15.5px;font-weight:400;background:transparent!important;border:0!important;box-shadow:inset 0 0 0 1.5px var(--s-field)!important}
+html[data-model="2"] .fd-gr.big button:is(.on,[aria-pressed="true"]){background:var(--s-pri-100)!important;box-shadow:inset 0 0 0 1.5px var(--s-pri)!important;color:var(--s-pri)!important;font-weight:700}
+html[data-model="2"] .bd-grid:has(.bd){grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;border-top:1px solid var(--s-line);border-inline-start:1px solid var(--s-line)}
+html[data-model="2"] .bd-grid .bd{padding:18px 10px 16px;border:0!important;border-bottom:1px solid var(--s-line)!important;border-inline-end:1px solid var(--s-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html[data-model="2"] .bd-grid .bd>span .mk-i{color:var(--s-ink3)}
+html[data-model="2"] .bd-grid .bd.on>span .mk-i{color:var(--s-pen)}
+html[data-model="2"] .bd-grid .bd b{font-size:14.5px}
+html[data-model="2"] .bd-grid .bd small{font-size:12.5px;color:var(--s-ink2)}
+html[data-model="2"] .bd-grid .bd.on small{font-family:var(--f-hand);font-size:15px;color:var(--s-pen-ink)}
+html[data-model="2"] .me-tools{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 28px;border-top:1px solid var(--s-line)}
+html[data-model="2"] .me-tools a{gap:12px;min-height:64px;color:var(--s-ink)!important;padding:8px 4px!important;border:0!important;border-bottom:1px solid var(--s-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:16.5px;font-weight:700}
+html[data-model="2"] .me-tools a:hover{background:var(--s-pri-100)!important}
+html[data-model="2"] .me-more{margin-top:26px;padding:0;border:0!important;border-block:1px solid var(--s-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html[data-model="2"] .me-more>summary{min-height:72px;padding:12px 4px}
+html[data-model="2"] .me-more>summary b{font-size:17px}
+html[data-model="2"] .me-more>summary small{font-size:14.5px}
+html[data-model="2"] .lv-set{border-radius:0!important;border:0!important;border-block:1px solid var(--s-line)!important;background:none!important;box-shadow:none!important}
+
+/* ---------- ١٠) حقيبة الصف وصفحة الدرس ---------- */
+/* مسار الصفحة سطر لا بطاقة، وعنوان الدرس خفيف بلا أثر قلم (فيه اسم الله أو السورة أحيانًا) */
+html[data-model="2"] .n5-lstop{margin:6px 0 0;padding:6px 0 12px;border:0!important;border-bottom:1px solid var(--s-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html[data-model="2"] .n5-crumbs{font-size:15px}
+html[data-model="2"] .n5-crumbs a{color:var(--s-pri);font-weight:700}
+html[data-model="2"] .bag .b-head-row h1.n5-lst{font-weight:400;font-size:clamp(28px,4.2vw,48px);line-height:1.35}
+html[data-model="2"] .bag .b-head-row :is(h2,h1):not(.n5-lst){font-weight:400;font-size:clamp(26px,3.6vw,40px);line-height:1.35}
+html[data-model="2"] .bag .b-head-row p{font-size:14.5px;color:var(--s-ink2)}
+/* تبويبات الحقيبة: المختار تحته خط القلم */
+html[data-model="2"] .bag .b-tab{position:relative;min-height:46px;font-weight:400;font-size:16px;color:var(--s-ink2)!important;border:0!important;background:none!important}
+html[data-model="2"] .bag .b-tab:hover{background:var(--s-pri-100)!important;color:var(--s-ink)!important}
+html[data-model="2"] .bag .b-top .b-tab[aria-current="page"]{background:none!important;border:0!important;color:var(--s-ink)!important;font-weight:700}
+html[data-model="2"] .bag .b-top .b-tab[aria-current="page"] *{color:var(--s-ink)!important}
+html[data-model="2"] .bag .b-tab[aria-current="page"]::after{content:"";position:absolute;inset:auto 12px 2px;height:8px;background:var(--s-pen);-webkit-mask:var(--mk-i-underline) 0 0/100% 100% no-repeat;mask:var(--mk-i-underline) 0 0/100% 100% no-repeat}
+html[data-model="2"] .bag .b-seg{padding:0;border:0;background:none;box-shadow:inset 0 0 0 1.5px var(--s-field)}
+html[data-model="2"] .bag .b-seg button{min-height:40px;padding:0 14px;font-weight:400;font-size:14.5px;color:var(--s-ink2)!important}
+html[data-model="2"] .bag .b-seg button[aria-pressed="true"]{background:var(--s-pri-bg)!important;color:rgb(255,255,255)!important;font-weight:700}
+/* البطاقات أوراق بخط شعري، وعناوينها خفيفة */
+html[data-model="2"] .bag .b-card{border-radius:8px!important;box-shadow:none!important;border:1px solid var(--s-line)!important}
+html[data-model="2"] .bag .b-card>:is(h2,h3):first-child,html[data-model="2"] .bag .b-card>.b-head-row :is(h2,h3){font-weight:400;font-size:clamp(21px,2.4vw,27px);line-height:1.4}
+html[data-model="2"] .bag .b-eyebrow{font-size:13.5px;font-weight:400;color:var(--s-ink2)}
+html[data-model="2"] .bag .b-eyebrow.mk-eb{font-size:19px!important}
+/* الفكرة الكبرى: سبورة */
+html[data-model="2"] body .bag .lx-hero{background:rgb(36,38,47)!important;border:0!important;border-radius:6px!important;padding:clamp(22px,4vw,44px)!important;color:rgb(243,239,230)!important}
+html[data-model="2"][data-theme="dark"] body .bag .lx-hero{background:rgb(21,22,28)!important;box-shadow:inset 0 0 0 1px rgb(63,65,74)}
+html[data-model="2"] body .bag .lx-hero :is(h1,h2,h3,h4,b,strong,span,div,li,label,em,p){color:rgb(243,239,230)!important}
+html[data-model="2"] body .bag .lx-hero .lx-hero-t small{display:inline-block;margin-bottom:8px;font-family:var(--f-hand);font-size:20px;font-weight:400;color:rgb(195,206,255)!important;transform:rotate(-2deg);transform-origin:100% 50%}
+html[data-model="2"] body .bag .lx-hero .lx-hero-t :is(b,h2,h3,p){font-weight:400;font-size:clamp(21px,2.6vw,30px);line-height:1.7}
+html[data-model="2"] body .bag .lx-hero .lx-hero-m span{background:none!important;border:0!important;box-shadow:inset 0 0 0 1.5px rgb(110,114,130);color:rgb(220,222,232)!important;border-radius:999px}
+html[data-model="2"] body .bag .lx-hero .lx-hero-go{min-height:52px;border-radius:999px!important;background:rgb(243,239,230)!important;border-color:rgb(243,239,230)!important;color:rgb(21,22,28)!important}
+html[data-model="2"] body .bag .lx-hero .lx-hero-go *{color:rgb(21,22,28)!important}
+html[data-model="2"] body .bag .lx-hero .lx-hero-go:hover{background:rgb(255,255,255)!important}
+/* مراحل الحصة: صفوف بخطوط شعرية، والدقائق بأرقام القلم */
+html[data-model="2"] .bag .b-stage-list{gap:0!important}
+html[data-model="2"] body .bag .b-stage-row,html[data-model="2"] body .bag .b-stage-row.b-cur{padding:16px 2px;border:0!important;border-bottom:1px solid var(--s-line)!important;border-radius:0!important;background:none!important;color:var(--s-ink)!important}
+html[data-model="2"] body .bag .b-stage-row.b-cur{box-shadow:inset 3px 0 0 var(--s-pen)}
+html[data-model="2"] .bag .b-stage-row .b-mn{min-width:64px;font-weight:400;font-size:28px;line-height:1.1;color:var(--s-pen-ink)!important}
+html[data-model="2"] .bag .b-stage-row .b-mn small{font-size:13px;opacity:1;color:var(--s-ink2)}
+html[data-model="2"] .bag .b-live-timer{border-radius:6px}
+/* الحقيبة والدفتر أداتا عمل: الصورة المطبوعة صغيرة بجانب العنوان، لا فوقه */
+html[data-model="2"] .bag header.b-top::before{float:left;width:118px!important;margin:10px 0 6px 10px!important;border-width:6px!important;border-bottom-width:18px!important;box-shadow:0 10px 22px rgba(21,22,28,.18);transform:rotate(-3deg)}
+html[data-model="2"] .bag header.b-top::after{content:"";display:block;clear:both}
+@media (max-width:860px){html[data-model="2"] header.nb-hero::after{order:0!important;flex:0 0 auto!important;width:112px!important;margin:0 auto 0 0!important;border-width:6px!important;border-bottom-width:18px!important;transform:rotate(3deg)}
+  html[data-model="2"] header.nb-hero{flex-wrap:wrap}
+  html[data-model="2"] header.nb-hero>div{flex:1 1 100%;order:3}}
+@media (min-width:861px){html[data-model="2"] .bag header.b-top::before{width:190px!important;border-width:8px!important;border-bottom-width:24px!important}}
+@media (max-width:860px){html[data-model="2"] .bag header.b-top::before{display:none!important}}

@@ -1,0 +1,69 @@
+/* ================= «حلول المواقف» بهوية «سبورة ودفتر وقلم» (m2/dx.css) ================= */
+html[data-model="2"] .fd:has(.dx){max-width:1100px;grid-template-columns:minmax(0,1fr)}
+html[data-model="2"] .dx{min-width:0;padding-top:clamp(10px,3vw,36px)}
+html[data-model="2"] .do-head.dx-head::before{content:none!important}
+html[data-model="2"] .dx-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,5vw,64px);align-items:center;margin-bottom:clamp(18px,3vw,32px)}
+html[data-model="2"] .dx-k{margin:0 0 2px!important;font-size:20px!important;color:var(--s-pen-ink)}
+html[data-model="2"] .dx-k .mk-tilt{--r:-2.5deg;transform-origin:100% 50%}
+html[data-model="2"] .dx-head h2{margin:0 0 14px;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1.3;color:var(--s-ink)}
+html[data-model="2"] .dx-ht>p:last-child{max-width:34em;margin:0;font-size:clamp(16.5px,1.5vw,19px);line-height:1.85;color:var(--s-ink2)}
+html[data-model="2"] .dx-ph{max-width:420px;width:100%;justify-self:center}
+/* البحث بخط واحد */
+html[data-model="2"] .dx .do-q{min-height:56px;padding:0 4px;margin:0 0 6px;border:0!important;border-bottom:1.5px solid var(--s-field)!important;border-radius:0;background:none!important;box-shadow:none}
+html[data-model="2"] .dx .do-q:focus-within{border-bottom-color:var(--s-pri)!important;box-shadow:0 1.5px 0 var(--s-pri)}
+html[data-model="2"] .dx .do-q .ic{width:22px;height:22px;color:var(--s-ink2)}
+html[data-model="2"] .dx .do-q input{font-size:18px;padding:14px 0;outline:0!important}
+/* التبويبات: المختار تحته خط القلم */
+html[data-model="2"] .dx .dx-tabs{position:sticky;top:var(--al-top,63px);z-index:4;gap:2px!important;padding:6px 0!important;background:var(--s-bg)!important}
+html[data-model="2"] .dx .dx-tabs button{position:relative;display:inline-flex!important;align-items:baseline;gap:7px;min-height:48px!important;padding:0 13px!important;border:0!important;border-radius:999px!important;font-size:16.5px!important;font-weight:400!important;color:var(--s-ink2)!important}
+html[data-model="2"] .dx .dx-tabs button:hover{background:var(--s-pri-100)!important;color:var(--s-ink)!important}
+html[data-model="2"] .dx .dx-tabs button.on{color:var(--s-ink)!important;font-weight:700!important}
+html[data-model="2"] .dx .dx-tabs button.on::after{content:"";position:absolute;inset:auto 12px 3px;height:8px;background:var(--s-pen);-webkit-mask:var(--mk-i-underline) 0 0/100% 100% no-repeat;mask:var(--mk-i-underline) 0 0/100% 100% no-repeat}
+html[data-model="2"] .dx .dx-tabs button small{background:none!important;padding:0!important;margin:0!important;font-size:14px!important;font-weight:400;opacity:1;color:var(--s-ink3)!important}
+/* المواقف صفوفًا */
+html[data-model="2"] .dx .dx-list{gap:0;margin:0 0 8px}
+html[data-model="2"] .dx .dx-it{border-radius:0;background:none;box-shadow:none;border:0;border-bottom:1px solid var(--s-line);overflow:visible}
+html[data-model="2"] .dx .dx-it summary{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:0 10px;min-height:84px;padding:12px 4px;padding-inline-end:44px}
+html[data-model="2"] .dx .dx-it summary:hover{background:var(--s-pri-100)}
+html[data-model="2"] .dx .dx-it summary:focus-visible{outline:2px solid var(--s-pri);outline-offset:-2px}
+html[data-model="2"] .dx .dx-it summary::after{inset-inline-end:16px;border-color:var(--s-ink2)}
+html[data-model="2"] .dx-st{display:grid;gap:1px;min-width:0}
+html[data-model="2"] .dx .do-cat{font-size:13.5px;font-weight:400;color:var(--s-ink2)}
+html[data-model="2"] .dx .dx-it summary b{font-size:17.5px;line-height:1.6}
+html[data-model="2"] .dx .dx-it[open]{background:var(--s-paper);border-bottom-color:var(--s-line2)}
+html[data-model="2"] .dx .dx-it[open] summary:hover{background:none}
+html[data-model="2"] .dx-body{padding:4px clamp(6px,3vw,62px) 22px;max-width:52em}
+/* الخطوات بأرقام القلم */
+html[data-model="2"] .dx .dx-steps{list-style:none;margin:0 0 14px;padding:0;font-size:16.5px;line-height:1.85}
+html[data-model="2"] .dx .dx-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:baseline;padding:8px 0;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .dx .dx-steps li:last-child{border-bottom:0}
+html[data-model="2"] .dx .dx-steps li i{font-style:normal;font-size:30px;font-weight:400;line-height:1;color:var(--s-pen-ink);text-align:right}
+/* «قل» بخط اليد للعنوان، و«تجنّب» بعلامة القلم */
+html[data-model="2"] .dx :is(.dx-say,.dx-no){margin:0 0 12px;padding:2px 14px 4px;border-radius:0;background:none!important;border-inline-start:3px solid var(--s-pen);font-size:16.5px;line-height:1.85}
+html[data-model="2"] .dx .dx-no{border-inline-start-color:var(--s-ink3)}
+html[data-model="2"] .dx :is(.dx-say,.dx-no) p{margin:0;color:var(--s-ink)}
+html[data-model="2"] .dx .dx-say b{display:inline-block;font-size:21px;font-weight:400;color:var(--s-pen-ink);transform:rotate(-3deg);transform-origin:100% 50%}
+html[data-model="2"] .dx .dx-no b{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--s-ink)}
+html[data-model="2"] .dx-x{display:inline-block;width:18px;height:18px;background:var(--s-ink);-webkit-mask:var(--mk-i-cross) center/contain no-repeat;mask:var(--mk-i-cross) center/contain no-repeat}
+html[data-model="2"] .dx .do-wk{margin:0 0 12px;gap:8px;font-size:15px}
+html[data-model="2"] .dx .dx-src{padding:14px 0 0;gap:0;border-top:1px solid var(--s-line)}
+html[data-model="2"] .dx .dx-src>b{margin-bottom:4px;font-size:13.5px;color:var(--s-ink2)}
+html[data-model="2"] .dx .dx-src a{min-height:44px;justify-content:center;padding:6px 0;font-size:15px;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .dx .dx-src a span{font-size:13px;font-weight:400;color:var(--s-ink2)}
+html[data-model="2"] .dx .dx-src a:hover{color:var(--s-pri)}
+html[data-model="2"] .dx .dx-src a.do-sec{border-bottom:0;font-size:15px;color:var(--s-pri)}
+html[data-model="2"] .dx .dx-lab{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:84px;margin:0 0 20px;padding:12px 4px;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none;box-shadow:none}
+html[data-model="2"] .dx .dx-lab:hover{background:var(--s-pri-100)}
+html[data-model="2"] .dx .dx-lab b{font-size:17.5px}
+html[data-model="2"] .dx .dx-lab small{font-size:14.5px;color:var(--s-ink2)}
+html[data-model="2"] .dx .dx-lab>.ic{width:16px;height:16px;color:var(--s-ink3)}
+html[data-model="2"] .dx .fd-empty{margin-top:22px;border-radius:8px;box-shadow:none;border:1px solid var(--s-line);background:var(--s-paper)}
+@media (max-width:899px){
+  html[data-model="2"] .dx-top{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:10px}
+  html[data-model="2"] .dx-ph{max-width:232px;justify-self:start;margin-inline-start:10px}
+  html[data-model="2"] .dx-head h2{margin-bottom:8px}
+}
+@media (max-width:640px){
+  html[data-model="2"] .dx .dx-it summary{grid-template-columns:48px minmax(0,1fr)}
+  html[data-model="2"] .dx .dx-tabs button{padding:0 11px!important;font-size:16px!important}
+}

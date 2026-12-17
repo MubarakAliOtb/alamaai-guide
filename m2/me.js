@@ -11,15 +11,15 @@ function stats(){let taught=0,total=0,given=0,kids=0,steps=0;
   return {taught,total,given,kids,steps}}
 function html(){bgLoad();const S=stats(),f=gzIsF(),nm=BG.teacher||'';
   const st=(n,l,s)=>`<li><b>${bgN(n)}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</li>`;
-  const row=(href,ic,t,s)=>`<li><a class="me2-r" href="${href}"><span class="me2-ic">${tkIc(ic)}</span><span><b>${t}</b><small>${s}</small></span>${chev}</a></li>`;
+  const row=(href,ic,t,s)=>`<li><a class="me2-r" href="${href}"><span class="me2-ic">${mkI(ic,40)}</span><span><b>${t}</b><small>${s}</small></span>${chev}</a></li>`;
   return `<section class="me2" aria-labelledby="me2H"><h2 id="me2H" class="me2-vh">ملفي</h2>
    <div class="me2-h"><span class="me2-av" aria-hidden="true">${nm?esc(nm.replace(/^(أ\.|أ\/|الأستاذة?)\s*/,'').charAt(0)):'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'}</span>
     <div class="me2-f"><label><span>اسمي كما يظهر في الشهادات والكشوف</span><input data-mex="teacher" value="${esc(nm)}" maxlength="60" autocomplete="name" placeholder="أ. ..."></label>
      <label><span>مدرستي</span><input data-mex="school" value="${esc(BG.school||'')}" maxlength="80" autocomplete="organization" placeholder="اسم المدرسة"></label></div></div>
    <ul class="me2-st" aria-label="موجز عملي">${st(S.taught,'حصة أعطيتها',S.total?'من '+bgN(S.total)+' في الفصل':'')}${st(S.given,'تشجيع منحته','في سبعة أيام')}${st(S.kids,f?'طالبة في صفوفي':'طالب في صفوفي','')}${st(S.steps,'خطوة من أهدافي','')}</ul>
    <div class="me2-two"><div><h3>ما أحتاجه</h3><ul class="me2-rs">
-     ${row('#bag','ai-toolbox','حقيبة الصف',f?'طالباتي ورحلتهن ورصدهن':'طلابي ورحلتهم ورصدهم')}${row('#tk/planner','ai-calendar','دفتري','يومي وأسبوعي وشهري وفصلي')}${row('#bag/certs','ai-scroll','الشهادات','قوالب تُحرَّر وتُصدَّر')}
-     ${row('#tk/folio','ai-books','سجل إنجازي','صفحة لكل إنجاز، ويخرج ملف PDF')}${row('#tk/proof','ai-clipboard','ملف أدلة الأداء','أدلتك على البنود قبل زيارة الموجّه')}${row('#feedback','i-msg','أرسل ملاحظتك','اقتراح أو خطأ أو تجربة من صفك')}</ul></div>
+     ${row('#bag','backpack','حقيبة الصف',f?'طالباتي ورحلتهن ورصدهن':'طلابي ورحلتهم ورصدهم')}${row('#tk/planner','notebook','دفتري','يومي وأسبوعي وشهري وفصلي')}${row('#bag/certs','certificate','الشهادات','قوالب تُحرَّر وتُصدَّر')}
+     ${row('#tk/folio','award-shield','سجل إنجازي','صفحة لكل إنجاز، ويخرج ملف PDF')}${row('#tk/proof','folder','ملف أدلة الأداء','أدلتك على البنود قبل زيارة الموجّه')}${row('#feedback','letter','أرسل ملاحظتك','اقتراح أو خطأ أو تجربة من صفك')}</ul></div>
     <div><h3>إعداداتي</h3><div class="me2-set">
      <div class="me2-sr"><span><b>المخاطبة</b><small>تتغير بها صيغ الدليل كله</small></span><div class="me2-seg" role="group" aria-label="المخاطبة"><button type="button" data-mex="g" data-v="m" aria-pressed="${!f}">معلم</button><button type="button" data-mex="g" data-v="f" aria-pressed="${f}">معلمة</button></div></div>
      <div class="me2-sr"><span><b>نسختي الاحتياطية</b><small>${BG.backupAt?'آخر نسخة للحقيبة: '+esc(String(BG.backupAt).slice(0,10)):'الحقيبة والدفتر والأدوات في ملف واحد'}</small></span><a class="me2-b" href="#tk/backup">نزّل نسخة</a></div>

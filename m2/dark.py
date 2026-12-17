@@ -124,6 +124,9 @@ def walk(rules, base, out, media=None):
             decls = tinycss2.parse_declaration_list(r.content, skip_whitespace=True, skip_comments=True)
             ps = dsel(sel, base)
             if not ps: continue
+            # خلفية الصفحة ولون نصها من الرموز (--s-bg و--s-ink في m2.css): قاعدة body أو html المكتوبة بلون في أنماط الصفحة الأساسية
+            # (مثل body{background:#fff} في نمط ما قبل التحميل) لا يُولَّد لها مقابل، وإلا صارت الصفحة ليلًا بلون الورق لا السبورة
+            if base and all(x.strip() in ('html', 'body', ':root') for x in split_top(sel)): continue
             # لون نص مكتوب في style مع خلفية مكتوبة معه (درجات السلّم وأمثالها): صُمِّما معًا، فيبقيان كما في النهار
             if '[style*="color:' in sel: ps = ps.replace(PAPER_IN, PAPER_IN + ':not([style*="background"])')
             new = []
@@ -155,6 +158,9 @@ def walk(rules, base, out, media=None):
                 walk(tinycss2.parse_rule_list(r.content, skip_whitespace=True, skip_comments=True), base, out, media)
 
 src = (R / PAGE).read_text(encoding='utf-8'); src = re.sub(r'<!--m2:start-->.*?<!--m2:end-->', '', src, flags=re.S)
+# أنماط الصفحة وحدها: ما كُتب داخل <script> قالبُ مستند يُصدَّر (مثل صفحة دفتر المعلم المستقلة) لا أنماط هذه الصفحة.
+# كان html,body{background:#E9EEF8} في ذلك القالب يولّد خلفية ليلية للصفحة كلها (#343743) غير لون السبورة (--s-bg).
+src = re.sub(r'<script\b[^>]*>.*?</script>', '', src, flags=re.S)
 base_css = '\n'.join(re.findall(r'<style[^>]*>(.*?)</style>', src, re.S))
 light_css = (R / LIGHT).read_text(encoding='utf-8') if (R / LIGHT).exists() else LIGHT
 out = []
