@@ -12,8 +12,8 @@
     for (var i = 0; i < 3; i++) {
       var g = new THREE.Group();
       [-1.7, 1.7].forEach(function (x) { var p = B.part(B.gCyl(8), '#ECEAFB'); p.scale.set(0.16, 4.2, 0.16); p.position.set(x, 2.1, 0); g.add(p); });
-      var top = B.part(B.gBox(), '#6D28D9'); top.scale.set(3.9, 0.32, 0.36); top.position.y = 4.3; g.add(top);
-      var fill = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 4.1), new THREE.MeshBasicMaterial({ color: B.col('#A78BFA'), transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })); fill.position.y = 2.1; g.add(fill);
+      var top = B.part(B.gBox(), '#3B55FF'); top.scale.set(3.9, 0.32, 0.36); top.position.y = 4.3; g.add(top);
+      var fill = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 4.1), new THREE.MeshBasicMaterial({ color: B.col('#9DB0FF'), transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })); fill.position.y = 2.1; g.add(fill);
       g.userData.fill = fill; g.rotation.y = a; g.visible = false; W.root.add(g); gates.push(g);
       var el = document.createElement('div'); el.className = 'lab lab-gate'; el.hidden = true; $('#labels').appendChild(el); labs.push(el);
     }
@@ -40,7 +40,7 @@
     S.xs = xs;
     gates.forEach(function (g, i) {
       var on = i < n; g.visible = on; labs[i].hidden = !on; if (!on) return;
-      g.position.set(ux * r + vx * xs[i], W.H(ux * r + vx * xs[i], uz * r + vz * xs[i]), uz * r + vz * xs[i]); g.userData.fill.material.color.copy(B.col('#A78BFA')); g.userData.fill.material.opacity = 0.16;
+      g.position.set(ux * r + vx * xs[i], W.H(ux * r + vx * xs[i], uz * r + vz * xs[i]), uz * r + vz * xs[i]); g.userData.fill.material.color.copy(B.col('#9DB0FF')); g.userData.fill.material.opacity = 0.16;
       labs[i].className = 'lab lab-gate'; labs[i].textContent = q.o[i].t;
     });
     /* الخيارات في اللوحة بترتيب البوابات على الشاشة: الأول عن اليمين */
@@ -63,8 +63,8 @@
       var q = S.qs[S.k], hit = -1; S.xs.forEach(function (x, i) { if (Math.abs(s - x) < 1.9) hit = i; });
       var ok = hit >= 0 && q.o[hit].ok, P = store.player();
       var chips = MNR.$$('#raceQ .race-o span');
-      q.o.forEach(function (o, i) { if (o.ok) { labs[i].classList.add('ok'); if (chips[i]) chips[i].className = 'ok'; gates[i].userData.fill.material.color.copy(B.col('#34D399')); gates[i].userData.fill.material.opacity = 0.4; } });
-      if (ok) { S.ok++; MNR.snd('ok'); MNR.addXP(8); MNR.addPearls(2); UI.fly('+8 خبرة'); G.burst(p.x, p.y + 1.5, p.z, '#34D399', 16, 3, 4); S.busy = 0.5; }
+      q.o.forEach(function (o, i) { if (o.ok) { labs[i].classList.add('ok'); if (chips[i]) chips[i].className = 'ok'; gates[i].userData.fill.material.color.copy(B.col('#FFB627')); gates[i].userData.fill.material.opacity = 0.4; } });
+      if (ok) { S.ok++; MNR.snd('ok'); MNR.addXP(8); MNR.addPearls(2); UI.fly('+8 خبرة'); G.burst(p.x, p.y + 1.5, p.z, '#FFB627', 16, 3, 4); S.busy = 0.5; }
       else {
         if (hit >= 0) { labs[hit].classList.add('no'); if (chips[hit]) chips[hit].className = 'no'; } MNR.snd('no');
         var wy = $('#raceQ .race-why'), tx = (hit < 0 ? T('مررت بين البوابات. ', 'مررتِ بين البوابات. ') : '') + (q.why || '');

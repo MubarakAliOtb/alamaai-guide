@@ -10,7 +10,7 @@
   var F = '"Alm Sans Arabic", Tahoma, sans-serif';
 
   var GAMES = AR.GAMES = [
-    { id: 'stack', name: 'ابنِ المنارة', col: '#34D399', unit: 'طابقًا',
+    { id: 'stack', name: 'ابنِ المنارة', col: '#9DB0FF', unit: 'طابقًا',
       d: function () { return T('أسقط الطوابق فوق بعضها: ما يزيد عن الطابق الذي تحته يسقط، فكن دقيقًا.', 'أسقطي الطوابق فوق بعضها: ما يزيد عن الطابق الذي تحته يسقط، فكوني دقيقة.'); },
       how: function () { return T('اضغط الشاشة أو المسافة لإسقاط الطابق.', 'اضغطي الشاشة أو المسافة لإسقاط الطابق.'); },
       icon: '<path d="M8 21h8M9 21V10h6v11M10 10l2-5 2 5M9 14h6M9 18h6"/>' },
@@ -38,7 +38,7 @@
       var W0 = Math.min(210, S.VW * 0.58), base = S.VH - 78;
       return { blocks: [{ x: (S.VW - W0) / 2, w: W0, y: base }], m: null, cam: 0, debris: [], fx: [], combo: 0, fall: null, W0: W0, BH: 22, base: base, stars: dots(46, S.VW, S.VH, 77), t: 0, lit: 0 };
     },
-    col: function (i) { return i % 2 ? '#A78BFA' : '#F4F1FF'; },
+    col: function (i) { return i % 2 ? '#9DB0FF' : '#F3EFE6'; },
     spawn: function (S, st) {
       var top = st.blocks[st.blocks.length - 1], w = top.w, dir = st.blocks.length % 2 ? 1 : -1;
       st.m = { x: dir > 0 ? -w * 0.4 : S.VW - w * 0.6, w: w, y: top.y - st.BH, v: dir * Math.min(430, 150 + S.score * 7) };
@@ -72,8 +72,8 @@
     block: function (c, x, y, w, h, col, glow) {
       c.fillStyle = col; rr(c, x, y, w, h, 3); c.fill();
       c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(x + 2, y + 1, w - 4, 3);
-      c.fillStyle = 'rgba(14,13,31,.22)'; c.fillRect(x + w - 6, y + 3, 4, h - 5);
-      if (glow) { c.strokeStyle = 'rgba(52,211,153,.9)'; c.lineWidth = 2; rr(c, x - 1, y - 1, w + 2, h + 2, 4); c.stroke(); }
+      c.fillStyle = 'rgba(21,22,28,.22)'; c.fillRect(x + w - 6, y + 3, 4, h - 5);
+      if (glow) { c.strokeStyle = 'rgba(255,182,39,.9)'; c.lineWidth = 2; rr(c, x - 1, y - 1, w + 2, h + 2, 4); c.stroke(); }
     },
     draw: function (S, st, c) {
       var VW = S.VW, VH = S.VH, k = clamp(S.score / 26, 0, 1), cam = st.cam;
@@ -88,8 +88,8 @@
       }
       st.blocks.forEach(function (b, i) {
         var y = b.y + cam; if (y > VH || y < -40) return;
-        STACK.block(c, b.x, y, b.w, st.BH, i ? STACK.col(i) : '#ECEAFB', false);
-        if (i && i % 3 === 0 && b.w > 34) { c.fillStyle = 'rgba(30,27,75,.55)'; rr(c, b.x + b.w / 2 - 5, y + 6, 10, 10, 2); c.fill(); }
+        STACK.block(c, b.x, y, b.w, st.BH, i ? STACK.col(i) : '#F3EFE6', false);
+        if (i && i % 3 === 0 && b.w > 34) { c.fillStyle = 'rgba(21,22,28,.55)'; rr(c, b.x + b.w / 2 - 5, y + 6, 10, 10, 2); c.fill(); }
       });
       st.debris.forEach(function (d) { c.save(); c.translate(d.x + d.w / 2, d.y + cam + st.BH / 2); c.rotate(d.r); STACK.block(c, -d.w / 2, -st.BH / 2, d.w, st.BH, d.c); c.restore(); });
       if (st.m) STACK.block(c, st.m.x, st.m.y + cam, st.m.w, st.BH, STACK.col(st.blocks.length), true);
@@ -99,7 +99,7 @@
         c.globalAlpha = st.lit; var gl = c.createRadialGradient(lx, ly, 2, lx, ly, 90); gl.addColorStop(0, 'rgba(255,233,168,.95)'); gl.addColorStop(1, 'rgba(255,233,168,0)'); c.fillStyle = gl; c.fillRect(lx - 90, ly - 90, 180, 180);
         c.fillStyle = '#3A3762'; rr(c, lx - 9, ly - 4, 18, 16, 3); c.fill(); c.fillStyle = '#FFE9A8'; rr(c, lx - 6, ly - 1, 12, 10, 2); c.fill(); c.globalAlpha = 1;
       }
-      st.fx.forEach(function (f) { txt(c, f.s, f.x, f.y + cam - 14 - f.t * 30, 17, '#6EE7B7', 1 - f.t / 0.9); });
+      st.fx.forEach(function (f) { txt(c, f.s, f.x, f.y + cam - 14 - f.t * 30, 17, '#FFCB66', 1 - f.t / 0.9); });
     }
   };
 
@@ -157,9 +157,9 @@
       c.fillStyle = '#B08A57'; rr(c, bx - bw / 2 - 3, by - 4, bw + 6, 6, 3); c.fill();
       st.fx.forEach(function (f) { txt(c, f.s, f.x, f.y - f.t * 36, 16, f.c, 1 - f.t / 0.7); });
       /* شريط النفَس */
-      c.fillStyle = 'rgba(14,13,31,.55)'; rr(c, 14, 12, VW - 28, 22, 11); c.fill();
+      c.fillStyle = 'rgba(21,22,28,.55)'; rr(c, 14, 12, VW - 28, 22, 11); c.fill();
       c.fillStyle = st.air < 0.25 ? '#F28B82' : '#7DD3FC'; rr(c, 17, 15, (VW - 34) * st.air, 16, 8); c.fill();
-      txt(c, 'النفَس', VW / 2, 23.5, 12, '#0E0D1F');
+      txt(c, 'النفَس', VW / 2, 23.5, 12, '#15161C');
       if (st.flash > 0) { c.fillStyle = 'rgba(240,171,252,' + (st.flash * 0.5).toFixed(2) + ')'; c.fillRect(0, 0, VW, VH); }
     }
   };
@@ -210,7 +210,7 @@
         c.strokeStyle = '#4FA55A'; c.lineWidth = 2; c.beginPath(); c.moveTo(dx + cs * 0.05, dy - cs * 0.27); c.lineTo(dx + cs * 0.16, dy - cs * 0.36); c.stroke();
       }
       c.strokeStyle = '#5B3E2B'; c.lineWidth = 2; c.beginPath(); st.body.forEach(function (b, i) { if (i) c.lineTo(cx(b), cy(b)); else c.moveTo(cx(b), cy(b)); }); c.stroke();
-      var SAD = ['#34D399', '#A78BFA', '#FDBA74'];
+      var SAD = ['#F3EFE6', '#9DB0FF', '#FDBA74'];
       for (var i = st.body.length - 1; i >= 0; i--) {
         var b = st.body[i], x0 = cx(b), y0 = cy(b), ah = i ? st.body[i - 1] : null, dx = ah ? ah.x - b.x : st.dir.x, dy = ah ? ah.y - b.y : st.dir.y;
         c.save(); c.translate(x0, y0); c.rotate(Math.atan2(dy, dx));         // الجمل يتجه إلى من أمامه
