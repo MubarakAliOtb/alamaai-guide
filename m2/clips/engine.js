@@ -3,10 +3,10 @@
    (النيلي للنص والخط، والبنفسجي، والنعناعي)، وحركة دخول هادئة بلا ارتداد. تُرسم لحظةً لحظة بالدالة render(t)
    فتُصوَّر إطارًا إطارًا (30 إطارًا في الثانية، 8 ثوانٍ، 1200×900). المقطع يتلاشى في آخره
    ليعود إلى الخلفية الفارغة فيتكرر بلا قفزة. */
-const NS = 'http://www.w3.org/2000/svg', INK = '#1E1B4B', DUR = 8, FO = 7.35, SWK = .6, BOB = false;
+const NS = 'http://www.w3.org/2000/svg', INK = '#15161C', DUR = 8, FO = 7.35, SWK = .6, BOB = false;
 /* أسماء الألوان باقية كما تستعملها المشاهد، وقيمها صبغات من البنفسجي والنعناعي */
-const C = { blue: '#DDD6FE', mint: '#34D399', yel: '#A7F3D0', coral: '#C4B5FD', lav: '#A78BFA', sky: '#D1FAE5', pink: '#EDE9FE',
-  cream: '#FFFFFF', white: '#FFFFFF', bink: '#6D28D9', soft: '#ECFDF5', water: '#F5F3FF', mute: '#5B5880' };
+const C = { blue: '#CCCFEF', mint: '#FFB627', yel: '#F7E4BC', coral: '#B4BBF2', lav: '#9DB0FF', sky: '#F6EBD3', pink: '#E4E4ED',
+  cream: '#FFFFFF', white: '#FFFFFF', bink: '#1E33D8', soft: '#F6EEDF', water: '#ECEAEC', mute: '#565A6B' };
 const S = document.getElementById('S');
 let R = S, ITEMS = [], HOOKS = [];
 
@@ -106,7 +106,7 @@ function deco() {}
 function caption(parts, at, o) {
   o = o || {}; const size = o.size || 38, y = o.y || 818; if (typeof parts === 'string') parts = [[parts, INK]];
   const full = parts.map(p => p[0]).join(''), w = tw(full, size, 700) + size * 1.6, h = size * 1.9;
-  const g = G(); el('rect', { x: 600 - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: o.fill || '#F5F3FF' }, g);
+  const g = G(); el('rect', { x: 600 - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2, fill: o.fill || '#ECEAEC' }, g);
   const t = el('text', { x: 600, y: y + size * .06, 'font-size': size, 'text-anchor': 'middle', 'font-weight': 700, fill: INK }, g);
   parts.forEach(([s, f]) => { const sp = el('tspan', { fill: f || INK }, t); sp.textContent = s; });
   add(g, at, .6, 'up'); return g;

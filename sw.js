@@ -13,9 +13,9 @@ const SW_VER = '117';
 const CACHE = 'alm-v1';
 const ROOT = new URL('./', self.location).pathname;
 const CDN = ['https://cdnjs.cloudflare.com', 'https://cdn.jsdelivr.net'];
-const CORE = ['./', 'offline.json', 'manifest.webmanifest', 'm2/fav-32.png', 'm2/fav-192.png', 'm2/touch-180.png', 'm2/app-192.png', 'm2/app-512.png',
+const CORE = ['./', 'offline.json', 'manifest.webmanifest', 'm2/mk-fav-32.png', 'm2/mk-fav-192.png', 'm2/mk-touch-180.png', 'm2/mk-app-192.png', 'm2/mk-app-512.png',
   'fonts/AlmSansArabic-Regular.woff2', 'fonts/AlmSansArabic-Bold.woff2', 'fonts/hafs.woff2', 'fonts/amiri-sym.woff2',
-  'm2/logo.svg', 'fonts/m2d-alm-400.woff2', 'fonts/m2d-alm-700.woff2', 'remote/boot.js'];
+  'm2/mk-logo.svg', 'fonts/m2d-alm-400.woff2', 'fonts/m2d-alm-700.woff2', 'remote/boot.js'];
 const FRESH = /^(?:ls\/s\d\.json|data\/search\.json|data\/parts\/\d+\.html|offline\.json|remote\/(?!boot\.js$)[\w.-]+)$/;
 const SKIP = /^(?:vsc\/kits\/|ls\/f\d\/|sw\.js$)/;
 const WAIT = 3000;

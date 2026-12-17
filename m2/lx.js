@@ -156,7 +156,7 @@ const RUB=()=>'<div class="lb-rub">'+D.rubric.map((d,i)=>'<fieldset><legend>'+es
 const COL=['var(--navy-900)','var(--blue-500)','var(--blue-800)','var(--navy-600)'];
 function bar(cur){
   const k=mk();
-  return S.segs.map((s,i)=>(+s[k]||0)?'<span'+(cur===i?' class="cur"':'')+' style="flex:'+s[k]+' 1 0;background:'+(i===S.peak?'var(--orange-500)':COL[i%COL.length])+';color:'+(i===S.peak?'rgb(30,27,75)':'#fff')+'" title="'+esc(s.n)+'">'+ar(s[k])+'</span>':'').join('');
+  return S.segs.map((s,i)=>(+s[k]||0)?'<span'+(cur===i?' class="cur"':'')+' style="flex:'+s[k]+' 1 0;background:'+(i===S.peak?'var(--orange-500)':COL[i%COL.length])+';color:'+(i===S.peak?'rgb(21,22,28)':'#fff')+'" title="'+esc(s.n)+'">'+ar(s[k])+'</span>':'').join('');
 }
 function msg(t){const m=$('#lbMsg',root);if(m){m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>{m.textContent=''},6000)}}
 

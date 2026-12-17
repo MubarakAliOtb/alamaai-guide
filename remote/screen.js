@@ -194,7 +194,7 @@ function qrSvg(url) {
   const q = qrcode(0, 'M'); q.addData(url); q.make();
   const n = q.getModuleCount(), z = 4, W = n + z * 2; let d = '';
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + z) + ' ' + (r + z) + 'h1v1h-1z';
-  return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="رمز ربط الجوال بالعرض" shape-rendering="crispEdges"><rect width="${W}" height="${W}" fill="#FFFFFF"/><path d="${d}" fill="#1E1B4B"/></svg>`;
+  return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="رمز ربط الجوال بالعرض" shape-rendering="crispEdges"><rect width="${W}" height="${W}" fill="#FFFFFF"/><path d="${d}" fill="#15161C"/></svg>`;
 }
 function netText() {
   if (!S) return '';
@@ -227,34 +227,34 @@ const X_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke
 function css() {
   if (document.getElementById('rcCss')) return;
   const s = document.createElement('style'); s.id = 'rcCss';
-  s.textContent = `#lsOv .rc-pan{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(20,18,58,.5);direction:rtl;font-family:"Alm Sans Arabic",Tahoma,sans-serif;color:#1E1B4B}
-#lsOv .rc-pan .rc-card{background:#FFFFFF;color:#1E1B4B;border:1px solid #E7E5F2;border-radius:22px;box-shadow:0 30px 70px rgba(20,18,58,.3);width:min(820px,100%);max-height:calc(100vh - 32px);overflow:auto;text-align:start}
+  s.textContent = `#lsOv .rc-pan{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(14,15,20,.5);direction:rtl;font-family:"Alm Sans Arabic",Tahoma,sans-serif;color:#15161C}
+#lsOv .rc-pan .rc-card{background:#FFFFFF;color:#15161C;border:1px solid #D9D5CC;border-radius:22px;box-shadow:0 30px 70px rgba(14,15,20,.3);width:min(820px,100%);max-height:calc(100vh - 32px);overflow:auto;text-align:start}
 #lsOv .rc-pan .rc-card.rc-sm{width:min(520px,100%)}
-#lsOv .rc-pan header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;border-bottom:1px solid #E7E5F2}
-#lsOv .rc-pan header b{font-size:clamp(20px,1.6vw,26px);font-weight:700;color:#1E1B4B}
-#lsOv .rc-pan .rc-x{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #D4D1E6;background:#FFFFFF;color:#1E1B4B;cursor:pointer;padding:0}
-#lsOv .rc-pan .rc-x:hover{background:#F5F3FF}
+#lsOv .rc-pan header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;border-bottom:1px solid #D9D5CC}
+#lsOv .rc-pan header b{font-size:clamp(20px,1.6vw,26px);font-weight:700;color:#15161C}
+#lsOv .rc-pan .rc-x{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #C4C0B6;background:#FFFFFF;color:#15161C;cursor:pointer;padding:0}
+#lsOv .rc-pan .rc-x:hover{background:#ECEAEC}
 #lsOv .rc-pan .rc-in{display:flex;gap:28px;align-items:center;padding:24px}
-#lsOv .rc-pan .rc-qr{flex:none;width:min(340px,42vw,52vh);padding:10px;border:1px solid #E7E5F2;border-radius:18px;background:#FFFFFF}
+#lsOv .rc-pan .rc-qr{flex:none;width:min(340px,42vw,52vh);padding:10px;border:1px solid #D9D5CC;border-radius:18px;background:#FFFFFF}
 #lsOv .rc-pan .rc-qr svg{display:block;width:100%;height:auto}
 #lsOv .rc-pan .rc-side{flex:1;min-width:0}
 #lsOv .rc-pan .rc-steps{list-style:none;margin:0 0 18px;padding:0;counter-reset:rc;display:grid;gap:12px}
-#lsOv .rc-pan .rc-steps li{counter-increment:rc;display:flex;gap:12px;align-items:flex-start;font-size:clamp(17px,1.25vw,21px);line-height:1.7;color:#1E1B4B}
-#lsOv .rc-pan .rc-steps li::before{content:counter(rc);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#EDE9FE;color:#5B21B6;font-weight:700;font-size:16px;margin-top:2px}
-#lsOv .rc-pan .rc-st{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:clamp(16px,1.15vw,19px);font-weight:700;color:#1E1B4B}
+#lsOv .rc-pan .rc-steps li{counter-increment:rc;display:flex;gap:12px;align-items:flex-start;font-size:clamp(17px,1.25vw,21px);line-height:1.7;color:#15161C}
+#lsOv .rc-pan .rc-steps li::before{content:counter(rc);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#E4E4ED;color:#1729B0;font-weight:700;font-size:16px;margin-top:2px}
+#lsOv .rc-pan .rc-st{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:clamp(16px,1.15vw,19px);font-weight:700;color:#15161C}
 #lsOv .rc-pan .rc-st i{flex:none;width:12px;height:12px;border-radius:50%;background:#F59E0B}
 #lsOv .rc-pan .rc-st[data-k="wait"] i{animation:rcPulse 1.4s ease-in-out infinite}
-#lsOv .rc-pan .rc-st[data-k="on"] i{background:#10B981}
-#lsOv .rc-pan .rc-note,#lsOv .rc-pan .rc-dev{margin:0;font-size:15px;line-height:1.7;color:#5B5880}
+#lsOv .rc-pan .rc-st[data-k="on"] i{background:#FFB627}
+#lsOv .rc-pan .rc-note,#lsOv .rc-pan .rc-dev{margin:0;font-size:15px;line-height:1.7;color:#565A6B}
 #lsOv .rc-pan .rc-on{padding:22px 24px}
 #lsOv .rc-pan .rc-dev{margin-bottom:16px}
 #lsOv .rc-pan .rc-acts{display:flex;flex-wrap:wrap;gap:10px}
-#lsOv .rc-pan .rc-b{font:inherit;font-size:16px;font-weight:700;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #D4D1E6;background:#FFFFFF;color:#1E1B4B;cursor:pointer}
-#lsOv .rc-pan .rc-b:hover{background:#F5F3FF}
-#lsOv .rc-pan .rc-b.rc-pri{background:#6D28D9;border-color:#6D28D9;color:#FFFFFF}
-#lsOv .rc-pan .rc-b.rc-pri:hover{background:#5B21B6}
+#lsOv .rc-pan .rc-b{font:inherit;font-size:16px;font-weight:700;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #C4C0B6;background:#FFFFFF;color:#15161C;cursor:pointer}
+#lsOv .rc-pan .rc-b:hover{background:#ECEAEC}
+#lsOv .rc-pan .rc-b.rc-pri{background:#1E33D8;border-color:#1E33D8;color:#FFFFFF}
+#lsOv .rc-pan .rc-b.rc-pri:hover{background:#1729B0}
 #lsOv .rc-pan .rc-b.rc-warn{color:#B42318;border-color:#F3C5C0}
-#lsOv .rc-pan :is(button):focus-visible{outline:3px solid #6D28D9;outline-offset:2px}
+#lsOv .rc-pan :is(button):focus-visible{outline:3px solid #1E33D8;outline-offset:2px}
 @media (max-width:640px),(max-aspect-ratio:3/4){#lsOv .rc-pan .rc-in{flex-direction:column;align-items:stretch}#lsOv .rc-pan .rc-qr{width:min(300px,100%);margin:0 auto}}
 @media (prefers-reduced-motion:reduce){#lsOv .rc-pan .rc-st i{animation:none!important}}`;
   document.head.appendChild(s);

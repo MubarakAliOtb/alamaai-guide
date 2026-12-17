@@ -15,7 +15,7 @@
     setMeta();
   }
   function setMeta() {
-    var c = R.getAttribute('data-theme') === 'dark' ? '#17162E' : '#FFFFFF', ms = document.querySelectorAll('meta[name="theme-color"]');
+    var c = R.getAttribute('data-theme') === 'dark' ? '#2D303B' : '#FFFFFF', ms = document.querySelectorAll('meta[name="theme-color"]');
     for (var i = 0; i < ms.length; i++) ms[i].setAttribute('content', c);
   }
   function apply(m, user) {
@@ -54,9 +54,9 @@
     hello.insertAdjacentElement('afterend', nav);
   }
   function mostOff() { var ns = document.querySelectorAll('.m2-most'); for (var i = 0; i < ns.length; i++) ns[i].parentNode.removeChild(ns[i]); }
-  var M2MAP = {'#0D1B3D':'#1E1B4B','#0A1530':'#1E1B4B','#16264D':'#1E1B4B','#1E3A8A':'#1E1B4B','#334A7A':'#5B5880','#4A5878':'#5B5880','#4D5B7C':'#5B5880',
-    '#2563EB':'#6D28D9','#1D4ED8':'#5B21B6','#14B8A6':'#34D399','#0B7C70':'#047857','#5EEAD4':'#6EE7B7','#5FD3C5':'#6EE7B7',
-    '#FF7A1A':'#34D399','#FFB37A':'#A7F3D0','#FFB26B':'#A7F3D0','#B54E00':'#047857','#EEF4FF':'#F7F6FB','#DCE7FF':'#EDE9FE','#D5E0F5':'#E7E5F2','#D5E0F2':'#E7E5F2','#B9C9E8':'#D4D1E6','#8DB0F7':'#A78BFA'};
+  var M2MAP = {'#0D1B3D':'#15161C','#0A1530':'#15161C','#16264D':'#15161C','#1E3A8A':'#15161C','#334A7A':'#565A6B','#4A5878':'#565A6B','#4D5B7C':'#565A6B',
+    '#2563EB':'#1E33D8','#1D4ED8':'#1729B0','#14B8A6':'#FFB627','#0B7C70':'#1E33D8','#5EEAD4':'#FFCB66','#5FD3C5':'#FFCB66',
+    '#FF7A1A':'#FFB627','#FFB37A':'#F7E4BC','#FFB26B':'#F7E4BC','#B54E00':'#1E33D8','#EEF4FF':'#EEEAE0','#DCE7FF':'#E4E4ED','#D5E0F5':'#D9D5CC','#D5E0F2':'#D9D5CC','#B9C9E8':'#C4C0B6','#8DB0F7':'#9DB0FF'};
   window.m2c = function (h) { if (R.getAttribute('data-model') !== '2') return h; return M2MAP[String(h).toUpperCase()] || h; };
   /* الأرقام الإنجليزية: خطوط صغيرة تُضاف في آخر الصفحة بنطاق الأرقام المشرقية وحده، فتُرسم الأرقام كلها 0-9.
      خط المصحف (Hafs) خارجها، فتبقى أرقام الآيات كما في المصحف. */

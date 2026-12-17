@@ -8,9 +8,9 @@
 <title>متعة صفية · دليل المعلم الألمعي</title>
 <meta name="description" content="ألعاب جماعية وذهنية وألغاز وأفكار لمتعة الحصة ونماذج للطباعة، ضمن دليل المعلم الألمعي. إعداد وتطوير: أ. عمر خالد العتيبي.">
 <meta name="author" content="أ. عمر خالد العتيبي">
-<link rel="icon" type="image/svg+xml" href="../m2/logo.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../m2/fav-32.png">
-<link rel="apple-touch-icon" href="../m2/touch-180.png">
+<link rel="icon" type="image/svg+xml" href="../m2/mk-logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../m2/mk-fav-32.png">
+<link rel="apple-touch-icon" href="../m2/mk-touch-180.png">
 <script>try{var t=JSON.parse(localStorage.getItem('dms:theme')||'null');document.documentElement.setAttribute('data-theme',t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <!--
   «متعة صفية»: ألعاب جماعية وذهنية وألغاز وأفكار لمتعة الحصة ونماذج للطباعة.
@@ -24,11 +24,11 @@
 @font-face{font-family:"Alm Sans Arabic";src:url("../fonts/m2d-alm-700.woff2") format("woff2");font-weight:700;unicode-range:U+0660-066C,U+06F0-06F9;font-display:block}
 
 /* Layout: white paper with sunny yellow accents (dark: charcoal with yellow). Sticky top bar, page hero with drawn doodles, filterable card grids. */
-/* نظام تصميم «دليل المعلم الألمعي»: أبيض وخطوط رفيعة بلا ظلال، وخط Alm Sans Arabic، والنيلي للنص والبنفسجي للإجراء والنعناعي لإبراز واحد */
+/* هوية «سبورة ودفتر وقلم»: ورق الدفتر وخطوط رفيعة بلا ظلال، وخط Alm Sans Arabic، والحبر للنص وأزرق القلم للإجراء والكهرماني لإبراز واحد */
 :root{
-  --bg:#FFFFFF; --paper:#FFFFFF; --ink:#1E1B4B; --muted:#5B5880; --ink3:#6E6B8F; --line:#E7E5F2; --line2:#D4D1E6; --soft:#F7F6FB;
-  --pri:#6D28D9; --pri-h:#5B21B6; --pri-t:#6D28D9; --pri-50:#F5F3FF; --pri-100:#EDE9FE; --pri-200:#DDD6FE; --on-pri:#FFFFFF;
-  --acc:#34D399; --acc-50:#ECFDF5; --acc-ink:#047857;
+  --bg:#F5F2EB; --paper:#FFFDF8; --ink:#15161C; --muted:#565A6B; --ink3:#5F6373; --line:#D9D5CC; --line2:#C4C0B6; --soft:#EEEAE0;
+  --pri:#1E33D8; --pri-h:#15161C; --pri-t:#1E33D8; --pri-50:#ECEAEC; --pri-100:#E4E4ED; --pri-200:#CCCFEF; --on-pri:#FFFFFF;
+  --acc:#FFB627; --acc-50:#F6EEDF; --acc-ink:#1E33D8;
   --c1:var(--pri-t); --c2:var(--pri-t); --c3:var(--acc-ink); --c4:var(--pri-t); --c5:var(--pri-t);
   --t1:var(--pri-50); --t2:var(--pri-50); --t3:var(--acc-50); --t4:var(--pri-50); --t5:var(--pri-50);
   --on-accent:#FFFFFF; --grid:transparent; --chalk:var(--ink); --shadow:none;
@@ -36,9 +36,9 @@
   color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --bg:#0E0D1F; --paper:#17162E; --ink:#ECEAFB; --muted:#B4B0D6; --ink3:#9894C0; --line:#2A2848; --line2:#3A3762; --soft:#121128;
-  --pri:#7C3AED; --pri-h:#6D28D9; --pri-t:#A78BFA; --pri-50:#1E1A3F; --pri-100:#2A2357; --pri-200:#3B3176;
-  --acc-50:#0F2A23; --acc-ink:#6EE7B7;
+  --bg:#24262F; --paper:#2D303B; --ink:#F3EFE6; --muted:#B9BCC9; --ink3:#A4A7B5; --line:#3F414A; --line2:#5A5C66; --soft:#1E2028;
+  --pri:#3B55FF; --pri-h:#1E33D8; --pri-t:#9DB0FF; --pri-50:#2E3140; --pri-100:#35394C; --pri-200:#414761;
+  --acc-50:#3A342E; --acc-ink:#FFCB66;
   color-scheme:dark;
 }
 
@@ -321,33 +321,33 @@ p{margin:0}
 .pr-item b{display:block;font-size:14.5px}
 .pr-item span{font-size:12.5px;color:var(--muted)}
 .sheets{display:flex;flex-direction:column;gap:18px;align-items:center;overflow-x:auto;padding-bottom:6px}
-.sheet{width:794px;min-height:1123px;background:#fff;color:#1E1B4B;padding:44px 48px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5);border-radius:6px;position:relative;font-family:var(--font-b);flex-shrink:0;display:flex;flex-direction:column}
+.sheet{width:794px;min-height:1123px;background:#fff;color:#15161C;padding:44px 48px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5);border-radius:6px;position:relative;font-family:var(--font-b);flex-shrink:0;display:flex;flex-direction:column}
 .sheet-scale{width:100%;overflow-x:auto;display:flex;justify-content:center}
-.sheet h2{font-family:var(--font-d);font-size:30px;text-align:center;color:#1E1B4B}
-.sheet .sh-sub{text-align:center;color:#5B5880;font-size:14px;margin-top:4px}
-.sheet .sh-head{display:flex;justify-content:space-between;gap:16px;font-size:14px;margin:14px 0 18px;color:#1E1B4B}
+.sheet h2{font-family:var(--font-d);font-size:30px;text-align:center;color:#15161C}
+.sheet .sh-sub{text-align:center;color:#565A6B;font-size:14px;margin-top:4px}
+.sheet .sh-head{display:flex;justify-content:space-between;gap:16px;font-size:14px;margin:14px 0 18px;color:#15161C}
 .sheet .sh-head span{flex:1;border-bottom:1.5px dotted #99a;padding-bottom:4px}
-.sheet .foot{margin-top:auto;padding-top:14px;font-size:11px;color:#6E6B8F;display:flex;justify-content:space-between}
+.sheet .foot{margin-top:auto;padding-top:14px;font-size:11px;color:#5F6373;display:flex;justify-content:space-between}
 .sheet table{border-collapse:collapse;width:100%}
-.sheet td,.sheet th{border:2px solid #1E1B4B;text-align:center;vertical-align:middle}
+.sheet td,.sheet th{border:2px solid #15161C;text-align:center;vertical-align:middle}
 .bingo td{height:118px;padding:8px;font-size:14.5px;font-weight:600;width:20%}
-.bingo td.free{background:#F5F3FF;font-family:var(--font-d);font-size:20px}
-.bingo td small{display:block;margin-top:18px;border-top:1px dotted #99a;color:#6E6B8F;font-size:10px;font-weight:400}
+.bingo td.free{background:#ECEAEC;font-family:var(--font-d);font-size:20px}
+.bingo td small{display:block;margin-top:18px;border-top:1px dotted #99a;color:#5F6373;font-size:10px;font-weight:400}
 .ws td{width:auto;height:46px;font-family:var(--font-d);font-size:24px;border:1.5px solid #c7cede}
 .ws-words{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:17px;font-weight:700;justify-content:center}
-.ws-words span::before{content:"☐ ";color:#6D28D9}
+.ws-words span::before{content:"☐ ";color:#1E33D8}
 .cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px dashed #9aa}
 .cards-grid>div{border:1.5px dashed #9aa;min-height:228px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;position:relative}
 .cards-grid .ct{font-family:var(--font-d);font-size:24px}
-.cards-grid .cs{font-size:13px;color:#5B5880}
+.cards-grid .cs{font-size:13px;color:#565A6B}
 .cards-grid .cf{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .cards-grid .cf span{border:1.5px solid #B42318;color:#B42318;border-radius:99px;padding:1px 8px;font-size:13px;font-weight:700}
-.cards-grid .ans-flip{position:absolute;bottom:8px;inset-inline:10px;font-size:11px;color:#6E6B8F;transform:rotate(180deg)}
-.cards-grid .cn{position:absolute;top:8px;inset-inline-start:12px;font-size:11px;color:#6E6B8F}
-.cat-tbl th{background:#F5F3FF;font-family:var(--font-d);font-size:17px;padding:8px}
+.cards-grid .ans-flip{position:absolute;bottom:8px;inset-inline:10px;font-size:11px;color:#5F6373;transform:rotate(180deg)}
+.cards-grid .cn{position:absolute;top:8px;inset-inline-start:12px;font-size:11px;color:#5F6373}
+.cat-tbl th{background:#ECEAEC;font-family:var(--font-d);font-size:17px;padding:8px}
 .cat-tbl td{height:58px}
 .xo td{height:230px;width:33.3%;font-size:17px;font-weight:600;padding:14px}
-.score-tbl th{background:#F5F3FF;font-family:var(--font-d);font-size:17px;padding:8px}
+.score-tbl th{background:#ECEAEC;font-family:var(--font-d);font-size:17px;padding:8px}
 .score-tbl td{height:46px}
 .ticket{border:2px dashed #9aa;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .ticket h4{font-family:var(--font-d);font-size:18px}
@@ -357,7 +357,7 @@ p{margin:0}
 #print-root{display:none}
 @media print{
   @page{size:A4;margin:0}
-  html.print-mode body{background:#fff !important;background-image:none !important}
+  html.print-mode body{background:var(--bg) !important;background-image:none !important}
   html.print-mode body>*:not(#print-root){display:none !important}
   html.print-mode #print-root{display:block !important}
   #print-root .sheet{box-shadow:none;border-radius:0;margin:0;page-break-after:always;break-after:page;width:210mm;min-height:297mm;padding:12mm 13mm}
@@ -527,7 +527,7 @@ select.pill{appearance:auto;padding-inline:12px}
 .opt{border:1.5px solid var(--line2)}
 .opt:hover{border-color:var(--pri-t)}
 .dl-item{background:var(--soft)}
-.dl-item.done .ck{background:#10B981;border-color:#10B981;color:#FFFFFF}
+.dl-item.done .ck{background:#FFB627;border-color:#FFB627;color:#FFFFFF}
 .bar{background:var(--soft)}
 .overlay{background:color-mix(in srgb,var(--ink) 40%,transparent)}
 .modal{border-radius:20px}
@@ -535,7 +535,7 @@ select.pill{appearance:auto;padding-inline:12px}
 footer{border-top:1px solid var(--line);margin-top:24px}
 footer b{font-size:16px;color:var(--ink)}
 footer img{border-radius:9px}
-@supports not (color-mix(in srgb,red,blue)){.top{background:var(--paper)}.overlay{background:rgba(20,18,58,.45)}}
+@supports not (color-mix(in srgb,red,blue)){.top{background:var(--paper)}.overlay{background:rgba(14,15,20,.45)}}
 
 </style>
 </head>
@@ -1203,13 +1203,13 @@ const BRAIN_GAMES = [
     let times=[], state="wait", t0=0, to=null; api.on(()=>clearTimeout(to));
     api.el.innerHTML = `<div class="react-box" id="rb"></div><div class="ginfo" id="rl"></div>`;
     const box=api.el.querySelector("#rb"), lab=api.el.querySelector("#rl");
-    function arm(){ state="wait"; box.style.background="#6D28D9"; box.style.color="#fff"; box.textContent="انتظر اللون الأخضر..."; to=setTimeout(()=>{state="go";box.style.background="#047857";box.textContent="الآن!";t0=performance.now();}, rint(1200,3500)); }
+    function arm(){ state="wait"; box.style.background="#1E33D8"; box.style.color="#fff"; box.textContent="انتظر اللون الأخضر..."; to=setTimeout(()=>{state="go";box.style.background="#1E33D8";box.textContent="الآن!";t0=performance.now();}, rint(1200,3500)); }
     function hit(){
       if (state==="wait"){ clearTimeout(to); box.style.background="#B42318"; box.style.color="#fff"; box.textContent="مبكر جداً! اضغط للمحاولة مجدداً"; state="early"; return; }
       if (state==="early"){ arm(); return; }
       if (state==="go"){ const ms=Math.round(performance.now()-t0); times.push(ms); beep(880,.05); lab.textContent=`المحاولات: ${times.map(AD).join("، ")}`; api.setStat(`${AD(times.length)} / ٥`);
         if (times.length===5){ state="done"; const avg=Math.round(times.reduce((a,b)=>a+b)/5); api.end(avg, "المتوسط الشائع بين ٢٥٠ و٣٠٠ ملي ثانية"); }
-        else { state="pause"; box.style.background="#6D28D9"; box.textContent=`${AD(ms)} م.ث — اضغط للتالية`; } return; }
+        else { state="pause"; box.style.background="#1E33D8"; box.textContent=`${AD(ms)} م.ث — اضغط للتالية`; } return; }
       if (state==="pause") arm();
     }
     box.onclick=hit; const kh=e=>{ if(e.code==="Space"){e.preventDefault();hit();} }; document.addEventListener("keydown",kh); api.on(()=>document.removeEventListener("keydown",kh));
@@ -1394,12 +1394,12 @@ const PRINTABLES = [
  {id:"taboo", name:"بطاقات الكلمة المحظورة", hint:"تابو بالكلمات المحظورة", icon:"cards", c:1,
   form:`<div class="field"><label for="tb-l">البطاقات: الكلمة | 4 كلمات محظورة (سطر لكل بطاقة)</label><textarea id="tb-l" rows="12">${DECK_TABOO.map(r=>r.join(" | ")).join("\n")}</textarea></div>`,
   render(){ const L=lines($v("tb-l")).map(x=>x.split("|").map(y=>y.trim()));
-    return chunk(L,8).map(g=>`<div class="sheet"><div class="cards-grid">${g.map(r=>`<div><div class="cs">اشرح دون أن تقول:</div><div class="ct" style="font-size:32px;color:#6D28D9">${esc(r[0])}</div><div class="cf">${r.slice(1).map(w=>`<span>${esc(w)}</span>`).join("")}</div></div>`).join("")}</div>${foot("الكلمة المحظورة")}</div>`).join(""); }},
+    return chunk(L,8).map(g=>`<div class="sheet"><div class="cards-grid">${g.map(r=>`<div><div class="cs">اشرح دون أن تقول:</div><div class="ct" style="font-size:32px;color:#1E33D8">${esc(r[0])}</div><div class="cf">${r.slice(1).map(w=>`<span>${esc(w)}</span>`).join("")}</div></div>`).join("")}</div>${foot("الكلمة المحظورة")}</div>`).join(""); }},
  {id:"ihave", name:"أنا لدي... من لديه؟", hint:"سلسلة بطاقات للفصل كله", icon:"chat", c:3,
   form:`<div class="field"><label for="ih-l">أزواج: السؤال | الإجابة (سطر لكل زوج، 8 على الأقل)</label><textarea id="ih-l" rows="12">٣ × ٤ | ١٢\n٥ × ٦ | ٣٠\n٧ × ٨ | ٥٦\n٩ × ٩ | ٨١\n٦ × ٧ | ٤٢\n٨ × ٤ | ٣٢\n٩ × ٣ | ٢٧\n٧ × ٧ | ٤٩\n٦ × ٦ | ٣٦\n٨ × ٩ | ٧٢\n٤ × ٥ | ٢٠\n١٢ × ٢ | ٢٤</textarea></div>`,
   render(){ const P=lines($v("ih-l")).map(x=>x.split("|").map(y=>y.trim())).filter(p=>p.length>=2); if(P.length<3) return `<div class="sheet"><h2>أضف 3 أزواج على الأقل</h2></div>`;
     const cards=P.map((p,i)=>({have:p[1], who:P[(i+1)%P.length][0], start:i===P.length-1}));
-    return chunk(shuffle(cards),8).map(g=>`<div class="sheet"><div class="cards-grid">${g.map(c=>`<div>${c.start?`<span class="cn" style="color:#6D28D9;font-weight:700">ابدأ من هنا ★</span>`:""}<div class="cs">أنا لديّ</div><div class="ct" style="font-size:34px">${esc(c.have)}</div><div style="border-top:1.5px dotted #99a;width:80%;margin:6px 0"></div><div class="cs">من لديه</div><div class="ct" style="font-size:24px;color:#6D28D9">${esc(c.who)}؟</div></div>`).join("")}</div>${foot("وزّع البطاقات، ويبدأ صاحب النجمة بقراءة سؤاله")}</div>`).join(""); }},
+    return chunk(shuffle(cards),8).map(g=>`<div class="sheet"><div class="cards-grid">${g.map(c=>`<div>${c.start?`<span class="cn" style="color:#1E33D8;font-weight:700">ابدأ من هنا ★</span>`:""}<div class="cs">أنا لديّ</div><div class="ct" style="font-size:34px">${esc(c.have)}</div><div style="border-top:1.5px dotted #99a;width:80%;margin:6px 0"></div><div class="cs">من لديه</div><div class="ct" style="font-size:24px;color:#1E33D8">${esc(c.who)}؟</div></div>`).join("")}</div>${foot("وزّع البطاقات، ويبدأ صاحب النجمة بقراءة سؤاله")}</div>`).join(""); }},
  {id:"xo", name:"إكس-أو بالأسئلة", hint:"شبكة 3×3 للمراجعة", icon:"target", c:4,
   form:`<div class="field"><label for="xo-t">العنوان</label><input id="xo-t" value="إكس-أو المراجعة"></div><div class="field"><label for="xo-l">تسعة أسئلة (سطر لكل سؤال)</label><textarea id="xo-l" rows="10">ما وحدة قياس القوة؟\nاذكر حالتين للمادة\nما العضو المسؤول عن ضخ الدم؟\nما الكوكب الأحمر؟\nما ناتج ٧ × ٨؟\nاذكر مصدراً للطاقة المتجددة\nما عكس كلمة "سريع"؟\nكم عدد أضلاع المسدس؟\nما عاصمة المملكة؟</textarea></div>`,
   render(){ const t=$v("xo-t"); const L=lines($v("xo-l")).slice(0,9); while(L.length<9) L.push("");
@@ -1407,7 +1407,7 @@ const PRINTABLES = [
  {id:"scoreboard", name:"لوحة نقاط الفرق", hint:"جدول لتسجيل الجولات", icon:"trophy", c:2,
   form:`<div class="field"><label for="sb-l">أسماء الفرق (سطر لكل فريق)</label><textarea id="sb-l" rows="5">فريق الصقور\nفريق النجوم\nفريق العباقرة\nفريق المستكشفين</textarea></div><div class="field"><label for="sb-r">عدد الجولات</label><input id="sb-r" type="number" min="3" max="12" value="8"></div>`,
   render(){ const T=lines($v("sb-l")), R=+$v("sb-r")||6;
-    return `<div class="sheet"><h2>لوحة نقاط المسابقة</h2><div class="sh-sub">سجّل نقاط كل جولة، واجمعها في النهاية</div><div class="sh-head"><span>المسابقة:</span><span>التاريخ:</span></div><table class="score-tbl"><tr><th>الفريق</th>${[...Array(R)].map((_,i)=>`<th>ج${i+1}</th>`).join("")}<th>المجموع</th></tr>${T.map(t=>`<tr><td style="font-weight:700;width:170px;height:70px">${esc(t)}</td>${[...Array(R)].map(()=>"<td></td>").join("")}<td style="background:#F5F3FF"></td></tr>`).join("")}</table><div style="margin-top:30px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">${["🥇 المركز الأول","🥈 المركز الثاني","🥉 المركز الثالث"].map(x=>`<div class="ticket" style="align-items:center"><h4>${x}</h4><div class="ln" style="width:100%"></div></div>`).join("")}</div>${foot("لوحة النقاط")}</div>`; }},
+    return `<div class="sheet"><h2>لوحة نقاط المسابقة</h2><div class="sh-sub">سجّل نقاط كل جولة، واجمعها في النهاية</div><div class="sh-head"><span>المسابقة:</span><span>التاريخ:</span></div><table class="score-tbl"><tr><th>الفريق</th>${[...Array(R)].map((_,i)=>`<th>ج${i+1}</th>`).join("")}<th>المجموع</th></tr>${T.map(t=>`<tr><td style="font-weight:700;width:170px;height:70px">${esc(t)}</td>${[...Array(R)].map(()=>"<td></td>").join("")}<td style="background:#ECEAEC"></td></tr>`).join("")}</table><div style="margin-top:30px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">${["🥇 المركز الأول","🥈 المركز الثاني","🥉 المركز الثالث"].map(x=>`<div class="ticket" style="align-items:center"><h4>${x}</h4><div class="ln" style="width:100%"></div></div>`).join("")}</div>${foot("لوحة النقاط")}</div>`; }},
  {id:"exit", name:"بطاقة الخروج 3-2-1", hint:"أربع بطاقات في الصفحة", icon:"ticket", c:5,
   form:`<div class="field"><label for="ex-a">السطر الأول</label><input id="ex-a" value="3 أشياء تعلمتها اليوم"></div><div class="field"><label for="ex-b">السطر الثاني</label><input id="ex-b" value="شيئان أعجباني"></div><div class="field"><label for="ex-c">السطر الثالث</label><input id="ex-c" value="سؤال واحد ما زال لدي"></div>`,
   render(){ const a=$v("ex-a"), b=$v("ex-b"), c=$v("ex-c"); const one=`<div class="ticket"><div style="display:flex;justify-content:space-between"><h4>بطاقة الخروج</h4><span style="font-size:12px;color:#5a6480">الاسم: ............</span></div><b>٣ · ${esc(a)}</b><div class="ln"></div><div class="ln"></div><div class="ln"></div><b>٢ · ${esc(b)}</b><div class="ln"></div><div class="ln"></div><b>١ · ${esc(c)}</b><div class="ln"></div><div style="display:flex;gap:10px;font-size:13px;margin-top:6px">مدى فهمي: 😟 😐 🙂 😄</div></div>`;
@@ -1415,7 +1415,7 @@ const PRINTABLES = [
  {id:"truth-task", name:"سؤال أم مهمة؟", hint:"بطاقات أسئلة ومهام مرحة", icon:"dice", c:3,
   form:`<div class="field"><label for="tt-q">أسئلة الدرس (سطر لكل سؤال)</label><textarea id="tt-q" rows="6">ما أهم فكرة في درس اليوم؟\nاذكر مثالاً من حياتك على الدرس\nما الكلمة الجديدة التي تعلمتها؟\nاشرح المفهوم بجملة واحدة</textarea></div><div class="field"><label for="tt-t">المهام المرحة (سطر لكل مهمة)</label><textarea id="tt-t" rows="8">${TRUTH_TASKS.join("\n")}</textarea></div>`,
   render(){ const Q=lines($v("tt-q")).map(x=>["سؤال",x]), T=lines($v("tt-t")).map(x=>["مهمة",x]);
-    return chunk([...Q,...T],8).map(g=>`<div class="sheet"><div class="cards-grid">${g.map(([k,x])=>`<div><div class="ct" style="font-size:20px;color:${k==="سؤال"?"#6D28D9":"#047857"}">${k==="سؤال"?"سؤال":"مهمة"}</div><div style="font-size:19px;font-weight:600;line-height:1.6">${esc(x)}</div></div>`).join("")}</div>${foot("سؤال أم مهمة؟")}</div>`).join(""); }}
+    return chunk([...Q,...T],8).map(g=>`<div class="sheet"><div class="cards-grid">${g.map(([k,x])=>`<div><div class="ct" style="font-size:20px;color:${k==="سؤال"?"#1E33D8":"#1E33D8"}">${k==="سؤال"?"سؤال":"مهمة"}</div><div style="font-size:19px;font-weight:600;line-height:1.6">${esc(x)}</div></div>`).join("")}</div>${foot("سؤال أم مهمة؟")}</div>`).join(""); }}
 ];
 function $v(id){ const e=document.getElementById(id); return e?e.value:""; }
 
@@ -1472,7 +1472,7 @@ const PAGES = [
 function shell(){
   $("#app").innerHTML = `
   <header class="top"><div class="wrap">
-    <a class="brand" href="../index.html" aria-label="دليل المعلم الألمعي"><img src="../m2/logo.svg" alt="" width="40" height="40"><span><b>دليل المعلم الألمعي</b><small>متعة صفية · إعداد وتطوير: ${esc(getName())}</small></span></a>
+    <a class="brand" href="../index.html" aria-label="دليل المعلم الألمعي"><img src="../m2/mk-logo.svg" alt="" width="40" height="40"><span><b>دليل المعلم الألمعي</b><small>متعة صفية · إعداد وتطوير: ${esc(getName())}</small></span></a>
     <nav class="nav" aria-label="أقسام متعة صفية">${PAGES.map(p=>`<a href="#${p.id}" data-p="${p.id}">${p.t}</a>`).join("")}</nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="الوضع الليلي">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -1481,7 +1481,7 @@ function shell(){
     <a class="btn ghost sm back" href="../index.html#tools">أدواتي</a>
   </div></header>
   <main id="page"></main>
-  <footer><div class="wrap"><img src="../m2/logo.svg" alt="" width="36" height="36"><b>متعة صفية</b><span>إعداد وتطوير: ${esc(getName())}</span><span>جميع الأفكار والألغاز مكتوبة خصيصاً، ومستلهمة من أساليب الحسابات المذكورة في كل قسم دون نسخ محتواها.</span><a href="../index.html#tools">ضمن «دليل المعلم الألمعي» ← أدواتي</a></div></footer>`;
+  <footer><div class="wrap"><img src="../m2/mk-logo.svg" alt="" width="36" height="36"><b>متعة صفية</b><span>إعداد وتطوير: ${esc(getName())}</span><span>جميع الأفكار والألغاز مكتوبة خصيصاً، ومستلهمة من أساليب الحسابات المذكورة في كل قسم دون نسخ محتواها.</span><a href="../index.html#tools">ضمن «دليل المعلم الألمعي» ← أدواتي</a></div></footer>`;
   const tb = $("#themeBtn"), paintTheme = () => { const d = document.documentElement.getAttribute("data-theme") === "dark"; tb.setAttribute("aria-label", d ? "الوضع النهاري" : "الوضع الليلي"); tb.setAttribute("aria-pressed", String(d)); };
   tb.onclick = () => {
     const nx = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

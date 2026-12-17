@@ -2,6 +2,7 @@
 # التصميم واحد منذ إلغاء النموذج السابق: لا مبدّل في الشريط العلوي ولا في قائمة «المزيد». يُعاد تشغيله بعد كل تعديل.
 import re, pathlib, subprocess, sys
 M = pathlib.Path(__file__).resolve().parent; R = M.parent
+sys.path.insert(0, str(M))
 PAGES = [('index.html', ''), ('vsc/index.html', '../'), ('lxd/index.html', '../')]
 subprocess.run([sys.executable, str(M / 'nb.py')], check=True)
 core_css = (M / 'm2.css').read_text(encoding='utf-8'); js = (M / 'm2.js').read_text(encoding='utf-8')
@@ -45,6 +46,10 @@ ct_css += (M / 'bt.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'bt.j
 ct_css += (M / 'cd.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'cd.js').read_text(encoding='utf-8')
 # «صانع الأوامر» (v150): أمر لأداة الذكاء الاصطناعي بالإطار الخماسي في الجزء العاشر، وفاحص للأوامر، وتعليمات دائمة وصيغ للطلاب (#tk/prompt)
 ct_css += (M / 'pm.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pm.js').read_text(encoding='utf-8')
+# هوية «سبورة ودفتر وقلم» (v152): أقنعة آثار القلم، والطبقة العامة (أزرار حبّات، خطوط شعرية، خط اليد، الصورة المطبوعة)، وأيقونات القلم (m2/mk/sprite.svg)، والرئيسية الجديدة
+import mk_icons as _mki; _mki.build()
+ct_css += (M / 'mk-ink.css').read_text(encoding='utf-8') + (M / 'mk.css').read_text(encoding='utf-8') + (M / 'mkh.css').read_text(encoding='utf-8') + (M / 'gs.css').read_text(encoding='utf-8')
+ct_js = (M / 'mk.js').read_text(encoding='utf-8') + '\n' + (M / 'gs.js').read_text(encoding='utf-8') + '\n' + ct_js + '\n' + (M / 'mkh.js').read_text(encoding='utf-8')
 # «الحلول البصرية» للمادتين وشاشة الحصة (v132): vx-data.js أمثلة المادتين، وvx.js المحرك التفاعلي، يُحقنان داخل السكربت الرئيسي في vsc/index.html، وvx.css مع أنماطها
 vx_css = (M / 'vx.css').read_text(encoding='utf-8'); vx_data = (M / 'vx-data.js').read_text(encoding='utf-8'); vx_js = '\n'.join((M / f).read_text(encoding='utf-8') for f in ('vx-tpl.js', 'vx-play.js', 'vx.js'))
 # «نظام الصور الموحّد» (v132): رأس مصوَّر بعرض الصفحة وفواصل، للحلول البصرية وهندسة تجربة التعلّم كما في رئيسية الدليل

@@ -1,8 +1,8 @@
 /* رأس الرئيسية الجديد (m2/hm.js): بلا صورة خلف النص. النص وبطاقة الحصة في عمود، والصورة المتحركة في الآخر.
    الألوان بـrgb() وقيم الليل مكتوبة هنا صراحة، فلا تعيد طبقة الليل المولَّدة تلوينها. */
-html[data-model="2"] .al .al-hero2{--hw-stage:rgb(237,233,254);--hw-card:rgb(255,255,255);--hw-out:rgb(30,27,75);--hw-line:rgb(221,214,254);--hw-dash:rgb(196,181,253);--hw-acc:rgb(52,211,153);--hw-ring:rgb(196,181,253);padding-top:20px}
-html[data-model="2"][data-theme="dark"] .al .al-hero2{--hw-stage:rgb(59,49,118);--hw-card:rgb(245,243,255);--hw-out:rgb(20,18,58);--hw-dash:rgb(167,139,250);--hw-ring:rgb(91,75,176)}
-@media (prefers-color-scheme:dark){html[data-model="2"]:not([data-theme="light"]) .al .al-hero2{--hw-stage:rgb(59,49,118);--hw-card:rgb(245,243,255);--hw-out:rgb(20,18,58);--hw-dash:rgb(167,139,250);--hw-ring:rgb(91,75,176)}}
+html[data-model="2"] .al .al-hero2{--hw-stage:rgb(228,228,237);--hw-card:rgb(255,255,255);--hw-out:rgb(21,22,28);--hw-line:rgb(204,207,239);--hw-dash:rgb(180,187,242);--hw-acc:rgb(255,182,39);--hw-ring:rgb(180,187,242);padding-top:20px}
+html[data-model="2"][data-theme="dark"] .al .al-hero2{--hw-stage:rgb(45,48,59);--hw-card:rgb(243,239,230);--hw-out:rgb(14,15,20);--hw-dash:rgb(157,176,255);--hw-ring:rgb(84,93,130)}
+@media (prefers-color-scheme:dark){html[data-model="2"]:not([data-theme="light"]) .al .al-hero2{--hw-stage:rgb(45,48,59);--hw-card:rgb(243,239,230);--hw-out:rgb(14,15,20);--hw-dash:rgb(157,176,255);--hw-ring:rgb(84,93,130)}}
 html[data-model="2"] .al .al-hero2 .al-hgrid{display:grid;gap:0;padding-bottom:8px}
 html[data-model="2"] .al .al-hero2 .al-hgrid>*{min-width:0}
 html[data-model="2"] .al .al-hero2 .al-hi{margin:0;font-size:14px;color:var(--s-ink2);opacity:1}
@@ -29,7 +29,7 @@ html[data-model="2"] .al .hw-w{display:none}
 .hw .hw-c.off text{fill:var(--hw-dash)}
 .hw-c[data-alpick]{cursor:pointer}
 .hw-cd{transition:stroke .2s}
-.hw-c.on .hw-cd{stroke:rgb(109,40,217);stroke-width:3.5}
+.hw-c.on .hw-cd{stroke:rgb(30,51,216);stroke-width:3.5}
 .hw-lift{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .hw-c.on .hw-lift{transform:translateY(calc(var(--lift) * -1))}
 .hw-rb{transform:scaleY(0);transition:transform .2s ease-in}
@@ -37,7 +37,7 @@ html[data-model="2"] .al .hw-w{display:none}
 .hw-fly{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br))}
 .hw-page{opacity:0}
 .hw.none .hw-fly{opacity:1;transform:translate(var(--sx),var(--sy)) scale(1.35)}
-@media (hover:hover) and (pointer:fine){.hw-c[data-alpick]:hover .hw-cd{stroke:rgb(109,40,217)}}
+@media (hover:hover) and (pointer:fine){.hw-c[data-alpick]:hover .hw-cd{stroke:rgb(30,51,216)}}
 @keyframes hwTw{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes hwBobA{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes hwBobB{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}

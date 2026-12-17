@@ -7,14 +7,14 @@
 const CT=(()=>{
 const W=2000,H=1414,F='"Alm Sans Arabic",Tahoma,sans-serif';
 const ACC={
- violet:{n:'بنفسجي',m:'#6D28D9',t:'#EDE9FE',d:'#4C1D95',h:'#34D399',l:'#DDD6FE',k:'#1E1B4B',x:'#047857'},
- indigo:{n:'نيلي',m:'#1E1B4B',t:'#E7E5F2',d:'#1E1B4B',h:'#34D399',l:'#C9C6E8',k:'#1E1B4B',x:'#047857'},
+ violet:{n:'بنفسجي',m:'#1E33D8',t:'#E4E4ED',d:'#12208F',h:'#FFB627',l:'#CCCFEF',k:'#15161C',x:'#1E33D8'},
+ indigo:{n:'نيلي',m:'#15161C',t:'#D9D5CC',d:'#15161C',h:'#FFB627',l:'#C9C6E8',k:'#15161C',x:'#1E33D8'},
  blue:{n:'أزرق',m:'#1F4FD6',t:'#DBEAFE',d:'#1E3A8A',h:'#38BDF8',l:'#BFDBFE',k:'#172554',x:'#1E3A8A'},
- teal:{n:'فيروزي',m:'#0F766E',t:'#CCFBF1',d:'#134E4A',h:'#34D399',l:'#99F6E4',k:'#042F2E',x:'#134E4A'},
- mint:{n:'زمردي',m:'#047857',t:'#D1FAE5',d:'#064E3B',h:'#34D399',l:'#A7F3D0',k:'#1E1B4B',x:'#064E3B'},
+ teal:{n:'فيروزي',m:'#0F766E',t:'#CCFBF1',d:'#134E4A',h:'#FFB627',l:'#99F6E4',k:'#042F2E',x:'#134E4A'},
+ mint:{n:'زمردي',m:'#1E33D8',t:'#F6EBD3',d:'#1A1200',h:'#FFB627',l:'#F7E4BC',k:'#15161C',x:'#1A1200'},
  gold:{n:'ذهبي',m:'#A16207',t:'#FEF3C7',d:'#713F12',h:'#E3B341',l:'#FDE68A',k:'#451A03',x:'#713F12'},
  maroon:{n:'عنابي',m:'#9F1239',t:'#FFE4E6',d:'#881337',h:'#E3B341',l:'#FECDD3',k:'#4C0519',x:'#881337'},
- slate:{n:'فحمي',m:'#334155',t:'#E2E8F0',d:'#1E293B',h:'#34D399',l:'#CBD5E1',k:'#0F172A',x:'#1E293B'}};
+ slate:{n:'فحمي',m:'#334155',t:'#E2E8F0',d:'#1E293B',h:'#FFB627',l:'#CBD5E1',k:'#0F172A',x:'#1E293B'}};
 const TPL=[['frame','الإطار'],['band','الشريط'],['sticker','الملصق'],['star','الزخرفة']];
 /* أشكال الملصقات السبعة (أسباب التشجيع) وختم النجمة */
 const SH=['M32 4a28 28 0 1 1 0 56a28 28 0 0 1 0-56Z','M32 3l25 14.5v29L32 61 7 46.5v-29Z','M10 8h44a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6Z','M32 4L60 56H4Z',
@@ -103,7 +103,7 @@ let fontsOk=null;
 const fonts=()=>fontsOk||(fontsOk=Promise.all([document.fonts.load('700 40px "Alm Sans Arabic"','ابجد'),document.fonts.load('400 40px "Alm Sans Arabic"','ابجد 123'),document.fonts.load('40px Hafs','وَقُل'),document.fonts.load('40px Sym','﴿')]).catch(()=>{}));
 /* يرسم الشهادة على لوحة أي مقاس (المعاينة والمصغرات والملف المصدَّر رسم واحد)، ويعيد مواضع النصوص للضغط */
 function paint(cv,s,opt){opt=opt||{};const c=C(),o={type:opt.type||bgCert.type,badge:opt.badge||bgCert.badge,ayah:c.ayah},a=ACC[c.accent];
-  INK=a.k;INK2=a.k==='#1E1B4B'?'#5B5880':mix(a.k,'#FFFFFF',.28);MINT=a.h;LINE=a.l;DEEP=a.d;
+  INK=a.k;INK2=a.k==='#15161C'?'#565A6B':mix(a.k,'#FFFFFF',.28);MINT=a.h;LINE=a.l;DEEP=a.d;
   const ctx=cv.getContext('2d'),hit=[];ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);ctx.clearRect(0,0,W,H);ctx.globalAlpha=1;
   DRAW[opt.tpl||c.tpl](ctx,fields(s,o.type),o,a,hit);return hit}
 async function canvasFor(s,opt){await fonts();const cv=document.createElement('canvas');cv.width=W;cv.height=H;paint(cv,s,opt);return cv}

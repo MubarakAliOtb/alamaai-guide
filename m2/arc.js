@@ -101,7 +101,7 @@ AC_G.meteor={
     else{d.st='bad';b.classList.add('bad');acWrong(R,R.q);const r=R.drops.find(x=>x.ok);acToast(`الصحيح: <b>${gmQ(r.t)}</b>`,'no',1600);this.end(R,1.7)}}};
 
 /* ---------- ٢) رحلة البوم ---------- */
-const AC_BOAT='<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 58h104l-14 20H24z" fill="rgb(255,255,255)"/><path d="M14 58h92" stroke="rgb(30,27,75)" stroke-width="3"/><path d="M60 8v50" stroke="rgb(255,255,255)" stroke-width="4"/><path d="M62 12q34 18 30 42H62z" fill="rgb(52,211,153)"/><path d="M58 18q-26 14-24 36h24z" fill="rgb(237,233,254)"/><circle cx="40" cy="68" r="3" fill="rgb(109,40,217)"/><circle cx="60" cy="68" r="3" fill="rgb(109,40,217)"/><circle cx="80" cy="68" r="3" fill="rgb(109,40,217)"/></svg>';
+const AC_BOAT='<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 58h104l-14 20H24z" fill="rgb(255,255,255)"/><path d="M14 58h92" stroke="rgb(21,22,28)" stroke-width="3"/><path d="M60 8v50" stroke="rgb(255,255,255)" stroke-width="4"/><path d="M62 12q34 18 30 42H62z" fill="rgb(255,182,39)"/><path d="M58 18q-26 14-24 36h24z" fill="rgb(228,228,237)"/><circle cx="40" cy="68" r="3" fill="rgb(30,51,216)"/><circle cx="60" cy="68" r="3" fill="rgb(30,51,216)"/><circle cx="80" cy="68" r="3" fill="rgb(30,51,216)"/></svg>';
 AC_G.boat={
   init(R){R.x=.5;R.tx=.5;R.g=null;R.ph='new';R.wait=0;R.pearls=0},
   scene(R){return `<div class="ac-sea" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ac-q" id="acQ"></div><div class="ac-layer" id="acL"></div><div class="ac-dhow" id="acBoat">${AC_BOAT}</div><span class="ac-pearls" id="acPe" aria-label="اللآلئ">${bgN(R.pearls)}</span>`},

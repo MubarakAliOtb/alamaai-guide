@@ -66,9 +66,9 @@ html[data-model="2"] .kbc-cover .kb-k{position:static;align-self:flex-start;marg
 html[data-model="2"] .kbc-cover .kb-ic{width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.16);color:rgb(255,255,255);display:grid;place-items:center}
 html[data-model="2"] .kbc-cover .kb-ic .ic{width:30px;height:30px}
 html[data-model="2"] .kbc-cover h1{margin:0;font-size:30px;line-height:1.35;font-weight:700;color:rgb(255,255,255)}
-html[data-model="2"] .kbc-cover .kb-q{margin:0;font-size:19px;line-height:1.75;color:rgb(236,234,251)}
+html[data-model="2"] .kbc-cover .kb-q{margin:0;font-size:19px;line-height:1.75;color:rgb(243,239,230)}
 html[data-model="2"] .kbc-cover .kb-meta{margin:0;font-size:13px;line-height:1.7;color:rgb(206,202,236)}
-html[data-model="2"] .kbc-cover .kb-hint{margin:6px 0 0;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:rgb(52,211,153)}
+html[data-model="2"] .kbc-cover .kb-hint{margin:6px 0 0;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:rgb(255,182,39)}
 html[data-model="2"] .kbc-cover .kb-hint .ic{width:16px;height:16px}
 html[data-model="2"] .kbc-cover.on .kb-hint .ic{animation:kbNudge 1.4s ease-in-out 1s 3}
 
@@ -242,7 +242,7 @@ html[data-model="2"] .kb-stage.t3 .dg::before,html[data-model="2"] .kb-stage.t3 
 html[data-model="2"] .kb-guess{justify-items:center;text-align:center}
 html[data-model="2"] .kb-gv{font-size:56px;font-weight:700;line-height:1.15;color:var(--s-ink);font-variant-numeric:tabular-nums}
 html[data-model="2"] .kb-gv.real{color:var(--s-pri)}
-html[data-model="2"] .kb-guess input[type=range]{width:100%;height:36px;accent-color:#6D28D9;touch-action:pan-y;direction:rtl}
+html[data-model="2"] .kb-guess input[type=range]{width:100%;height:36px;accent-color:#1E33D8;touch-action:pan-y;direction:rtl}
 html[data-model="2"] .kb-ga{width:100%;display:grid;gap:6px;text-align:start}
 html[data-model="2"] .kb-gbar{position:relative;height:12px;margin:26px 0 24px;border-radius:8px;background:var(--s-line)}
 html[data-model="2"] .kb-gbar i{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0;border-radius:8px;background:var(--s-pri);transition:width .9s cubic-bezier(.2,.7,.2,1)}
@@ -273,7 +273,7 @@ html[data-model="2"] .kb-meter i{display:block;width:0;height:100%;border-radius
 
 /* النهاية */
 html[data-model="2"] .kbc-end{align-items:center;text-align:center;padding-top:42px}
-html[data-model="2"] .kb-done{width:64px;height:64px;border-radius:50%;background:rgb(52,211,153);color:rgb(30,27,75);display:grid;place-items:center}
+html[data-model="2"] .kb-done{width:64px;height:64px;border-radius:50%;background:rgb(255,182,39);color:rgb(21,22,28);display:grid;place-items:center}
 html[data-model="2"] .kb-done .ic{width:30px;height:30px;stroke-width:2.4}
 html[data-model="2"] .kb-card.on .kb-done{animation:kbPop .5s cubic-bezier(.2,1.4,.4,1) backwards}
 html[data-model="2"] .kb-endb{display:grid;gap:10px;width:100%}
@@ -347,7 +347,7 @@ html[data-model="2"] .kbh-feat::-webkit-scrollbar{display:none}
 html[data-model="2"] .kbf{flex:0 0 232px;scroll-snap-align:center;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:8px;min-height:236px;padding:16px;border:1px solid var(--s-line2);border-radius:16px;background:var(--s-paper);color:var(--s-ink);text-decoration:none;transition:border-color .2s}
 html[data-model="2"] .kbf:hover{border-color:var(--s-pri)}
 html[data-model="2"] .kbf small{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--s-ink3)}
-html[data-model="2"] .kbf small em{font-style:normal;font-size:12px;font-weight:700;padding:2px 9px 3px;border-radius:999px;color:rgb(30,27,75);background:rgb(52,211,153)}
+html[data-model="2"] .kbf small em{font-style:normal;font-size:12px;font-weight:700;padding:2px 9px 3px;border-radius:999px;color:rgb(21,22,28);background:rgb(255,182,39)}
 html[data-model="2"] .kbf-ic{width:44px;height:44px;border-radius:12px;background:var(--s-pri-50);color:var(--s-pri);display:grid;place-items:center}
 html[data-model="2"] .kbf-ic .ic{width:22px;height:22px}
 html[data-model="2"] .kbf b{font-size:17.5px;line-height:1.5}
@@ -357,9 +357,9 @@ html[data-model="2"] .kbf i .ic{width:14px;height:14px}
 html[data-model="2"] .kbf.r{background:var(--s-ink-bg);border-color:var(--s-ink-bg);color:rgb(255,255,255)}
 html[data-model="2"] .kbf.r small{color:rgb(206,202,236)}
 html[data-model="2"] .kbf.r b{color:rgb(255,255,255)}
-html[data-model="2"] .kbf.r p{color:rgb(236,234,251)}
+html[data-model="2"] .kbf.r p{color:rgb(243,239,230)}
 html[data-model="2"] .kbf.r .kbf-ic{background:rgba(255,255,255,.16);color:rgb(255,255,255)}
-html[data-model="2"] .kbf.r i{color:rgb(196,181,253)}
+html[data-model="2"] .kbf.r i{color:rgb(180,187,242)}
 html[data-model="2"] .kbh-prog{display:grid;gap:6px;margin:0 0 14px;font-size:13px;color:var(--s-ink3)}
 /* v131: التبويب بحسب الحاجة: سطر يشرح الترتيب، ووصف المجموعة المختارة فوق أجزائها */
 html[data-model="2"] .kbh-cap{margin:-6px 0 12px;font-size:13px;line-height:1.7;color:var(--s-ink3)}
@@ -447,8 +447,8 @@ html[data-model="2"] .kb-card{min-height:0;margin:0 0 10px;break-inside:avoid;pa
 html[data-model="2"] .kb-card>*,html[data-model="2"] .kbg-s,html[data-model="2"] .kbg-flow li,html[data-model="2"] .kbg-stack li,html[data-model="2"] .kbg-grid i{opacity:1!important;animation:none!important}
 html[data-model="2"] .kbg-l{stroke-dashoffset:0!important}
 html[data-model="2"] .kb-yes[hidden]{display:block!important}
-html[data-model="2"] .kbc-cover{background:none!important;color:rgb(30,27,75);border-color:rgb(212,209,230)}
-html[data-model="2"] .kbc-cover h1,html[data-model="2"] .kbc-cover .kb-q,html[data-model="2"] .kbc-cover .kb-meta,html[data-model="2"] .kbc-cover .kb-k{color:rgb(30,27,75)}
+html[data-model="2"] .kbc-cover{background:none!important;color:rgb(21,22,28);border-color:rgb(196,192,182)}
+html[data-model="2"] .kbc-cover h1,html[data-model="2"] .kbc-cover .kb-q,html[data-model="2"] .kbc-cover .kb-meta,html[data-model="2"] .kbc-cover .kb-k{color:rgb(21,22,28)}
 }
 @media (prefers-reduced-motion:reduce){
 html[data-model="2"] .kb-card>*,html[data-model="2"] .kb-card.on>*,html[data-model="2"] .kbg-s,html[data-model="2"] .kbg-flow li,html[data-model="2"] .kbg-stack li,html[data-model="2"] .kbg-grid i{opacity:1!important;animation:none!important}

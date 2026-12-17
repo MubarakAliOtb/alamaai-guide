@@ -9,15 +9,15 @@ PAGE, LIGHT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 spec = importlib.util.spec_from_file_location('auto_tables', M / 'auto_tables.py'); A = importlib.util.module_from_spec(spec); spec.loader.exec_module(A)
 
 DF = {  # التعبئة والحدود: من ألوان التصميم الفاتح إلى الليل
- '#FFFFFF': '#17162E', '#F7F6FB': '#121128', '#F5F3FF': '#1E1A3F', '#EDE9FE': '#2A2357', '#DDD6FE': '#3B3176', '#C4B5FD': '#4C3F94', '#A78BFA': '#6D5BC9',
- '#6D28D9': '#7C3AED', '#5B21B6': '#8B5CF6', '#4C1D95': '#6D28D9',
- '#1E1B4B': '#26244A', '#2A2660': '#2E2B57', '#14123A': '#0E0D1F', '#3B3775': '#3A3762',
- '#5B5880': '#6E6A9C', '#6E6B8F': '#8B87B5', '#E7E5F2': '#2A2848', '#D4D1E6': '#3A3762', '#C9C6DD': '#45426E', '#A6A3C2': '#5E5A8A', '#8C89AB': '#7A76A6',
- '#34D399': '#34D399', '#6EE7B7': '#2FB386', '#A7F3D0': '#1F5E4B', '#D1FAE5': '#143B30', '#ECFDF5': '#0F2A23', '#047857': '#059669',
+ '#FFFFFF': '#2D303B', '#EEEAE0': '#1E2028', '#ECEAEC': '#2E3140', '#E4E4ED': '#35394C', '#CCCFEF': '#414761', '#B4BBF2': '#545D82', '#9DB0FF': '#7C8BD9',
+ '#1E33D8': '#3B55FF', '#1729B0': '#5770FF', '#12208F': '#1E33D8',
+ '#15161C': '#15161C', '#2D303B': '#3A3D49', '#0E0F14': '#24262F', '#3D4150': '#5A5C66',
+ '#565A6B': '#7F8292', '#5F6373': '#A0A3B2', '#D9D5CC': '#3F414A', '#C4C0B6': '#5A5C66', '#C4C0B6': '#555866', '#A9ABB5': '#6C6F7E', '#8A8D99': '#8E91A0',
+ '#FFB627': '#FFB627', '#FFCB66': '#D99A1C', '#F7E4BC': '#71582C', '#F6EBD3': '#50432D', '#F6EEDF': '#3A342E', '#1E33D8': '#D99A1C',
 }
 DT = {  # لون النص
- '#1E1B4B': '#ECEAFB', '#5B5880': '#B4B0D6', '#6E6B8F': '#9894C0', '#8C89AB': '#9894C0', '#A6A3C2': '#9894C0', '#2A2660': '#D4D1E6', '#14123A': '#ECEAFB',
- '#6D28D9': '#A78BFA', '#5B21B6': '#C4B5FD', '#4C1D95': '#C4B5FD', '#047857': '#6EE7B7', '#065F46': '#6EE7B7',
+ '#15161C': '#F3EFE6', '#565A6B': '#B9BCC9', '#5F6373': '#A4A7B5', '#8A8D99': '#A4A7B5', '#A9ABB5': '#A4A7B5', '#2D303B': '#C4C0B6', '#0E0F14': '#F3EFE6',
+ '#1E33D8': '#9DB0FF', '#1729B0': '#B4BBF2', '#12208F': '#B4BBF2', '#1E33D8': '#FFCB66', '#1A1200': '#FFCB66',
 }
 COLPROPS = A.COLPROPS | {'border-right-color', 'border-left-color', 'border-block-color', 'border-inline-color', 'border-inline-end-color', 'outline-color'}
 # رموز الليل المكتوبة باليد في m2.css هي المرجع: كتلة الرموز في :root لا يُولَّد لها مقابل (وإلا غلبت المكتوبة لأنها بعدها)،
@@ -30,7 +30,7 @@ ROOT_DARK = 'html[data-model="2"][data-theme="dark"]'
 HEX = re.compile(r'#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b')
 PAPER = re.compile(r'\.ps(?![\w-])|\.ps-|\.sheet(?![\w-])|\.sheet-|#fdPrint|\.nbp(?![\w])|\.nbp-|\.nb-|\.nbc-|\.nbx(?![\w-])|\.cal-|\.pc-|\.tk-pdfbox|\.lx(?![\w-])|\.ls-cut|\.lm-|\.bqpdf|\.prn-|\.lb-sheet|\.sjp(?![\w])|\.sjp-|@page')
 BGP = {'background', 'background-color', 'background-image', 'fill'}
-FILLVAR = {'--navy-900': 'var(--s-ink-bg)', '--blue-800': '#4C3F94', '--blue-600': '#7C3AED', '--teal-700': '#047857', '--orange-700': '#047857'}
+FILLVAR = {'--navy-900': 'var(--s-ink-bg)', '--blue-800': '#545D82', '--blue-600': '#3B55FF', '--teal-700': '#1E33D8', '--orange-700': '#1E33D8'}
 TINT = re.compile(r'var\(--(?:teal-50|teal-100|orange-50|orange-100|blue-50|blue-100|grad-wash|hl)\)')
 
 def full(h):
@@ -46,9 +46,9 @@ def dark_hex(h, text):
     h = full(h); t = DT if text else DF
     if h in t: return t[h]
     L = lum(h)
-    if text: return '#ECEAFB' if L < .06 else ('#B4B0D6' if L < .18 else None)
-    if L > .9: return '#17162E'
-    if L > .78: return '#1E1C3A'
+    if text: return '#F3EFE6' if L < .06 else ('#B9BCC9' if L < .18 else None)
+    if L > .9: return '#2D303B'
+    if L > .78: return '#343743'
     return None
 
 def mapval(prop, val, base):
@@ -63,8 +63,8 @@ def mapval(prop, val, base):
         return m.group(0)
     val = HEX.sub(sub, val)
     if re.search(r'\bwhite\b', val) and not text:
-        val = re.sub(r'\bwhite\b', '#17162E', val); ch = True
-    nv = re.sub(r'rgba\(\s*(30\s*,\s*27\s*,\s*75|13\s*,\s*27\s*,\s*61)\s*,\s*([0-9.]+)\s*\)', lambda m: 'rgba(0,0,0,%.2f)' % min(.6, float(m.group(2)) * 2.5), val)
+        val = re.sub(r'\bwhite\b', '#2D303B', val); ch = True
+    nv = re.sub(r'rgba\(\s*(21\s*,\s*22\s*,\s*28|30\s*,\s*27\s*,\s*75|13\s*,\s*27\s*,\s*61)\s*,\s*([0-9.]+)\s*\)', lambda m: 'rgba(0,0,0,%.2f)' % min(.6, float(m.group(2)) * 2.5), val)
     if nv != val: val, ch = nv, True
     if prop in BGP and not base:
         nv = re.sub(r'var\(--s-pri\)', 'var(--s-pri-bg)', val); nv = re.sub(r'var\(--s-pri-h\)', 'var(--s-pri-bg-h)', nv); nv = re.sub(r'var\(--s-ink\)', 'var(--s-ink-bg)', nv)

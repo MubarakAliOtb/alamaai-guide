@@ -12,13 +12,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from auto_tables import FILL as F0, TEXT as T0, MID, INK
 import pdf_digits
 
-EXTRA = {'#F7FAFF': '#F7F6FB', '#8FA3C8': '#8C89AB', '#6B7FA8': '#6E6B8F', '#E8650A': '#047857', '#0B9C8D': '#10B981'}
+EXTRA = {'#F7FAFF': '#EEEAE0', '#8FA3C8': '#8A8D99', '#6B7FA8': '#5F6373', '#E8650A': '#1E33D8', '#0B9C8D': '#FFB627'}
 FILL = {**F0, **EXTRA}
 TEXT = {**T0, **{k: v for k, v in EXTRA.items()}}
-TEXT.update({'#C6EFE9': '#D1FAE5', '#E7F8F5': '#ECFDF5', '#FFE1C7': '#D1FAE5', '#FFF3E8': '#ECFDF5', '#F7FAFF': '#F7F6FB', '#B9C9E8': '#C9C6DD'}); TEXT.setdefault('#5FD3C5', '#6EE7B7'); TEXT.setdefault('#D5E0F2', '#E7E5F2'); TEXT.setdefault('#8FA3C8', '#8C89AB')
-DARK = {'#34D399': '#047857', '#6EE7B7': '#047857', '#A7F3D0': '#047857', '#D1FAE5': '#047857', '#ECFDF5': '#047857',
-        '#A78BFA': '#6D28D9', '#C4B5FD': '#6D28D9', '#DDD6FE': '#6D28D9', '#EDE9FE': '#6D28D9'}
-MIDX = set(MID) | {'#ECFDF5', '#F5F3FF', '#F7F6FB'}
+TEXT.update({'#C6EFE9': '#F6EBD3', '#E7F8F5': '#F6EEDF', '#FFE1C7': '#F6EBD3', '#FFF3E8': '#F6EEDF', '#F7FAFF': '#EEEAE0', '#B9C9E8': '#C4C0B6'}); TEXT.setdefault('#5FD3C5', '#FFCB66'); TEXT.setdefault('#D5E0F2', '#D9D5CC'); TEXT.setdefault('#8FA3C8', '#8A8D99')
+DARK = {'#FFB627': '#1E33D8', '#FFCB66': '#1E33D8', '#F7E4BC': '#1E33D8', '#F6EBD3': '#1E33D8', '#F6EEDF': '#1E33D8',
+        '#9DB0FF': '#1E33D8', '#B4BBF2': '#1E33D8', '#CCCFEF': '#1E33D8', '#E4E4ED': '#1E33D8'}
+MIDX = set(MID) | {'#F6EEDF', '#ECEAEC', '#EEEAE0'}
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 def hexof(vals): return '#%02X%02X%02X' % tuple(max(0, min(255, round(float(v) * 255))) for v in vals)

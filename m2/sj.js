@@ -261,7 +261,7 @@ async function sjCrop(b,cw,ch,fit,pos,ok){if(!(cw>0&&ch>0))return null;let src='
   try{src=ok?URL.createObjectURL(b):await mdData(b);const img=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});if(!img||!img.naturalWidth)return null;
     const iw=img.naturalWidth,ih=img.naturalHeight,c=document.createElement('canvas'),x=c.getContext('2d');let W=cw*2,H=ch*2;
     const up=fit?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);if(up>1){W/=up;H/=up}W=Math.max(1,Math.round(W));H=Math.max(1,Math.round(H));c.width=W;c.height=H;x.imageSmoothingQuality='high';
-    if(fit){const z=Math.min(W/iw,H/ih),dw=iw*z,dh=ih*z;x.fillStyle='rgb(247,246,251)';x.fillRect(0,0,W,H);x.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh)}
+    if(fit){const z=Math.min(W/iw,H/ih),dw=iw*z,dh=ih*z;x.fillStyle='rgb(238,234,224)';x.fillRect(0,0,W,H);x.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh)}
     else{const z=Math.max(W/iw,H/ih),sw=W/z,sh=H/z;x.drawImage(img,(iw-sw)/2,pos===1?0:pos===2?ih-sh:(ih-sh)/2,sw,sh,0,0,W,H)}
     const out=await new Promise(res=>c.toBlob(res,'image/jpeg',.9));c.width=c.height=0;return out}
   catch(e){return null}finally{sjFree(src)}}
