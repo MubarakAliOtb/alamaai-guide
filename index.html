@@ -26196,7 +26196,7 @@ async function ofInit(){OF.on=true;ofPaint();
 function ofBoot(){if(!ofCan())return;OF.sup=true;OF.net=navigator.onLine!==false;
   window.addEventListener('offline',()=>{OF.net=false;ofPaint();toast('انقطع الاتصال: يعمل الدليل بما حُفظ على هذا الجهاز')});
   window.addEventListener('online',()=>{OF.net=true;ofPaint();toast('عاد الاتصال بالإنترنت');ofFix()});
-  const go=()=>{navigator.serviceWorker.register('sw.js').then(r=>{OF.reg=r;return navigator.serviceWorker.ready}).then(()=>ofInit()).catch(()=>{OF.fail=true;ofPaint()})};
+  const go=()=>{navigator.serviceWorker.register('sw.js').then(r=>{OF.reg=r;try{r.update().catch(()=>{})}catch(e){}return navigator.serviceWorker.ready}).then(()=>ofInit()).catch(()=>{OF.fail=true;ofPaint()})};
   if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});ofPill()}
 try{ofBoot()}catch(e){}
 

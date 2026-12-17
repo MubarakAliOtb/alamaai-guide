@@ -35,10 +35,15 @@
   let ICONS = null; const DATA = {};
   ST.icons = () => ICONS || {};
   ST.ic = (n, s, cls) => { const i = (ICONS || {})[n] || (ICONS || {}).idea; if (!i) return ''; return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 ' + i[0] + ' ' + i[0] + '" aria-hidden="true"' + (s ? ' style="--s:' + s + 'px"' : '') + '>' + i[1] + '</svg>'; };
+  /* ملف الخدمة (إن سجّله دليل المعلم على هذا الجهاز) يُسأل عن نسخة أحدث مع كل زيارة، فيصل ما يُنشر دون انتظار (v162) */
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(r => { if (r) r.update().catch(() => { }); }).catch(() => { }); } catch (e) { }
   const getJSON = u => fetch(u, { credentials: 'omit' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  /* بصمة كل ملف بيانات من وسم st-data (يكتبه m2/st_build.js)، فتُطلب البيانات الجديدة مع الصفحة الجديدة */
+  const DV = {}; try { (document.querySelector('meta[name="st-data"]') || {}).content.split(';').forEach(x => { const i = x.indexOf('='); if (i > 0) DV[x.slice(0, i)] = x.slice(i + 1); }); } catch (e) { }
+  const vq = k => DV[k] ? '?v=' + DV[k] : '';
   ST.load = async g => {
-    if (!ICONS) ICONS = await getJSON('d/icons.json');
-    if (g && !DATA[g]) { const d = await getJSON('d/g' + g + '.json'); d.byId = {}; d.part = {}; d.lessons.forEach(l => { d.byId[l.id] = l; l.parts.forEach((p, i) => { d.part[p.id] = { l, p, i }; }); }); DATA[g] = d; }
+    if (!ICONS) ICONS = await getJSON('d/icons.json' + vq('icons'));
+    if (g && !DATA[g]) { const d = await getJSON('d/g' + g + '.json' + vq('g' + g)); d.byId = {}; d.part = {}; d.lessons.forEach(l => { d.byId[l.id] = l; l.parts.forEach((p, i) => { d.part[p.id] = { l, p, i }; }); }); DATA[g] = d; }
     return DATA[g] || null;
   };
   ST.D = () => DATA[S.g] || null;

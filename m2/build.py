@@ -116,5 +116,12 @@ for page, up in PAGES:
     s = re.sub(r'<div class="m2-switch" role="group".*?</div>\n    ', '', s, count=1, flags=re.S)
     s = re.sub(r'<div class="m2-menu-sw".*?</span></div>', '', s, count=1, flags=re.S)
     p.write_text(s, encoding='utf-8'); print('built', page, len(s.encode()))
+# دليل الطالب (v162): بياناته من الصفحة المبنية للتو، ثم بصمات الإصدار لصفحاته وصفحات «نداء المنارات» (m2/stamp.py)
+import shutil
+if shutil.which('node'):
+    subprocess.run(['node', str(M / 'st_build.js')], check=True)
+else:
+    print('تنبيه: لا يوجد node، فلم تُبنَ بيانات دليل الطالب؛ كُتبت بصمات الإصدار وحدها.')
+    subprocess.run([sys.executable, str(M / 'stamp.py')], check=True)
 # فحص الاتساق (v131): صيغة محظورة أو رابط داخلي مكسور يُفشل البناء
 subprocess.run([sys.executable, str(M / 'check.py')], check=True)
