@@ -111,7 +111,7 @@
     const mark = (b, ok) => { if (!b || opt.silent) return; b.classList.add(ok ? 'ok' : 'no'); if (b.classList.contains('o')) b.insertAdjacentHTML('beforeend', '<span class="mk ' + (ok ? 'tick' : 'cross') + '"></span>'); };
     const fin = (ok, x) => {
       if (over) return; over = true; lock(); $$('[data-chk]', el).forEach(b => { b.hidden = true; }); const res = Object.assign({ ok, k }, x || {});
-      if (!opt.silent && k !== 'open') $('.ak-fb', el).innerHTML = '<div class="fb" role="status"><b><span class="' + (ok === 1 ? 'tick' : 'cross') + '"></span>' + (ok === 1 ? 'صحيح' : ok ? 'قاربتُ' : 'ليس بعد') + '</b>' + (ok !== 1 || (k === 'spot' && it.sh !== it.a) ? '<div class="ak-r"><span>الصواب</span>' + right(it) + '</div>' : '') + (it.why ? '<p>' + rt(it.why) + '</p>' : '') + '</div>';
+      if (!opt.silent && k !== 'open') $('.ak-fb', el).innerHTML = '<div class="fb" role="status"><b><span class="' + (ok === 1 ? 'tick' : 'cross') + '"></span>' + (ok === 1 ? 'صحيح' : ok ? 'قاربتُ' : 'ليس بعد') + '</b>' + (ok !== 1 || (k === 'spot' && it.sh !== it.a) ? '<div class="ak-r"><span>الصواب</span><div class="ak-rv">' + right(it) + '</div></div>' : '') + (it.why ? '<p>' + rt(it.why) + '</p>' : '') + '</div>';
       if (opt.done) opt.done(res);
     };
     const paintMatch = () => { const num = {}; Object.keys(st.map).sort((a, b) => a - b).forEach((x, n) => { num[x] = n + 1; });

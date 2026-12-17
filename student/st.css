@@ -695,7 +695,9 @@ dialog::backdrop{background:rgba(21,22,28,.55)}
 .gap.on{border-style:solid;border-color:var(--ink);color:var(--ink);font-weight:700}
 .gap.ok{border-color:var(--pen);border-width:2.5px}
 .gap.no{border-style:dashed;color:var(--ink2)}
-.gap.no span{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+/* الكلمة التي ليست في مكانها: حدّ متقطع وعلامة × بجانبها، بلا خط فوقها */
+.gap.no{grid-auto-flow:column;column-gap:6px}
+.gap.no::after{content:"×";font-weight:700;color:var(--pen-ink)}
 .wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .wb .chip[aria-pressed="true"]{opacity:.35;background:transparent;color:var(--ink2);border-color:var(--line2)}
 .ak-pad{margin-top:12px;border:1.5px solid var(--line2);border-radius:8px;padding:10px 12px;min-height:76px;background:var(--bg);resize:vertical}
@@ -706,12 +708,14 @@ dialog::backdrop{background:rgba(21,22,28,.55)}
 .ak-rq{font-size:15px;font-weight:700;margin:12px 0 8px}
 .ak-r{display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:17px;color:var(--ink)}
 .ak-r>span:first-child{flex:none;font-size:13px;font-weight:700;color:var(--ink2)}
+.ak-rv{flex:1;min-width:0}
 .ak-ol,.ak-ul{display:grid;gap:4px;min-width:0}
 .ak-ol>div{display:flex;gap:10px;align-items:baseline}
 .ak-ol i{flex:none;font-style:normal;font-weight:700;color:var(--pen-ink);min-width:1.2em}
 .ak-ul>div{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
 .ak-ul b::after{content:" ←";color:var(--ink2);font-weight:400}
-.ak-in-a{padding:0 4px;text-decoration:underline;text-decoration-color:var(--pen);text-decoration-thickness:2px;text-underline-offset:.25em}
+/* الكلمة الصحيحة في الفراغ: بلون القلم وخط عريض، بلا خط تحتها ولا فوقها */
+.ak-in-a,.fb .ak-in-a{display:inline;padding:0 3px;font-size:inherit;font-weight:700;color:var(--pen-ink)}
 .gr-list div.a1{align-items:flex-start}
 .gr-list div.a1 .tick{margin-top:6px}
 
@@ -925,8 +929,8 @@ html.vs-on{overflow:hidden}
 .vs-h{position:relative;min-height:0;overflow:auto;display:grid;background:rgb(36,38,47)}
 .vs-h.p0{box-shadow:inset 0 5px 0 #3B55FF}
 .vs-h.p1{box-shadow:inset 0 5px 0 #FFB627}
-.vs.stack .vs-h.p1{transform:rotate(180deg)}
-.vs.stack.solo .vs-h.p1{transform:none;box-shadow:inset 0 -5px 0 #FFB627}
+/* النصفان معتدلان دائمًا: لا يُقلب نصٌّ فيه لفظ الجلالة أو كلمة قرآنية */
+.vs.stack .vs-h.p1{box-shadow:inset 0 -5px 0 #FFB627}
 .vs-h.won{background:rgb(30,38,84)}
 .vs-in{display:flex;flex-direction:column;gap:10px;justify-content:center;width:100%;max-width:640px;margin-inline:auto;padding:16px 16px 12px}
 .vs-who{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -937,7 +941,8 @@ html.vs-on{overflow:hidden}
 .vs-o{display:grid;gap:8px}
 .vs-b{min-height:48px;padding:8px 14px;border-radius:10px;border:2px solid rgba(243,239,230,.5);background:rgb(45,48,59);color:rgb(243,239,230);font-size:16.5px;line-height:1.6;text-align:center;touch-action:manipulation}
 .vs-b.ok{border-color:rgb(243,239,230);background:rgb(243,239,230);color:rgb(21,22,28);font-weight:700}
-.vs-b.no{border-style:dashed;opacity:.6;text-decoration:line-through}
+/* الخيار الخاطئ: حدّ متقطع وخفوت، بلا خط فوق النص (القلم لا يمرّ على لفظ الجلالة ولا على ﷺ) */
+.vs-b.no{border-style:dashed;opacity:.5}
 .vs-h.lock .vs-b:not(.ok):not(.no),.vs-h.frz .vs-b:not(.ok):not(.no){opacity:.4}
 .vs-s{min-height:1.6em;font-size:15px;color:rgb(185,188,201)}
 .vs-w{font-size:14px;line-height:1.6;color:rgb(185,188,201)}
@@ -1045,7 +1050,7 @@ html.vs-on{overflow:hidden}
 .xp-d li a b{display:block;color:var(--chalk);font-size:15.5px;line-height:1.6}
 .xp-d li a small{display:block;color:var(--chalk2);font-size:13.5px}
 .xp-d li a:hover b{text-decoration:underline}
-.xp-d li:has(.sk-c[aria-pressed="true"]) a b{text-decoration:line-through;opacity:.7}
+.xp-d li:has(.sk-c[aria-pressed="true"]) a{opacity:.6}
 @media (prefers-reduced-motion:reduce){.sk-br i,.sk-tm .fg{transition:none!important}}
 
 
