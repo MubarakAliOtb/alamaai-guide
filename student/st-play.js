@@ -250,15 +250,16 @@
   P.feud = {
     pool(D, ls) { const ids = new Set(ls.map(l => l.id)); return (D.ff || []).filter(x => ids.has(x.l)); },
     start(ctx) {
-      const rounds = shuffle(this.pool(ctx.D, ctx.ls)).slice(0, 5), N = rounds.length; let i = 0, total = 0, got = 0, all = 0;
+      /* مجموع الجولة مئة إلا حيث تتساوى نقاط البنود (أسماء لها مكانتها، وأركان)، فيُحسب من بنودها */
+      const rounds = shuffle(this.pool(ctx.D, ctx.ls)).slice(0, 5), N = rounds.length, mx = r => r.a.reduce((s, x) => s + x[1], 0), MAX = rounds.reduce((s, r) => s + mx(r), 0); let i = 0, total = 0, got = 0, all = 0;
       const show = () => { const r = rounds[i]; ctx.box.innerHTML = '<div class="pg">' + top('<b>الجولة ' + (i + 1) + ' من ' + N + '</b>', '<span class="pb-n">نقاطي ' + total + '</span>') + '<div class="card pq"><p class="pq-h">من درس: ' + esc(r.t) + '</p><p class="ak-kind">أعدّد من الذاكرة</p><p class="qq">' + rt(r.q) + '</p><p class="ak-tip">في القائمة ' + ST.cnt(r.a.length, 'بند واحد', 'بندان', 'بنود', 'بندًا') + '. أعدّدها في نفسي أو أكتبها، ثم أكشف وأقارن.</p>' +
         '<textarea class="field ak-pad" rows="3" aria-label="ما أتذكره" placeholder="أكتب ما أتذكره هنا إن شئت؛ لا يُحفظ."></textarea><ol class="ff-l">' + r.a.map((x, j) => '<li><button type="button" class="ff-b" data-j="' + j + '" aria-pressed="false" disabled><span class="ff-n">' + (j + 1) + '</span><span class="ff-t">…………</span><b>' + x[1] + '</b></button></li>').join('') + '</ol>' +
         '<p class="ak-tip" id="ffT" hidden>أضغط كل بند ذكرتُه بمعناه، ثم أحتسب نقاطي.</p><div class="qacts"><span></span><button type="button" class="btn pri" data-rev>أكشف البنود</button></div></div></div>'; };
       ctx.box.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.quit != null) return quit(ctx, b); const r = rounds[i];
         if (b.dataset.rev != null) { $$('.ff-b', ctx.box).forEach((x, j) => { x.disabled = false; $('.ff-t', x).innerHTML = rt(r.a[j][0]); }); $('#ffT', ctx.box).hidden = false; const pad = $('.ak-pad', ctx.box); if (pad) pad.readOnly = true; b.textContent = 'أحتسب نقاطي'; delete b.dataset.rev; b.dataset.sum = 1; return; }
         if (b.dataset.j) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); return; }
-        if (b.dataset.sum) { let p = 0; $$('.ff-b', ctx.box).forEach((x, j) => { x.disabled = true; if (x.getAttribute('aria-pressed') === 'true') { p += r.a[j][1]; got++; } }); all += r.a.length; total += p; $('.pb-n', ctx.box).textContent = 'نقاطي ' + total; $('#ffT', ctx.box).textContent = 'لي في هذه الجولة ' + p + ' ' + nPts(p) + ' من 100.'; b.textContent = i + 1 >= N ? 'أرى نتيجتي' : 'الجولة التالية'; delete b.dataset.sum; b.dataset.nx = 1; return; }
-        if (b.dataset.nx) { i++; if (i >= N) return over(ctx, { big: total, unit: 'من ' + N * 100, line: 'التعداد من الذاكرة تدريب على أسئلة «اذكر» و«عدّد» في الاختبار.', stats: [[got + ' من ' + all, 'بنود ذكرتُها']], score: total }); show(); up(ctx); } };
+        if (b.dataset.sum) { let p = 0; $$('.ff-b', ctx.box).forEach((x, j) => { x.disabled = true; if (x.getAttribute('aria-pressed') === 'true') { p += r.a[j][1]; got++; } }); all += r.a.length; total += p; $('.pb-n', ctx.box).textContent = 'نقاطي ' + total; $('#ffT', ctx.box).textContent = 'لي في هذه الجولة ' + p + ' ' + nPts(p) + ' من ' + mx(r) + '.'; b.textContent = i + 1 >= N ? 'أرى نتيجتي' : 'الجولة التالية'; delete b.dataset.sum; b.dataset.nx = 1; return; }
+        if (b.dataset.nx) { i++; if (i >= N) return over(ctx, { big: total, unit: 'من ' + MAX, line: 'التعداد من الذاكرة تدريب على أسئلة «اذكر» و«عدّد» في الاختبار.', stats: [[got + ' من ' + all, 'بنود ذكرتُها']], score: total }); show(); up(ctx); } };
       show(); up(ctx);
     }
   };
