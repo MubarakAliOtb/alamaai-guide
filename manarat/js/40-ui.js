@@ -11,6 +11,7 @@
     UI.close(true); opt = opt || {};
     var w = document.createElement('div'); w.className = opt.cls == null ? 'wrap' : opt.cls; w.innerHTML = html; root.appendChild(w);
     cur = { el: w, opt: opt }; G.locked = 1;
+    MNR.$$('.fly').forEach(function (f) { flyPlace(f, true); });
     if (!G.touch) { var f = w.querySelector('[data-focus]') || w.querySelector('.btn.pri') || w.querySelector('button'); if (f) try { f.focus({ preventScroll: true }); } catch (e) { } }
     return w;
   };
@@ -23,7 +24,22 @@
       (o.noX ? '' : '<button class="sh-x" data-act="close" aria-label="إغلاق">' + ic('x', 18) + '</button>') + '</div>' + body + '</div>';
   }
   UI.sheet = sheet;
-  UI.fly = function (text) { var el = document.createElement('div'); el.className = 'fly'; el.textContent = text; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 1150); };
+  /* أثر المكافأة العابر. واللوحة مفتوحة يظهر فوق حافتها العليا ويصعد عنها، فلا يعبر فوق نصّها (وقد يكون فيه آية أو حديث)؛
+     وإن لم يبقَ فوقها متسع (هاتف بالعرض) صار إشعارًا قصيرًا في أعلى الشاشة إن لم يكن فيها إشعار. وفي المضمار يبقى تحت لوحة السؤال.
+     يُحسب موضعه ثانية بعد اكتمال رسم اللوحة، وعند فتح لوحة والأثر ما زال ظاهرًا (live). */
+  function flyPlace(el, live) {
+    if (!el.parentNode) return;
+    var sh = cur && cur.el.querySelector('.sheet'), rq = !sh && document.getElementById('raceQ'), r, t;
+    if (sh) {
+      r = sh.getBoundingClientRect(); if (!live) el.classList.add('up');
+      if (r.top < 24) { t = $('#toast'); if (t && t.hidden) MNR.toast(esc(el.textContent), 1200); el.remove(); return; }
+      el.style.top = Math.max(0, r.top - (el.classList.contains('up') ? 40 : 54)) + 'px';
+    } else if (rq) { r = rq.getBoundingClientRect(); el.style.top = Math.max(window.innerHeight * 0.38, r.bottom + 54) + 'px'; }
+  }
+  UI.fly = function (text) {
+    var el = document.createElement('div'); el.className = 'fly'; el.textContent = text;
+    document.body.appendChild(el); flyPlace(el); requestAnimationFrame(function () { flyPlace(el, true); }); setTimeout(function () { el.remove(); }, 1150);
+  };
   function bar(a, b) { return '<div class="bar"><i style="width:' + Math.round(100 * a / Math.max(1, b)) + '%"></i></div>'; }
 
   /* ---------- شاشة البداية ---------- */
@@ -40,7 +56,7 @@
       '<div class="t-acts">' + (P ? '<button class="btn pri lg" data-act="continue">' + ic('play') + ' تابع الرحلة</button><span class="hint">' + esc(P.name) + ' · الصف ' + MNR.GRADES[P.grade] + ' · المستوى ' + lv + '</span>' : '<button class="btn pri lg" data-act="new">' + ic('play') + ' ابدأ الرحلة</button>') +
       (list.length ? '<button class="link" data-act="players">' + (P ? 'لاعب آخر' : 'اللاعبون على هذا الجهاز') + ' ' + ic('arrow', 16) + '</button>' : '') + '</div>' +
       (MNR.data.manifest.note ? '<p class="hint" style="margin-top:10px">' + esc(MNR.data.manifest.note) + '</p>' : '') +
-      (store.ok ? '' : '<p class="hint" style="margin-top:10px;color:var(--gold)">هذا المتصفح لا يحفظ التقدّم (التصفح الخاص أو التخزين مغلق): ما تنجزه يضيع عند إغلاق الصفحة.</p>') +
+      (store.ok ? '' : '<p class="hint" style="margin-top:10px;color:var(--acc-ink)">هذا المتصفح لا يحفظ التقدّم (التصفح الخاص أو التخزين مغلق): ما تنجزه يضيع عند إغلاق الصفحة.</p>') +
       (s2open ? (P && P.season >= 2 ? '' : '<div class="t-side"><span class="kicker">الموسم الثاني · ' + MNR.seasonInfo(2).term + '</span><b>' + esc(MNR.seasonInfo(2).name) + '</b><p>انطلق الموسم الثاني: محطات ' + MNR.seasonInfo(2).term + ' مفتوحة الآن.</p><button class="btn sm" data-act="s2go">' + ic('flag', 16) + ' ابدأ الموسم الثاني</button></div>') :
       '<div class="t-side"><span class="kicker">الموسم الثاني · ' + MNR.SEASON2.term + '</span><b>' + MNR.SEASON2.name + '</b><p>' + MNR.SEASON2.line + '</p>' +
       (booked ? '<span class="chip acc">' + ic('check', 14) + ' مقعدك محجوز</span> <button class="link" data-act="teaser">التفاصيل</button>' : '<button class="btn sm" data-act="teaser">' + ic('flag', 16) + ' قريبًا · احجز مقعدك</button>') + '</div>') + '</div>';
@@ -257,7 +273,7 @@
     if (n === 50) MNR.award('pearl50'); if (n === W.pearls.length) MNR.award('pearlAll'); UI.hud();
   });
   MNR.on('level', function (lv) {
-    var r = MNR.PASS.filter(function (x) { return x.lv === lv; })[0]; MNR.snd('level'); G.cheer(); G.burst(G.player.x, G.player.y + 1.6, G.player.z, '#A78BFA', 26, 3.4, 4);
+    var r = MNR.PASS.filter(function (x) { return x.lv === lv; })[0]; MNR.snd('level'); G.cheer(); G.burst(G.player.x, G.player.y + 1.6, G.player.z, '#9DB0FF', 26, 3.4, 4);
     MNR.toast('المستوى ' + lv + (r ? ' · مكافأة: ' + MNR.passLabel(r) : '') + ' · ' + MNR.titleOf(lv), 3600); UI.hud();
   });
   MNR.on('badge', function (b) { setTimeout(function () { MNR.toast(ic(b.ic, 18) + ' وسام جديد: ' + b.name, 3200); MNR.snd('chest'); }, 900); });
@@ -343,7 +359,7 @@
     var id = b.dataset.id, p;
     if (id === 'harbor') p = { x: 0, z: 166, yaw: Math.PI }; else if (id === 'center') p = { x: 0, z: 34, yaw: Math.PI };
     else { var bc = MNR.beacon(id), q = W.P(bc.a, 86); p = { x: q.x, z: q.z, yaw: bc.ry }; }
-    UI.close(); G.teleport(p.x, p.z, p.yaw); G.ride = false; MNR.snd('gate'); G.burst(p.x, G.player.y + 1, p.z, '#A78BFA', 24, 3, 3);
+    UI.close(); G.teleport(p.x, p.z, p.yaw); G.ride = false; MNR.snd('gate'); G.burst(p.x, G.player.y + 1, p.z, '#9DB0FF', 24, 3, 3);
   };
 
   /* ---------- الدفتر: المهام، ومسار الموسم، والأوسمة ---------- */

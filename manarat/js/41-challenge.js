@@ -62,11 +62,12 @@
     R.cur.n = items.length;
     return '<div class="seq" id="chSeq" data-empty="' + T('اضغط العناصر بالترتيب الصحيح', 'اضغطي العناصر بالترتيب الصحيح') + '"></div><div class="pool" id="chPool">' + idx.map(function (j) { return '<button class="opt" data-act="chIt" data-j="' + j + '"><span class="k"></span><span>' + items[j] + '</span></button>'; }).join('') + '</div>';
   }
+  /* مكسب الخبرة يُكتب في صندوق التعليل نفسه (لا أثرًا عابرًا فوق اللوحة): فلا يمرّ شيء فوق السؤال وخياراته */
   function settle(ok, why) {
     var it = R.items[R.k], P = store.player(); R.cur.done = true;
-    if (ok) { R.ok++; R.combo++; R.best = Math.max(R.best, R.combo); var xp = Math.round((10 + Math.min(R.combo - 1, 5) * 2) * (R.rep ? 0.4 : 1)); R.xp += xp; if (!R.rep) R.pearls++; MNR.snd('ok'); UI.fly('+' + xp + ' خبرة'); G.burst(G.player.x, G.player.y + 1.9, G.player.z, '#34D399', 10, 2, 3); if (R.combo === 6) MNR.award('combo6'); }
+    if (ok) { R.ok++; R.combo++; R.best = Math.max(R.best, R.combo); var xp = Math.round((10 + Math.min(R.combo - 1, 5) * 2) * (R.rep ? 0.4 : 1)); R.xp += xp; if (!R.rep) R.pearls++; MNR.snd('ok'); G.burst(G.player.x, G.player.y + 1.9, G.player.z, '#FFB627', 10, 2, 3); if (R.combo === 6) MNR.award('combo6'); }
     else { R.wrong++; R.combo = 0; MNR.snd('no'); if (it.k === 'q' && it.i != null) R.missed.push(it.i); R.why.push(why); }
-    $('#chFeed').innerHTML = '<div class="feed' + (ok ? '' : ' no') + '"><b>' + (ok ? MNR.pick([T('أحسنتَ.', 'أحسنتِ.'), 'إجابة صحيحة.', T('بارك الله فيك.', 'بارك الله فيكِ.'), 'أصبت.']) : MNR.pick(['ليست هذه.', T('راجع التعليل.', 'راجعي التعليل.'), 'تحتاج مراجعة.'])) + '</b>' + (why ? rich(why) : '') + '</div>';
+    $('#chFeed').innerHTML = '<div class="feed' + (ok ? '' : ' no') + '"><b>' + (ok ? MNR.pick([T('أحسنتَ.', 'أحسنتِ.'), 'إجابة صحيحة.', T('بارك الله فيك.', 'بارك الله فيكِ.'), 'أصبت.']) + ' <span class="gain">+' + xp + ' خبرة</span>' : MNR.pick(['ليست هذه.', T('راجع التعليل.', 'راجعي التعليل.'), 'تحتاج مراجعة.'])) + '</b>' + (why ? rich(why) : '') + '</div>';
     var hb = UI.el().querySelector('[data-act="chHint"]'); if (hb) hb.hidden = true; $('#chCheck').hidden = true;
     var nx = $('#chNext'); nx.hidden = false; if (!G.touch) nx.focus(); nx.scrollIntoView({ block: 'nearest' });
   }
@@ -74,6 +75,8 @@
     if (R.cur.done) return; var it = R.items[R.k], o = R.cur.opts[+b.dataset.j];
     MNR.$$('.opt', UI.el()).forEach(function (x) { x.disabled = true; var oo = R.cur.opts[+x.dataset.j]; if (oo.ok) x.classList.add('ok'); });
     if (!o.ok) b.classList.add('no');
+    /* علامة القلم بجوار الجواب، إلا إذا حمل الخيار نصًّا شرعيًّا (آية أو نصًّا بين علامتي تنصيص): فحدّه يكفي */
+    MNR.$$('.opt.ok,.opt.no', UI.el()).forEach(function (x) { if (!x.querySelector('.q-ay') && !/[«﴿]/.test(x.textContent)) x.classList.add('mk'); });
     settle(o.ok, it.k === 'case' ? it.c.r : it.q.why);
   };
   acts.chHint = function (b) {
@@ -192,7 +195,7 @@
   /* ---------- ساحة التحدي الكبرى ---------- */
   CH.final = function () {
     var P = store.player(), items = MNR.composeFinal(), need = Math.ceil(items.length * 0.78);
-    R = { mode: 'final', items: items, need: need, b: { css: '#34D399', place: 'الساحة الكبرى' } };
+    R = { mode: 'final', items: items, need: need, b: { css: '#FFB627', place: 'الساحة الكبرى' } };
     UI.open(UI.sheet('ساحة التحدي الكبرى', '<p>' + items.length + ' سؤالًا من المنارات السبع كلها. ' + T('تحتاج', 'تحتاجين') + ' ' + need + ' إجابة صحيحة لتنال شهادة الموسم.</p>' +
       (P.fin && P.fin.passed ? '<p class="note acc" style="margin-top:10px">اجتزتها من قبل (' + P.fin.ok + ' من ' + P.fin.n + '). يمكنك تحسين نتيجتك.</p>' : '<p class="note" style="margin-top:10px">الأسئلة تتبدل في كل محاولة، ولا عقوبة على الإعادة.</p>') +
       '<div class="sh-foot"><button class="btn pri lg" data-act="chGo" data-focus>' + ic('play') + ' ' + T('ادخل الساحة', 'ادخلي الساحة') + '</button><button class="btn" data-act="close">ليس الآن</button></div>', { kicker: 'ختام الموسم الأول' }));
@@ -203,7 +206,7 @@
     if (pass) {
       if (!was || R.ok > P.fin.ok) P.fin = { passed: true, ok: R.ok, n: n, date: was ? P.fin.date : MNR.today() };
       if (!was) { MNR.addXP(300); MNR.addPearls(50); } MNR.award('final'); store.save(); W.refresh(); UI.hud(); UI.quest();
-      G.cheer(); MNR.snd('beacon'); var t = 0, iv = setInterval(function () { t++; G.burst(G.player.x + (Math.random() - 0.5) * 6, G.player.y + 3, G.player.z + (Math.random() - 0.5) * 6, MNR.pick(['#34D399', '#A78BFA', '#E9C46A']), 22, 5, 7); if (t > 9) clearInterval(iv); }, 300);
+      G.cheer(); MNR.snd('beacon'); var t = 0, iv = setInterval(function () { t++; G.burst(G.player.x + (Math.random() - 0.5) * 6, G.player.y + 3, G.player.z + (Math.random() - 0.5) * 6, MNR.pick(['#FFB627', '#9DB0FF', '#F3EFE6']), 22, 5, 7); if (t > 9) clearInterval(iv); }, 300);
       UI.open(UI.sheet(T('مبارك! أنت ألمعي الساحة', 'مبارك! أنتِ ألمعيّة الساحة'), '<div class="res"><div class="big">' + MNR.frac(R.ok, n) + '</div><p>اجتزت ساحة التحدي الكبرى، وأتممت ' + MNR.seasonTitle(P.season) + '.</p>' +
         '<div class="chips">' + (was ? '' : '<span class="chip">+300 خبرة</span><span class="chip acc">' + ic('pearl', 14) + ' +50</span><span class="chip">شخصية حارس المنارات</span>') + '</div></div>' +
         '<div class="sh-foot"><button class="btn pri lg" data-act="cert" data-focus>' + ic('cert') + ' ' + T('استلم شهادتك', 'استلمي شهادتك') + '</button></div>', { noX: true, kicker: 'ختام ' + MNR.seasonTitle(P.season) }));
@@ -217,5 +220,5 @@
   acts.finalAgain = function () { UI.close(true); CH.final(); };
 
   /* ---------- تحدي اليوم ---------- */
-  CH.daily = function () { var items = MNR.composeDaily(); if (!items.length) { MNR.toast('اجتز محطتين أولًا'); return; } R = { mode: 'daily', items: items, b: { css: '#34D399' } }; begin(items); };
+  CH.daily = function () { var items = MNR.composeDaily(); if (!items.length) { MNR.toast('اجتز محطتين أولًا'); return; } R = { mode: 'daily', items: items, b: { css: '#FFB627' } }; begin(items); };
 })();

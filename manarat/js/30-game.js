@@ -30,7 +30,7 @@
     avatar = G.avatar = new MNR.Avatar(); scene.add(avatar.group); avatar.group.visible = false;
     buddy = G.buddy = MNR.makeDrone('#34D399'); buddy.userData.hex = '#34D399'; scene.add(buddy); buddy.visible = false;
     /* عمود ضوء فوق المهمة الحالية */
-    beamT = G.targetBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 60, 8, 1, true), new THREE.MeshBasicMaterial({ color: B.col('#34D399'), transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    beamT = G.targetBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 60, 8, 1, true), new THREE.MeshBasicMaterial({ color: B.col('#FFB627'), transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     beamT.visible = false; scene.add(beamT);
     fxInit(); bindInput(); G.resize(); window.addEventListener('resize', G.resize);
     document.addEventListener('visibilitychange', function () { if (document.hidden) inp.keys = {}; });
@@ -271,9 +271,9 @@
       var pr = MNR.prog.beacon(b.id), fx = W.beaconFx[b.id]; x.fillStyle = b.css; x.globalAlpha = pr.lit ? 1 : 0.55; x.beginPath(); x.arc(o + fx.x * s, o + fx.z * s, (big ? 9 : 7) * s * (big ? 1 : 1.4), 0, TAU); x.fill(); x.globalAlpha = 1;
       if (pr.lit) { x.strokeStyle = '#FFFFFF'; x.lineWidth = 2 * s; x.stroke(); }
     });
-    W.stations.forEach(function (S) { x.fillStyle = S.state === 'done' ? '#34D399' : (S.state === 'open' ? S.b.css : '#8E8AA8'); x.beginPath(); x.arc(o + S.x * s, o + S.z * s, (big ? 3.2 : 4.4) * s, 0, TAU); x.fill(); if (big && S.state === 'open') { x.strokeStyle = '#1E1B4B'; x.lineWidth = 1; x.stroke(); } });
-    if (G.target) { var T = G.target; x.strokeStyle = '#34D399'; x.lineWidth = (big ? 2 : 3) * (big ? 1 : s * 3); x.beginPath(); x.arc(o + T.x * s, o + T.z * s, (big ? 8 : 10) * s, 0, TAU); x.stroke(); }
-    x.save(); x.translate(o + pl.x * s, o + pl.z * s); x.rotate(-pl.yaw + Math.PI); x.fillStyle = '#FFFFFF'; x.strokeStyle = '#1E1B4B'; x.lineWidth = big ? 2 : 1.5; var k = big ? 9 : 7; x.beginPath(); x.moveTo(0, -k); x.lineTo(k * 0.7, k * 0.8); x.lineTo(0, k * 0.35); x.lineTo(-k * 0.7, k * 0.8); x.closePath(); x.fill(); x.stroke(); x.restore();
+    W.stations.forEach(function (S) { x.fillStyle = S.state === 'done' ? '#1E33D8' : (S.state === 'open' ? S.b.css : '#8A8D99'); x.beginPath(); x.arc(o + S.x * s, o + S.z * s, (big ? 3.2 : 4.4) * s, 0, TAU); x.fill(); if (big && S.state === 'open') { x.strokeStyle = '#15161C'; x.lineWidth = 1; x.stroke(); } });
+    if (G.target) { var T = G.target, tw = (big ? 2 : 3) * (big ? 1 : s * 3); x.beginPath(); x.arc(o + T.x * s, o + T.z * s, (big ? 8 : 10) * s, 0, TAU); x.strokeStyle = '#15161C'; x.lineWidth = tw + (big ? 2.5 : 2); x.stroke(); x.strokeStyle = '#FFB627'; x.lineWidth = tw; x.stroke(); }
+    x.save(); x.translate(o + pl.x * s, o + pl.z * s); x.rotate(-pl.yaw + Math.PI); x.fillStyle = '#FFFFFF'; x.strokeStyle = '#15161C'; x.lineWidth = big ? 2 : 1.5; var k = big ? 9 : 7; x.beginPath(); x.moveTo(0, -k); x.lineTo(k * 0.7, k * 0.8); x.lineTo(0, k * 0.35); x.lineTo(-k * 0.7, k * 0.8); x.closePath(); x.fill(); x.stroke(); x.restore();
   };
   var miniT = 0;
   function miniTick(dt) { miniT -= dt; if (miniT > 0 || G.mode !== 'play') return; miniT = 0.15; var cv = MNR.$('#mini'); if (cv && cv.offsetParent !== null) G.drawMap(cv, false); }

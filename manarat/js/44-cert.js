@@ -1,11 +1,12 @@
 /* ================= «نداء المنارات» — الشهادة (manarat/js/44-cert.js) =================
    شهادة تقدير رقمية تُرسم على لوحة: اسم المتعلم وصفه وموسمه وما أنجز، وعبارة «هديتك بانتظارك من معلمك»،
-   ورمز يتحقق منه المعلم من لوحته. بلا اسم الدليل ولا اسم معدّه (كل ما يُطبع للصف بلا أسماء). */
+   ورمز يتحقق منه المعلم من لوحته. بلا اسم الدليل ولا اسم معدّه (كل ما يُطبع للصف بلا أسماء).
+   ألوانها من هوية الدليل: ورق الدفتر، وحبر للنص، وقلم أزرق للاسم والشعار، وأثر كهرماني واحد خلف العبارة الأبرز. */
 (function () {
   'use strict';
   var MNR = window.MNR, T = MNR.T, $ = MNR.$, ic = MNR.ic, store = MNR.store, UI = MNR.ui, acts = UI.acts, prog = MNR.prog;
   var FRAMED = MNR.FRAMED;
-  var C = MNR.cert = {}, INK = '#1E1B4B', PUR = '#6D28D9', MINT = '#34D399', MUTED = '#5B5880', LINE = '#D4D1E6', F = '"Alm Sans Arabic", Tahoma, sans-serif';
+  var C = MNR.cert = {}, INK = '#15161C', PEN = '#1E33D8', AMBER = '#FFB627', MUTED = '#565A6B', LINE = '#D9D5CC', PAPER = '#FFFDF8', F = '"Alm Sans Arabic", Tahoma, sans-serif';
 
   function data() {
     var P = store.player(), pack = MNR.data.pack, stars = prog.stars(), date = (P.fin && P.fin.date) || MNR.today();
@@ -21,32 +22,36 @@
     var fs = 35, L; do { x.font = '400 ' + fs + 'px ' + F; L = linesOf(x, text, maxW); fs -= 1; } while (L.length > 2 && fs > 24);
     L.forEach(function (l, i) { x.fillText(l, cx, y + i * lh); }); return y + 2 * lh;
   }
+  /* أثر القلم العريض (من آثار الهوية، مرسوم على مساحة 440×74)، يُمدّ على عرض العبارة */
+  var MARK = 'M430 14.8C308 8.7 132 14.6 14 8.9L4 37C2 51.8 6 63.6 12 68.1C132 61.2 308 71.9 424 63.6L436 41.4C438 29.6 436 19.2 430 14.8Z';
   function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   C.draw = function (cv) {
     var d = data(), x = cv.getContext('2d'), Wd = cv.width, Hd = cv.height, cx = Wd / 2, fem = d.g === 'f';
-    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, Wd, Hd);
+    x.fillStyle = PAPER; x.fillRect(0, 0, Wd, Hd);
     x.strokeStyle = INK; x.lineWidth = 3; rr(x, 34, 34, Wd - 68, Hd - 68, 28); x.stroke(); x.strokeStyle = LINE; x.lineWidth = 2; rr(x, 50, 50, Wd - 100, Hd - 100, 18); x.stroke();
     /* شعار المنارة */
-    var ly = 118; x.fillStyle = PUR; rr(x, cx - 44, ly - 44, 88, 88, 20); x.fill();
+    var ly = 118; x.fillStyle = PEN; rr(x, cx - 44, ly - 44, 88, 88, 20); x.fill();
     x.fillStyle = '#FFFFFF'; x.beginPath(); x.moveTo(cx - 13, ly + 28); x.lineTo(cx - 8, ly - 8); x.lineTo(cx + 8, ly - 8); x.lineTo(cx + 13, ly + 28); x.closePath(); x.fill(); x.fillRect(cx - 18, ly + 26, 36, 6);
-    x.fillStyle = MINT; x.fillRect(cx - 11, ly - 22, 22, 13); x.beginPath(); x.moveTo(cx - 14, ly - 22); x.lineTo(cx, ly - 34); x.lineTo(cx + 14, ly - 22); x.closePath(); x.fill();
+    x.fillStyle = AMBER; x.fillRect(cx - 11, ly - 22, 22, 13); x.beginPath(); x.moveTo(cx - 14, ly - 22); x.lineTo(cx, ly - 34); x.lineTo(cx + 14, ly - 22); x.closePath(); x.fill();
     x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     x.fillStyle = MUTED; x.font = '700 30px ' + F; x.fillText(MNR.NAME + ' · ' + MNR.seasonTitle(d.season) + ': ' + d.seasonName, cx, 212);
     x.fillStyle = INK; x.font = '700 92px ' + F; x.fillText('شهادة تقدير', cx, 318);
     x.fillStyle = MUTED; x.font = '400 34px ' + F; x.fillText(fem ? 'تُمنح للمتعلمة' : 'تُمنح للمتعلم', cx, 386);
     var fs = 84; x.font = '700 ' + fs + 'px ' + F; while (x.measureText(d.name).width > Wd - 360 && fs > 44) { fs -= 4; x.font = '700 ' + fs + 'px ' + F; }
-    x.fillStyle = PUR; x.fillText(d.name, cx, 482);
-    x.strokeStyle = LINE; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 330, 512); x.lineTo(cx + 330, 512); x.stroke();
+    x.fillStyle = PEN; x.fillText(d.name, cx, 482);
+    x.strokeStyle = LINE; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 330, 522); x.lineTo(cx + 330, 522); x.stroke();   // تحت أذيال الحروف لا عليها
     x.fillStyle = INK; x.font = '400 35px ' + F;
     var y = twoLines(x, (fem ? 'لإتمامها' : 'لإتمامه') + ' تحديات دروس التربية الإسلامية والقرآن الكريم للصف ' + d.gradeName + ' في ' + d.term + ' ' + d.year + '، و' + (fem ? 'إيقادها' : 'إيقاده') + ' منارات الجزيرة، و' + (fem ? 'اجتيازها' : 'اجتيازه') + ' ساحة التحدي الكبرى.', cx, 574, Wd - 360, 58);
     /* المنارات السبع */
-    var by = y + 12, n = MNR.BEACONS.length; MNR.BEACONS.forEach(function (b, i) { var bx = cx + (i - (n - 1) / 2) * 62; x.fillStyle = b.css; x.beginPath(); x.arc(bx, by, 15, 0, 6.3); x.fill(); x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(bx, by, 6, 0, 6.3); x.fill(); });
+    var by = y + 12, n = MNR.BEACONS.length; MNR.BEACONS.forEach(function (b, i) { var bx = cx + (i - (n - 1) / 2) * 62; x.fillStyle = b.css; x.beginPath(); x.arc(bx, by, 15, 0, 6.3); x.fill(); x.fillStyle = PAPER; x.beginPath(); x.arc(bx, by, 6, 0, 6.3); x.fill(); });
     /* الأرقام */
     var st = [['النجوم', d.stars + ' / ' + d.max], ['صناديق الحكمة', d.chests + ' / ' + d.chestsN], ['الأوسمة', String(d.badges)], ['المستوى', String(d.lv)]], sy = by + 88, sw = 270;
     st.forEach(function (s, i) { var sx = cx + ((st.length - 1) / 2 - i) * sw; x.fillStyle = INK; x.font = '700 46px ' + F; x.direction = 'ltr'; x.fillText(s[1], sx, sy); x.direction = 'rtl'; x.fillStyle = MUTED; x.font = '400 26px ' + F; x.fillText(s[0], sx, sy + 38); });
     /* العبارة الأبرز */
-    var gy = sy + 66, gw = 900, gh = 108; x.fillStyle = '#ECFDF5'; rr(x, cx - gw / 2, gy, gw, gh, 22); x.fill(); x.strokeStyle = MINT; x.lineWidth = 3; rr(x, cx - gw / 2, gy, gw, gh, 22); x.stroke();
-    x.fillStyle = '#065F46'; x.font = '700 54px ' + F; x.fillText(fem ? 'هديتكِ بانتظاركِ من معلمتكِ' : 'هديتك بانتظارك من معلمك', cx, gy + 73);
+    var gy = sy + 66, gh = 108, gift = fem ? 'هديتكِ بانتظاركِ من معلمتكِ' : 'هديتك بانتظارك من معلمك'; x.font = '700 54px ' + F;
+    var gw = Math.min(Wd - 320, x.measureText(gift).width + 150); x.fillStyle = 'rgba(255,182,39,.62)';
+    try { x.save(); x.translate(cx - gw / 2, gy + 4); x.scale(gw / 440, (gh - 8) / 74); x.fill(new Path2D(MARK)); x.restore(); } catch (e) { x.restore(); rr(x, cx - gw / 2, gy + 14, gw, gh - 28, 12); x.fill(); }
+    x.fillStyle = INK; x.fillText(gift, cx, gy + 73);
     /* التذييل */
     var fy = Hd - 88; x.font = '400 26px ' + F; x.fillStyle = MUTED; x.textAlign = 'right';
     [['التاريخ:', d.date.replace(/-/g, '/'), fy], ['رمز التحقق:', d.code, fy - 38]].forEach(function (r) {

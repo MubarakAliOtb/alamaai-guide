@@ -60,7 +60,7 @@
       init: function () { var p = MNR.pick(['العلم نور', 'من جد وجد', 'الوقت كالسيف']), k = 3 + Math.floor(Math.random() * 20); return { plain: p, k: k, c: shift(p, k), try: 0 }; },
       html: function (s) {
         return '<div class="ciph">' + s.c + '</div><div class="pzb"><button class="btn sm" data-act="pz" data-v="-">' + ic('next', 16) + ' أرجِع حرفًا</button><span class="chip">الإزاحة: ' + s.try + '</span><button class="btn sm" data-act="pz" data-v="+">قدّم حرفًا ' + ic('arrow', 16) + '</button></div>' +
-          '<div class="ciph" style="border-color:var(--pri-t)">' + shift(s.c, -s.try) + '</div><button class="btn pri" data-act="pz" data-v="ok">هذه هي الحكمة</button>';
+          '<div class="ciph" style="border-color:var(--pen)">' + shift(s.c, -s.try) + '</div><button class="btn pri" data-act="pz" data-v="ok">هذه هي الحكمة</button>';
       },
       on: function (s, d) { if (d.v === '+') s.try = (s.try + 1) % 28; else if (d.v === '-') s.try = (s.try + 27) % 28; else if (d.v === 'ok') { if (shift(s.c, -s.try) === s.plain) return true; s.msg = 'لم تُقرأ بعد. واصل تحريك الحروف.'; } return false; }
     },
@@ -70,7 +70,7 @@
       skill: 'تجزئة المشكلة: لتنقل ثلاثة، انقل اثنين أولًا. الحل الكبير مبنيّ على حل أصغر منه.', hint: 'أقل عدد من النقلات 7. ابدأ بنقل الحمل الأصغر إلى المحطة الثالثة.',
       init: function () { return { p: [[3, 2, 1], [], []], sel: -1, n: 0 }; },
       html: function (s) {
-        var C = ['', '#34D399', '#A78BFA', '#E9C46A'];
+        var C = ['', '#F3EFE6', '#9DB0FF', '#3B55FF'];
         return '<div class="pegs">' + s.p.map(function (pg, i) { return '<button class="peg' + (s.sel === i ? ' sel' : '') + '" data-act="pz" data-v="' + i + '" aria-label="المحطة ' + (i + 1) + '">' + pg.map(function (d) { return '<span class="disk" style="width:' + (30 + d * 22) + '%;background:' + C[d] + '"></span>'; }).join('') + '</button>'; }).join('') + '</div><span class="hint">النقلات: ' + s.n + ' · اضغط محطة لترفع أعلى حمل فيها، ثم المحطة التي تضعه عليها.</span>';
       },
       on: function (s, d) {
@@ -119,7 +119,7 @@
       t: 'صدى الإيقاع', s: 'تضيء اللوحات الأربع بتسلسل. انتظر حتى ينتهي ثم أعِده كما هو. يطول التسلسل من 3 إلى 6.',
       skill: 'التجزئة للحفظ: قسّم التسلسل الطويل مقاطع قصيرة، كما تُحفظ الآيات مقطعًا مقطعًا.', hint: 'ردّد التسلسل في نفسك مقاطع: اثنتين اثنتين.',
       init: function () { return { len: 3, seq: [], at: 0, play: false, started: false }; },
-      html: function (s) { var C = ['#34D399', '#A78BFA', '#E9C46A', '#58A6FF']; return '<span class="chip">الطول: ' + s.len + ' من 6</span><div class="pads">' + C.map(function (c, i) { return '<button class="pad" style="--c:' + c + '" data-act="pz" data-v="' + i + '" id="pad' + i + '" aria-label="لوحة ' + (i + 1) + '"></button>'; }).join('') + '</div><button class="btn pri" data-act="pz" data-v="go"' + (s.play ? ' disabled' : '') + '>' + (s.started ? 'أعد العرض' : 'ابدأ العرض') + '</button>'; },
+      html: function (s) { var C = ['#7FDDB9', '#9DB0FF', '#FFB627', '#F3EFE6']; return '<span class="chip">الطول: ' + s.len + ' من 6</span><div class="pads">' + C.map(function (c, i) { return '<button class="pad" style="--c:' + c + '" data-act="pz" data-v="' + i + '" id="pad' + i + '" aria-label="لوحة ' + (i + 1) + '"></button>'; }).join('') + '</div><button class="btn pri" data-act="pz" data-v="go"' + (s.play ? ' disabled' : '') + '>' + (s.started ? 'أعد العرض' : 'ابدأ العرض') + '</button>'; },
       keep: true,
       on: function (s, d) {
         function flash(i, ms) { var el = $('#pad' + i); if (!el) return; el.classList.add('lit'); MNR.snd(['tap', 'gate', 'ok', 'pearl'][i]); later(function () { el.classList.remove('lit'); }, ms); }
