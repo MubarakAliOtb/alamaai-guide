@@ -35,7 +35,7 @@ function html(h){const S='<section class="al-hero2"',i0=h.indexOf(S);if(i0<0)ret
     <div class="al-rv" style="--d:.06s"><b class="al-count mk-num" data-n="${T}">${T}</b><span>${alN(T,'أداة','أداة','أدوات')} صفية</span></div>
     <div class="al-rv" style="--d:.12s"><b class="al-count mk-num" data-n="${nP}">${nP}</b><span>${alN(nP,'جزءًا','جزء','أجزاء')} في ${nD} ${alN(nD,'بابًا','باب','أبواب')}</span></div>
     ${lab?`<div class="al-rv" style="--d:.18s"><b class="al-count mk-num" data-n="${lab}">${lab}</b><span>${alN(lab,'موقفًا','موقف','مواقف')} للتدرّب</span></div>`:''}</div></div>
-  <div class="al-wrap al-sec"><div class="mkh-stu al-rv"><a class="mkh-stu-a" href="student/index.html">${mkI('backpack',58)}<span><b>ركن الطالب</b><small>صفحة لطلابك برابط مباشر: بوصلة لمهارات التعلّم، وحقيبة لكل درس، وشجيرات وملخصات تُحمَّل. بلا اسم ولا حساب.</small></span><span class="mkh-stu-go">${gzF('افتح الركن','افتحي الركن')} ←</span></a><button type="button" class="al-lk mkh-stu-c" data-stucopy>${gzF('انسخ رابطه لطلابك','انسخي رابطه لطلابك')}</button></div></div>
+  <div class="al-wrap al-sec"><div class="mkh-stu al-rv"><a class="mkh-stu-a" href="student/index.html">${mkI('backpack',58)}<span><b>دليل الطالب الألمعي</b><small>صفحة لطلابك برابط مباشر: بوصلة لمهارات التعلّم، وحقيبة لكل درس، وشجيرات وملخصات تُحمَّل، وألعاب على دروسهم. بلا اسم ولا حساب.</small></span><span class="mkh-stu-go">${gzF('افتح دليل الطالب','افتحي دليل الطالب')} ←</span></a><button type="button" class="al-lk mkh-stu-c" data-stucopy>${gzF('انسخ رابطه لطلابك','انسخي رابطه لطلابك')}</button></div></div>
   <section class="mkh-band al-bleed al-rv mk-draw"><div class="al-wrap mkh-bg mkh-flip">
     <div class="mkh-btx"><h2><span class="mk-ul">ارتقاء</span>: مهمة لكل موهوب في كل حصة</h2><p>لكل حصة في «دروسي» مهمة ارتقاء جاهزة، بنصّها والسمة التي تخدمها في الموهوب.</p><button type="button" class="mkh-btn" data-alirt="">مهمة الحصة المختارة ←</button></div>
     ${img('rocket',1800,900,'(min-width:900px) 34vw, 86vw','صاروخ من أقلام',1.6)}</div></section>
@@ -48,6 +48,6 @@ function html(h){const S='<section class="al-hero2"',i0=h.indexOf(S);if(i0<0)ret
 return {html};
 })();
 {const AL1=alTodayHTML;alTodayHTML=function(){const h=AL1.apply(this,arguments);try{return MKH.html(h)}catch(e){return h}}}
-/* «ركن الطالب»: نسخ رابطه المباشر */
+/* «دليل الطالب الألمعي» (كان «ركن الطالب»): نسخ رابطه المباشر */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stucopy]');if(!b)return;const u=new URL('student/',location.href.split('#')[0]).href,ok=()=>{const t=b.textContent;b.textContent='نُسخ الرابط';setTimeout(()=>{b.textContent=t},1800)};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,()=>{prompt('رابط ركن الطالب',u)});else prompt('رابط ركن الطالب',u)});
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,()=>{prompt('رابط دليل الطالب الألمعي',u)});else prompt('رابط دليل الطالب الألمعي',u)});

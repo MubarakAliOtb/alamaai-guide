@@ -5054,7 +5054,7 @@ html[data-model="2"] .mkh .al-fbk .mk-i{--s:40px}
   html[data-model="2"] .mkh-stats>div:nth-child(3){border-inline-start:0}
   html[data-model="2"] .mkh-stats>div:nth-child(n+3){border-top:1px solid var(--s-line)}
 }
-/* شريط «ركن الطالب»: خط شعري فوقه وتحته، وأيقونة مرسومة، ورابط مباشر */
+/* شريط «دليل الطالب الألمعي»: خط شعري فوقه وتحته، وأيقونة مرسومة، ورابط مباشر */
 html[data-model="2"] .mkh-stu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;border-block:1px solid var(--s-line);padding-block:22px}
 html[data-model="2"] .mkh-stu-a{flex:1 1 420px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 20px;text-decoration:none;color:var(--s-ink)}
 html[data-model="2"] .mkh-stu-a b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.4}
@@ -22110,8 +22110,8 @@ const TK_T=[
  ['cup','مسابقة الكأس','ai-trophy','لعبة المنهج بالمراحل والكأس: يتدرج فيها الطالب على دروس صفه كلها، من السادس إلى التاسع','#bag/cup','g'],
 /* «نداء المنارات» (v148): مغامرة ثلاثية الأبعاد مستقلة في manarat/، يلعبها المتعلم على جهازه. محتواها من مصادر الدليل عبر m2/manarat_data.py */
  ['manarat','نداء المنارات','ai-compass','مغامرة ثلاثية الأبعاد يلعبها المتعلم على جهازه: يجتاز تحديات دروس صفه فيوقد سبع منارات، وفي ختامها شهادة يعرضها عليك','manarat/index.html','g',2,'','افتح اللعبة'],
-/* «ركن الطالب» (v153): صفحة مستقلة في student/ يفتحها الطالب على جهازه برابط مباشر. بياناتها من مصادر الدليل عبر m2/st_build.js */
- ['student','ركن الطالب','ai-sprout','صفحة لطلابك برابط مباشر: بوصلة لمهارات التعلّم، وحقيبة لكل درس فيها تمارين وأوراق وأفكار، وشجيرات وملخصات تُحمَّل PDF أو صورًا. بلا اسم ولا حساب','student/index.html','a',2,'','افتح الركن'],
+/* «دليل الطالب الألمعي» (v153، واسمه «ركن الطالب» حتى v160): صفحة مستقلة في student/ يفتحها الطالب على جهازه برابط مباشر. بياناتها من مصادر الدليل عبر m2/st_build.js */
+ ['student','دليل الطالب الألمعي','ai-sprout','صفحة لطلابك برابط مباشر: بوصلة لمهارات التعلّم، وحقيبة لكل درس فيها تمارين وأوراق وأفكار، وشجيرات وملخصات تُحمَّل PDF أو صورًا، وألعاب على دروسهم. بلا اسم ولا حساب','student/index.html','a',2,'','افتح دليل الطالب'],
  ['diwan','ديوانية الأسئلة','ai-diwan','فريقان وست فئات من المنهج بأسئلة من ٢٠٠ إلى ٦٠٠ نقطة، وثلاث وسائل مساعدة لكل فريق، وأنت الحكم: من أجاب؟','#tk/diwan','g',2],
  ['hive','خلية المعرفة','ai-hex','فريقان يتسابقان على وصل الخلايا: لكل خلية سؤال، والفوز لمن يكمل طريقه أولًا','#tk/hive','g',1],
  ['summit','سلّم القمة','ai-peak','عشر درجات إلى القمة بمخيمين وحبلَي أمان وثلاث وسائل مساعدة، للصف كله أو لفريقين','#tk/summit','g',1],
@@ -29142,7 +29142,7 @@ function html(h){const S='<section class="al-hero2"',i0=h.indexOf(S);if(i0<0)ret
     <div class="al-rv" style="--d:.06s"><b class="al-count mk-num" data-n="${T}">${T}</b><span>${alN(T,'أداة','أداة','أدوات')} صفية</span></div>
     <div class="al-rv" style="--d:.12s"><b class="al-count mk-num" data-n="${nP}">${nP}</b><span>${alN(nP,'جزءًا','جزء','أجزاء')} في ${nD} ${alN(nD,'بابًا','باب','أبواب')}</span></div>
     ${lab?`<div class="al-rv" style="--d:.18s"><b class="al-count mk-num" data-n="${lab}">${lab}</b><span>${alN(lab,'موقفًا','موقف','مواقف')} للتدرّب</span></div>`:''}</div></div>
-  <div class="al-wrap al-sec"><div class="mkh-stu al-rv"><a class="mkh-stu-a" href="student/index.html">${mkI('backpack',58)}<span><b>ركن الطالب</b><small>صفحة لطلابك برابط مباشر: بوصلة لمهارات التعلّم، وحقيبة لكل درس، وشجيرات وملخصات تُحمَّل. بلا اسم ولا حساب.</small></span><span class="mkh-stu-go">${gzF('افتح الركن','افتحي الركن')} ←</span></a><button type="button" class="al-lk mkh-stu-c" data-stucopy>${gzF('انسخ رابطه لطلابك','انسخي رابطه لطلابك')}</button></div></div>
+  <div class="al-wrap al-sec"><div class="mkh-stu al-rv"><a class="mkh-stu-a" href="student/index.html">${mkI('backpack',58)}<span><b>دليل الطالب الألمعي</b><small>صفحة لطلابك برابط مباشر: بوصلة لمهارات التعلّم، وحقيبة لكل درس، وشجيرات وملخصات تُحمَّل، وألعاب على دروسهم. بلا اسم ولا حساب.</small></span><span class="mkh-stu-go">${gzF('افتح دليل الطالب','افتحي دليل الطالب')} ←</span></a><button type="button" class="al-lk mkh-stu-c" data-stucopy>${gzF('انسخ رابطه لطلابك','انسخي رابطه لطلابك')}</button></div></div>
   <section class="mkh-band al-bleed al-rv mk-draw"><div class="al-wrap mkh-bg mkh-flip">
     <div class="mkh-btx"><h2><span class="mk-ul">ارتقاء</span>: مهمة لكل موهوب في كل حصة</h2><p>لكل حصة في «دروسي» مهمة ارتقاء جاهزة، بنصّها والسمة التي تخدمها في الموهوب.</p><button type="button" class="mkh-btn" data-alirt="">مهمة الحصة المختارة ←</button></div>
     ${img('rocket',1800,900,'(min-width:900px) 34vw, 86vw','صاروخ من أقلام',1.6)}</div></section>
@@ -29155,9 +29155,9 @@ function html(h){const S='<section class="al-hero2"',i0=h.indexOf(S);if(i0<0)ret
 return {html};
 })();
 {const AL1=alTodayHTML;alTodayHTML=function(){const h=AL1.apply(this,arguments);try{return MKH.html(h)}catch(e){return h}}}
-/* «ركن الطالب»: نسخ رابطه المباشر */
+/* «دليل الطالب الألمعي» (كان «ركن الطالب»): نسخ رابطه المباشر */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stucopy]');if(!b)return;const u=new URL('student/',location.href.split('#')[0]).href,ok=()=>{const t=b.textContent;b.textContent='نُسخ الرابط';setTimeout(()=>{b.textContent=t},1800)};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,()=>{prompt('رابط ركن الطالب',u)});else prompt('رابط ركن الطالب',u)});
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,()=>{prompt('رابط دليل الطالب الألمعي',u)});else prompt('رابط دليل الطالب الألمعي',u)});
 
 /* ===== «سبورة العرض» (v154، m2/lxb.js): يكسو مخرج lsScrHTML الإخراج الجديد (m2/lxb.css) =====
    لا يغيّر نصًّا ولا تفاعلًا. يفعل أربعة أشياء في نص الشاشة قبل عرضها:
@@ -29296,7 +29296,7 @@ fdExportPptxM2=async function(PG,L,sv,gi){const p=new PG();p.layout='LAYOUT_WIDE
      السلّم لا يُحوَّل إلى درجة: درجة الاختبار الشفوي وتوزيعها للتوجيه الفني (اللائحة الشاملة ص 64).
    - نتيجة العام: (ف1 + ف2) ÷ 2، وشرطا 50 من 100 و12.5 من 50 لمعدل الامتحانين (اللائحة الشاملة ص 113، 121).
    البيانات في بيانات الشعبة نفسها (BG.data[cid].rs) فتدخل النسخة الاحتياطية، والدرجات في d.grades كما كانت؛ ودرجة القسمين تُكتب في h1 و h2
-   ومجموعهما في خانة البند حين يكتملان. لا يُرسل شيء، ولا تسجيل صوتيًّا هنا: تسجيل الطالب لتلاوته يبقى معه في «ركن الطالب». */
+   ومجموعهما في خانة البند حين يكتملان. لا يُرسل شيء، ولا تسجيل صوتيًّا هنا: تسجيل الطالب لتلاوته يبقى معه في «دليل الطالب الألمعي». */
 const RS=(()=>{
 const W=['part','hw','beh','proj'];
 const CM=Object.fromEntries(BG_COMP.map(c=>[c.k,c]));
@@ -29488,7 +29488,7 @@ function vTas(S){const d=bgD(),G=segs(),qn=bgSubj==='quran';
     <tbody>${S.map(s=>{const hz=d.hifz[s.id]||{};return `<tr><th scope="row" class="b-st">${esc(s.name)}</th>${G.map(g=>cell(s,g)).join('')}<td><b class="b-num">${N(G.filter(g=>hz[g.id]==='m').length)} / ${N(G.length)}</b></td></tr>`}).join('')}</tbody>
     <tfoot><tr><th scope="row">لم يُسمَّع بعد</th>${G.map(g=>`<td class="b-num">${N(sum(g).z)}</td>`).join('')}<td></td></tr></tfoot></table></div>
    <details class="rs-set"><summary>أضف ${qn?'مقطعًا':'حديثًا'} من عندك</summary>${cusForm()}</details>
-   <p class="b-note rs-foot">الانتقال إلى مقطع جديد عند «متمكّن» فأعلى في الحفظ والأداء. ${gzF('وتسجيل الطالب لتلاوته أداة تقويم ذاتي تبقى معه','وتسجيل الطالبة لتلاوتها أداة تقويم ذاتي تبقى معها')} في «ركن الطالب»: يُقبل تسميعًا تكوينيًّا، لا بديلًا عن الجلسة التي تُرصد بها الدرجة، ولا يُحفظ هنا ولا يُرفع إلى حساب شخصي.</p></div>`}
+   <p class="b-note rs-foot">الانتقال إلى مقطع جديد عند «متمكّن» فأعلى في الحفظ والأداء. ${gzF('وتسجيل الطالب لتلاوته أداة تقويم ذاتي تبقى معه','وتسجيل الطالبة لتلاوتها أداة تقويم ذاتي تبقى معها')} في «دليل الطالب الألمعي»: يُقبل تسميعًا تكوينيًّا، لا بديلًا عن الجلسة التي تُرصد بها الدرجة، ولا يُحفظ هنا ولا يُرفع إلى حساب شخصي.</p></div>`}
 const cusForm=()=>`<div class="rs-new"><label>${bgSubj==='quran'?'السورة والآيات':'عنوان الحديث'}<input class="b-in" id="rsSegT" maxlength="60" placeholder="${bgSubj==='quran'?'مثل: الملك 1–5':'مثل: من حسن إسلام المرء'}"></label><button class="b-btn b-primary" data-rs="segadd">${bgSvg('plus')} أضف</button></div>`;
 function tsDlg(sid,gid){locz();const s=bgById(sid),g=segs().find(x=>x.id===gid);if(!s||!g)return;const d=bgD(),v=(d.hifz[sid]||{})[gid]||'',H=tsOf(sid,gid),isQ=g.k==='q',RUB=isQ?TIL:TIL.slice(0,1),TG=isQ?TAGQ:TAGH;
   bgDlg(`<div class="b-dlg-head"><h3>${esc(s.name)} · ${esc(g.t)}</h3><button class="b-x" data-bg="dlgx" aria-label="إغلاق">✕</button></div><div class="b-dlg-body rs-dlg" data-sid="${sid}" data-g="${esc(gid)}">
