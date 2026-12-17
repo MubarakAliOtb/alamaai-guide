@@ -4,19 +4,19 @@
    - الصفحة وبياناتها (دروس الصفوف، وفهرس البحث، وفصول الدليل، وقائمة الملفات): الأحدث من الشبكة أولًا، والمحفوظ إن غابت الشبكة أو لم يكتمل وصول الملف كله
      خلال ثلاث ثوانٍ (v104: كانت المهلة على أول الاستجابة لا على جسمها، فيعلق المعلم على الشبكة البطيئة بعد كل نشرة). والجديد يُحفظ في الخلفية فيظهر في الزيارة التالية.
      ولا يُعاد حفظ ملف لم يتغير (ETag نفسه). وطلب الصفحة يبدأ مع تشغيل ملف الخدمة (navigation preload) حيث يتاح.
-   - الخطوط والصور والمكتبات: المحفوظ أولًا، ويُحدَّث في الخلفية.
+   - الخطوط والصور والمكتبات: المحفوظ أولًا، ويُحدَّث في الخلفية. (v118: ملفات «ركن الطالب» وبياناته الأحدث أولًا كالصفحة.)
    - المقاطع: تُجاب طلبات المدى (Range) من الملف المحفوظ كاملًا إن وُجد، وإلا فمن الشبكة.
    - لا تُعترض: الحقائب التدريبية وملفات الدروس PDF (كبيرة، وتُنزَّل إلى الجهاز عند طلبها)، ولا أي موقع آخر، ولا أي طلب غير GET.
    اسم المخزن ثابت (alm-v1) فلا يضيع المحفوظ عند تحديث هذا الملف؛ يتغير الاسم فقط إن تغيّرت بنية المحفوظ. لا يُحفظ فيه شيء من بيانات المعلم ولا طلابه. */
 'use strict';
-const SW_VER = '117';
+const SW_VER = '118';
 const CACHE = 'alm-v1';
 const ROOT = new URL('./', self.location).pathname;
 const CDN = ['https://cdnjs.cloudflare.com', 'https://cdn.jsdelivr.net'];
 const CORE = ['./', 'offline.json', 'manifest.webmanifest', 'm2/mk-fav-32.png', 'm2/mk-fav-192.png', 'm2/mk-touch-180.png', 'm2/mk-app-192.png', 'm2/mk-app-512.png',
   'fonts/AlmSansArabic-Regular.woff2', 'fonts/AlmSansArabic-Bold.woff2', 'fonts/hafs.woff2', 'fonts/amiri-sym.woff2',
   'm2/mk-logo.svg', 'fonts/m2d-alm-400.woff2', 'fonts/m2d-alm-700.woff2', 'remote/boot.js'];
-const FRESH = /^(?:ls\/s\d\.json|data\/search\.json|data\/parts\/\d+\.html|offline\.json|remote\/(?!boot\.js$)[\w.-]+)$/;
+const FRESH = /^(?:ls\/s\d\.json|data\/search\.json|data\/parts\/\d+\.html|offline\.json|remote\/(?!boot\.js$)[\w.-]+|student\/(?:st[\w-]*\.(?:js|css)|d\/[\w-]+\.json))$/;
 const SKIP = /^(?:vsc\/kits\/|ls\/f\d\/|sw\.js$)/;
 const WAIT = 3000;
 

@@ -79,3 +79,12 @@ html[data-model="2"] .mkh .al-fbk .mk-i{--s:40px}
   html[data-model="2"] .mkh-stats>div:nth-child(3){border-inline-start:0}
   html[data-model="2"] .mkh-stats>div:nth-child(n+3){border-top:1px solid var(--s-line)}
 }
+/* شريط «ركن الطالب»: خط شعري فوقه وتحته، وأيقونة مرسومة، ورابط مباشر */
+html[data-model="2"] .mkh-stu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;border-block:1px solid var(--s-line);padding-block:22px}
+html[data-model="2"] .mkh-stu-a{flex:1 1 420px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 20px;text-decoration:none;color:var(--s-ink)}
+html[data-model="2"] .mkh-stu-a b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.4}
+html[data-model="2"] .mkh-stu-a small{display:block;font-size:16px;line-height:1.7;color:var(--s-ink2);max-width:40em}
+html[data-model="2"] .mkh-stu-go{font-weight:700;color:var(--s-pen-ink);white-space:nowrap}
+html[data-model="2"] .mkh-stu-a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em}
+html[data-model="2"] .mkh-stu-c{background:none;border:0;cursor:pointer;font:inherit;font-weight:700;min-height:44px;padding:0 4px}
+@media (max-width:640px){html[data-model="2"] .mkh-stu-a{grid-template-columns:auto 1fr}html[data-model="2"] .mkh-stu-go{grid-column:2}}
