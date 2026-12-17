@@ -16,4 +16,6 @@ MK.use(root=>{
   ds.forEach(a=>{a.dataset.mk='1';const s=a.querySelector('svg.vx-dic');if(!s)return;const u=s.querySelector('use'),id=u?(u.getAttribute('href')||'').replace(/^.*#/,''):'';
     const h=(a.getAttribute('href')||'').slice(1),n=SK_D[id]||SK_HREF[h]||'idea';const t=document.createElement('template');t.innerHTML=mkI(n,56);s.replaceWith(t.content.firstChild)});
   MK.hand(root,'.vh .kicker, .bnd .bnd-k, .lb-head .eyebrow, .part-hero .eyebrow',46);
+  /* وسوم البطاقات والعناوين الصغيرة: بخط اليد حين تخلو من الأرقام والنص الشرعي فقط */
+  MK.hand(root,'.card .tag, .solc .tag, .duo .gcard .chip, .abox-k, .min h2, .rail-box h4',28);
 });

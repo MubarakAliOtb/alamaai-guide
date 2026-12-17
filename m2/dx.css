@@ -59,8 +59,9 @@ html[data-model="2"] .dx .dx-lab small{font-size:14.5px;color:var(--s-ink2)}
 html[data-model="2"] .dx .dx-lab>.ic{width:16px;height:16px;color:var(--s-ink3)}
 html[data-model="2"] .dx .fd-empty{margin-top:22px;border-radius:8px;box-shadow:none;border:1px solid var(--s-line);background:var(--s-paper)}
 @media (max-width:899px){
-  html[data-model="2"] .dx-top{grid-template-columns:minmax(0,1fr);gap:24px}
-  html[data-model="2"] .dx-ph{max-width:280px;justify-self:start;margin-inline-start:10px}
+  html[data-model="2"] .dx-top{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:10px}
+  html[data-model="2"] .dx-ph{max-width:232px;justify-self:start;margin-inline-start:10px}
+  html[data-model="2"] .dx-head h2{margin-bottom:8px}
 }
 @media (max-width:640px){
   html[data-model="2"] .dx .dx-it summary{grid-template-columns:48px minmax(0,1fr)}

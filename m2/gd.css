@@ -127,8 +127,8 @@ html[data-model="2"] .gd-det summary span{grid-column:2;font-size:14.5px;line-he
 html[data-model="2"] .gd-det>.kbh-in{padding:6px 4px 22px}
 
 @media (max-width:899px){
-  html[data-model="2"] .gd-head{grid-template-columns:minmax(0,1fr);gap:26px}
-  html[data-model="2"] .gd-ph{max-width:300px;justify-self:start;margin-inline-start:10px}
+  html[data-model="2"] .gd-head{grid-template-columns:minmax(0,1fr);gap:20px}
+  html[data-model="2"] .gd-ph{max-width:250px;justify-self:start;margin-inline-start:10px}
   html[data-model="2"] .gd .hero-grid{grid-template-columns:minmax(0,1fr)}
   html[data-model="2"] :is(.gd,.gd-all) .kbp-g{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
