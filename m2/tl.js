@@ -11,7 +11,7 @@ const SP=[['#bag/map','bag','حقيبة الصف','طلابك ونقاطهم و�
 /* مجموعات كل لحظة: [العنوان، معرّفات الأدوات]. ما لم يُذكر هنا يظهر في مجموعة «أدوات أخرى» آخر القسم */
 const GR={b:[['أبدأ يومي',['setup','today','planner','plan','book','subs']],['أُعدّ الاختبار',['quiz','final','custom','spec']],['أجهّز أوراقي ووسائلي',['choice','lmap','think','forms','rubric','xw']],['أُثري الدرس',['qima','rawi','radio','prompt']],['أستعين',['kid','ask','check']]],
   d:[['أعرض وأدير',['run','decks','kit','stations','seat']],['أحاور وأفكّر',['qabas','probe','build','cases','timeline']],['أحفّظ وأتلو',['hifzd','tajw']],['أقوّم وأحفّز',['live','review','jar','proj']]],
-  a:[['أوثّق',['log','proof','folio','sfolio','wcard']],['أحلّل وأعالج',['tana','plans','fbk','hifz','slog']],['أتواصل وأحفظ',['report','parent','backup']]]};
+  a:[['أوثّق',['log','proof','folio','sfolio','wcard']],['أحلّل وأعالج',['tana','plans','fbk','hifz','slog']],['أتواصل وأحفظ',['report','parent','backup']],['لطلابي',['student']]]};
 const norm=x=>fdNorm(x||'');
 function row(t,pins){const on=pins.includes(t.id);
   return `<li class="tl-r" data-m="${t.m}" data-q="${esc(norm(t.name+' '+t.desc+' '+(t.by||'')))}"><a class="tl-a" href="${t.href}"${t.id==='book'?' data-book':''}>${mkToolI(t.id,44)}<span class="tl-t"><b>${esc(t.name)}</b><small>${esc(t.desc)}</small>${t.by?`<small class="tl-by">${esc(TK_FUN.name)}، إعداد وتطوير: <bdi>${esc(t.by)}</bdi></small>`:''}</span></a>
