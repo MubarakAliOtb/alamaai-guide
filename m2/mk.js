@@ -7,7 +7,7 @@ const mkI=(n,s)=>`<svg class="mk-i"${s?` style="--s:${s}px"`:''} aria-hidden="tr
 const MK_TI={setup:'settings',today:'date',planner:'notebook',plan:'idea-to-plan',book:'book-marked',subs:'letter',quiz:'exit-ticket',final:'manuscript',custom:'checklist',spec:'summary',
   choice:'classify',lmap:'mind-map',think:'think',forms:'layout',rubric:'stairs',xw:'puzzle',qima:'seedling',rawi:'isnad',radio:'megaphone',prompt:'handwriting',kid:'solo',ask:'ask',check:'approved',
   run:'whistle',decks:'board',kit:'stopwatch',stations:'footsteps',seat:'desk-student',qabas:'lantern',probe:'question-answer',build:'blocks',cases:'scale',timeline:'road',hifzd:'memorize',tajw:'tajweed',
-  live:'results',review:'read-page',jar:'treasure',proj:'binoculars',log:'notepad',proof:'folder',folio:'award-shield',sfolio:'gem',wcard:'camera',tana:'bars',plans:'target',fbk:'comment',hifz:'mushaf',
+  live:'results',review:'read-page',jar:'treasure',proj:'binoculars',rasd:'done',log:'notepad',proof:'folder',folio:'award-shield',sfolio:'gem',wcard:'camera',tana:'bars',plans:'target',fbk:'comment',hifz:'mushaf',
   slog:'write',report:'document',parent:'send',backup:'download',cup:'trophy',manarat:'journey-map',student:'backpack',diwan:'discussion',feud:'podium',hive:'blocks',summit:'summit',pairs:'cards',arena:'flag',grid:'classify',
   duel:'pair',spot:'magnifier',meteor:'excellence',boat:'paper-boat',fort:'award-shield',tug:'teamwork',fgroup:'group',fbrain:'brain',friddle:'puzzle',
   bag:'backpack',nb:'bookshelf',vs:'eye',lxd:'journey-map',lessons:'book-open',tools:'backpack',guide:'bookmark',do:'idea'};

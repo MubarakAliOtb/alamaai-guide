@@ -1,0 +1,155 @@
+/* ================= «الرصد» في حقيبة الصف (m2/rs.js) =================
+   الألوان من رموز الهوية (--s-*): دفتر نهارًا وسبورة ليلًا. الحكم بلا أخضر ولا أحمر: الحالة بالكلمة والحدّ والتظليل،
+   وما تحقق من فحص «قبل الاعتماد» علامة بالقلم، وما لم يتحقق دائرة فارغة. */
+html[data-model="2"] .rs-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;margin:2px 0 14px}
+html[data-model="2"] .rs-top .b-chips{margin:0}
+html[data-model="2"] .rs-nav{display:flex;gap:6px 26px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+html[data-model="2"] .rs-nav::-webkit-scrollbar{display:none}
+html[data-model="2"] .rs-nav a{position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;color:var(--s-ink2);text-decoration:none}
+html[data-model="2"] .rs-nav a:hover{color:var(--s-ink)}
+html[data-model="2"] .rs-nav a[aria-current="page"]{color:var(--s-ink)}
+html[data-model="2"] .rs-nav a[aria-current="page"]::after{content:"";position:absolute;inset-inline:-3px;bottom:3px;height:7px;background:var(--s-pen);-webkit-mask:var(--mk-i-underline) 0 0/100% 100% no-repeat;mask:var(--mk-i-underline) 0 0/100% 100% no-repeat}
+html[data-model="2"] .rs-bar{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 18px;margin-bottom:12px}
+html[data-model="2"] .rs-bar h3{margin:0}
+html[data-model="2"] .rs-bar>div:first-child{flex:1 1 420px;min-width:0}
+html[data-model="2"] .rs-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+html[data-model="2"] .rs-bar .rs-acts{margin-top:0}
+html[data-model="2"] .rs-evk{margin:0 0 12px}
+html[data-model="2"] .rs-foot{margin-top:10px}
+html[data-model="2"] .rs-flag{color:var(--s-ink);font-weight:700}
+/* ---------- الجداول ---------- */
+html[data-model="2"] .bag .rs-tbl table{min-width:100%}
+html[data-model="2"] .bag .rs-tbl th[scope="col"] small{display:block;font-weight:400;opacity:.86}
+html[data-model="2"] .bag .rs-tbl th[scope="row"]{position:sticky;inset-inline-start:0;z-index:1;text-align:start;white-space:nowrap;font-weight:700;background:var(--s-paper);color:var(--s-ink)}
+html[data-model="2"] .bag .rs-tbl tbody tr:nth-child(even) th[scope="row"]{background:var(--s-pri-50)}
+html[data-model="2"] .bag .rs-tbl td{text-align:center;vertical-align:middle}
+html[data-model="2"] .bag .rs-tbl .rs-c{vertical-align:top;padding-block:8px}
+html[data-model="2"] .bag .rs-tbl .rs-c input{display:block;margin-inline:auto}
+html[data-model="2"] .bag .rs-tbl tfoot :is(th,td){background:var(--s-sunk)!important;color:var(--s-ink2);font-weight:700;border-top:1px solid var(--s-line2)}
+html[data-model="2"] .rs-ev{display:block;margin:2px auto 0;min-height:26px;padding:2px 6px;border:0;background:none;color:var(--s-pri);font:inherit;font-size:12.5px;line-height:1.5;white-space:nowrap;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;touch-action:manipulation}
+html[data-model="2"] .rs-ev:hover{color:var(--s-ink)}
+html[data-model="2"] .rs-ev.z{color:var(--s-ink3);text-decoration:none}
+html[data-model="2"] .rs-ro b{display:block;font-size:16px;line-height:44px}
+html[data-model="2"] .rs-hp{display:block;font-size:12px;color:var(--s-ink2);white-space:nowrap}
+html[data-model="2"] .rs-part{color:var(--s-ink2);white-space:nowrap}
+html[data-model="2"] .rs-sum{white-space:nowrap}
+html[data-model="2"] .rs-gr{display:inline-block;padding:2px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--s-line2);font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--s-ink)}
+html[data-model="2"] .rs-u90{display:block;margin-top:3px;font-size:12px;color:var(--s-ink2)}
+html[data-model="2"] .rs-cond{font-size:13px;color:var(--s-ink2);text-align:start!important}
+html[data-model="2"] .bag .rs-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--s-sunk);border:0}
+html[data-model="2"] .bag .rs-seg button{min-height:38px;padding:0 14px;border:0!important;border-radius:999px;background:none!important;color:var(--s-ink2)!important;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:none!important}
+html[data-model="2"] .bag .rs-seg button[aria-pressed="true"]{background:var(--s-paper)!important;color:var(--s-pri-d)!important;box-shadow:0 0 0 1px var(--s-pri-200)!important}
+html[data-model="2"] .rs-x{border:0;background:none;color:inherit;opacity:.8;cursor:pointer;padding:2px;margin-inline-start:4px;vertical-align:middle}
+html[data-model="2"] .rs-x svg{width:14px;height:14px}
+html[data-model="2"] .rs-rub td{text-align:start!important;font-size:14px;line-height:1.7;min-width:150px}
+html[data-model="2"] .rs-pj .rs-cr{min-width:150px}
+/* ---------- إعداد القسمين وما يشبهه ---------- */
+html[data-model="2"] .rs-set{margin-top:14px;padding-top:6px;border-top:1px solid var(--s-line)}
+html[data-model="2"] .rs-set>summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--s-pri);cursor:pointer;list-style:none}
+html[data-model="2"] .rs-set>summary::-webkit-details-marker{display:none}
+html[data-model="2"] .rs-set>summary::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(135deg);transition:transform .15s}
+html[data-model="2"] .rs-set[open]>summary::before{transform:rotate(45deg)}
+html[data-model="2"] .rs-ck{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;font-weight:700;color:var(--s-ink);cursor:pointer}
+html[data-model="2"] .rs-ck input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--s-pri)}
+html[data-model="2"] .rs-hcfg{display:flex;flex-wrap:wrap;gap:12px 22px;margin:8px 0 10px}
+html[data-model="2"] .rs-hcfg label,html[data-model="2"] .rs-new label,html[data-model="2"] .rs-lb,html[data-model="2"] .rs-two label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--s-ink2)}
+html[data-model="2"] .rs-hcfg span{display:flex;align-items:center;gap:8px}
+html[data-model="2"] .rs-hcfg small{font-weight:400;white-space:nowrap}
+html[data-model="2"] .rs-lb{max-width:420px;margin:10px 0}
+html[data-model="2"] .rs-new{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin:12px 0}
+html[data-model="2"] .rs-new label:first-child{flex:1 1 260px}
+/* ---------- فحص «قبل الاعتماد» ---------- */
+html[data-model="2"] .rs-chk-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+html[data-model="2"] .rs-chk-h h3{margin:0}
+html[data-model="2"] .rs-chk-h span{font-weight:700;color:var(--s-ink2)}
+html[data-model="2"] .rs-chk-l{list-style:none;margin:10px 0;padding:0;display:grid;gap:2px}
+html[data-model="2"] .rs-chk-l li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .rs-chk-l li:last-child{border-bottom:0}
+html[data-model="2"] .rs-chk-l i{width:26px;height:26px;margin-top:1px}
+html[data-model="2"] .rs-chk-l li.ok i{background:var(--s-pen);-webkit-mask:var(--mk-i-tick) center/contain no-repeat;mask:var(--mk-i-tick) center/contain no-repeat}
+html[data-model="2"] .rs-chk-l li.no i{border:2px solid var(--s-line2);border-radius:50%;width:20px;height:20px;margin:4px 3px}
+html[data-model="2"] .rs-chk-l b{display:block;color:var(--s-ink)}
+html[data-model="2"] .rs-chk-l li.ok b{font-weight:400;color:var(--s-ink2)}
+html[data-model="2"] .rs-chk-l span{display:block;margin-top:2px;font-size:14px;line-height:1.7;color:var(--s-ink2)}
+/* ---------- الشواهد ---------- */
+html[data-model="2"] .rs-pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
+html[data-model="2"] .rs-pb{position:relative;display:grid;gap:2px;min-height:64px;padding:10px 14px;text-align:start;border:1px solid var(--s-line2);border-radius:10px;background:var(--s-paper);color:var(--s-ink);font:inherit;cursor:pointer;touch-action:manipulation}
+html[data-model="2"] .rs-pb:hover{border-color:var(--s-pri)}
+html[data-model="2"] .rs-pb small{font-size:13px;color:var(--s-ink2)}
+html[data-model="2"] .rs-pb.nx{border-color:var(--s-pri-200);background:var(--s-pri-50)}
+html[data-model="2"] .rs-pb em{position:absolute;inset-block-start:8px;inset-inline-end:10px;font-style:normal;font-family:var(--f-hand);font-size:14px;color:var(--s-pen-ink)}
+html[data-model="2"] .rs-log{list-style:none;margin:10px 0 0;padding:0}
+html[data-model="2"] .rs-log li{position:relative;padding:10px 0;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .rs-log li:last-child{border-bottom:0}
+html[data-model="2"] .rs-log li>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-inline-end:48px}
+html[data-model="2"] .rs-log li>div span{font-size:13.5px;color:var(--s-ink2)}
+html[data-model="2"] .rs-log li p{margin:2px 0 0;font-size:14.5px;line-height:1.7;color:var(--s-ink2);padding-inline-end:48px}
+html[data-model="2"] .rs-log li>.b-btn{position:absolute;inset-block-start:8px;inset-inline-end:0;min-width:40px;min-height:40px;padding:0;justify-content:center}
+html[data-model="2"] .rs-hwl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+html[data-model="2"] .rs-hwb{display:grid;gap:2px;width:100%;min-height:56px;padding:10px 14px;text-align:start;border:1px solid var(--s-line2);border-radius:10px;background:var(--s-paper);color:var(--s-ink);font:inherit;cursor:pointer}
+html[data-model="2"] .rs-hwb[aria-expanded="true"]{border-color:var(--s-pri);box-shadow:inset 0 0 0 1px var(--s-pri)}
+html[data-model="2"] .rs-hwb small{font-size:13px;color:var(--s-ink2)}
+html[data-model="2"] .rs-st{display:grid;margin-top:6px}
+html[data-model="2"] .rs-sr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .rs-sr:last-child{border-bottom:0}
+html[data-model="2"] .rs-sr>b{flex:1 1 150px;color:var(--s-ink)}
+html[data-model="2"] .rs-opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+html[data-model="2"] .rs-opts button{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--s-line2);background:var(--s-paper);color:var(--s-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+html[data-model="2"] .rs-opts button:hover{border-color:var(--s-pri)}
+html[data-model="2"] .rs-opts button[aria-pressed="true"]{background:var(--s-pri-100);border-color:var(--s-pri);color:var(--s-pri-d)}
+html[data-model="2"] .rs-opts .rs-c input{width:76px}
+/* ---------- التسميع ---------- */
+html[data-model="2"] .bag .rs-ts th[scope="col"]{min-width:104px}
+html[data-model="2"] .rs-tb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:96px;min-height:40px;padding:4px 10px;border-radius:8px;border:1px solid var(--s-line);background:none;color:var(--s-ink3);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;touch-action:manipulation}
+html[data-model="2"] .rs-tb:hover{border-color:var(--s-pri);color:var(--s-ink)}
+html[data-model="2"] .rs-tb.s-m{border:1px solid var(--s-pri-200);background:var(--s-pri-100);color:var(--s-pri-d)}
+html[data-model="2"] .rs-tb.s-r{border:1.5px solid var(--s-ink2);background:var(--s-paper);color:var(--s-ink)}
+html[data-model="2"] .rs-tb.s-x{border:1px solid var(--s-line);background:var(--s-sunk);color:var(--s-ink2)}
+html[data-model="2"] .rs-tb small{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--s-paper);box-shadow:inset 0 0 0 1px var(--s-line2);font-size:11.5px;color:var(--s-ink2)}
+/* مثبّت الحفظ: حالات التسميع بلغة سجل التسميع نفسها، لا أخضر ولا أحمر للحكم */
+html[data-model="2"] .hz-rec .hz-sum .hz-sm{color:var(--s-pri-d);background:var(--s-pri-100)}
+html[data-model="2"] .hz-rec .hz-sum .hz-sr{color:var(--s-ink);background:var(--s-paper);box-shadow:inset 0 0 0 1.5px var(--s-ink2)}
+html[data-model="2"] .hz-rec .hz-sum .hz-sx{color:var(--s-ink2);background:var(--s-sunk);box-shadow:inset 0 0 0 1px var(--s-line)}
+html[data-model="2"] #hzStu .hz-sb.hz-sm{border-color:var(--s-pri-200);background:var(--s-pri-100)}
+html[data-model="2"] #hzStu .hz-sb.hz-sm small{color:var(--s-pri-d)}
+html[data-model="2"] #hzStu .hz-sb.hz-sr{border:1.5px solid var(--s-ink2);background:var(--s-paper)}
+html[data-model="2"] #hzStu .hz-sb.hz-sr small{color:var(--s-ink)}
+html[data-model="2"] #hzStu .hz-sb.hz-sx{border-color:var(--s-line);background:var(--s-sunk)}
+html[data-model="2"] #hzStu .hz-sb.hz-sx small{color:var(--s-ink2)}
+/* ---------- النوافذ ---------- */
+html[data-model="2"] .rs-dlg{display:grid;gap:16px}
+html[data-model="2"] .rs-f{display:grid;gap:8px;min-width:0}
+html[data-model="2"] .rs-crit{display:grid;gap:6px;padding:8px 0;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .rs-crit:last-of-type{border-bottom:0}
+html[data-model="2"] .rs-crit>b{color:var(--s-ink)}
+html[data-model="2"] .rs-lv button{font-size:13.5px;padding:0 11px}
+html[data-model="2"] .rs-desc{min-height:1.5em;font-size:13.5px;line-height:1.6;color:var(--s-ink2)}
+html[data-model="2"] .rs-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html[data-model="2"] .rs-dlg textarea{width:100%;box-sizing:border-box;resize:vertical}
+html[data-model="2"] .rs-dlg select,html[data-model="2"] .rs-dlg input[type="date"]{width:100%;box-sizing:border-box}
+@media (max-width:640px){
+  html[data-model="2"] .rs-nav{gap:6px 20px}
+  html[data-model="2"] .rs-nav a{font-size:16px}
+  html[data-model="2"] .rs-two{grid-template-columns:minmax(0,1fr)}
+  html[data-model="2"] .rs-sr{align-items:flex-start;flex-direction:column}
+  html[data-model="2"] .rs-sr>b{flex:none}
+  html[data-model="2"] .rs-pl{grid-template-columns:minmax(0,1fr)}
+}
+/* صور الطلاب الرمزية بلا تدرّج: قرص بلون الحبر الأزرق الفاتح وحرفا الاسم */
+html[data-model="2"] .bag .b-av{background:var(--s-pri-100);color:var(--s-pri-d)}
+/* ---------- الطباعة: كشف بلا اسم الدليل ---------- */
+#fdPrint .rs-p{font-size:13px;line-height:1.7;color:#15161C}
+#fdPrint .rs-ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:8px;margin-bottom:14px;border-bottom:2px solid #15161C}
+#fdPrint .rs-ph h1{margin:0;font-size:21px;line-height:1.4}
+#fdPrint .rs-ph p{margin:2px 0 0;font-size:13.5px;color:#565A6B}
+#fdPrint .rs-pm{display:grid;gap:2px;text-align:end;font-size:12.5px;color:#565A6B}
+#fdPrint .rs-pt{width:100%;font-size:12.5px}
+#fdPrint .rs-pt :is(th,td){padding:5px 6px;text-align:center;line-height:1.5}
+#fdPrint .rs-pt tbody th{text-align:start;white-space:nowrap;font-weight:700}
+#fdPrint .rs-pt small{font-weight:400}
+#fdPrint .rs-prub td{text-align:start;font-size:13px;line-height:1.7}
+#fdPrint .rs-p h2{margin:14px 0 4px;font-size:15px}
+#fdPrint .rs-pn{margin:0;padding-inline-start:18px;font-size:12.5px;columns:2;column-gap:28px}
+#fdPrint .rs-pc{margin:8px 0 0;font-size:12px;color:#565A6B}
+#fdPrint .rs-pf{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px;font-weight:700;font-size:13px}
+#fdPrint .rs-pf span{padding-bottom:22px;border-bottom:1px dotted #565A6B}
