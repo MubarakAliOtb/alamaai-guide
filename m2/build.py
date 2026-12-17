@@ -36,7 +36,7 @@ ct_css += (M / 'qb.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'qb-d
 ct_css += (M / 'fm.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'fm.js').read_text(encoding='utf-8')
 # «ديوانية الأسئلة» (v143): قسم «التفكير العليا وحل المشكلات» بخمس فئات
 ct_js += '\n' + (M / 'dw2.js').read_text(encoding='utf-8')
-# «سباق الإجابات» (v144): لعبة على نظام Family Feud بجولات الصف من الكتاب (الثامن أولًا، ثم الصفوف الأربعة في v164)، وجولات المعلم (#tk/feud)
+# «سباق الإجابات» (v144): لعبة على نظام Family Feud بجولات الصف من الكتاب (الثامن أولًا، ثم الصفوف الأربعة في v164، ورُوجعت كلها على كتب الطالب في v165)، وجولات المعلم (#tk/feud)
 ct_css += (M / 'ff.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'ff-data.js').read_text(encoding='utf-8') + '\n' + (M / 'ff.js').read_text(encoding='utf-8')
 # «مخطط حصتي» بكتابة أقل (v145): اقتراحات من بنك أسئلة الدرس، ووضع مختصر
 ct_css += (M / 'pl2.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pl2.js').read_text(encoding='utf-8')
