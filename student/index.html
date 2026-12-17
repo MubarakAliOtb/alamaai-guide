@@ -21,7 +21,7 @@
   «دليل الطالب الألمعي» (اسمه «ركن الطالب» حتى v160) رفيق دليل المعلم الألمعي: صفحة مستقلة برابط مباشر يرسله المعلم إلى طلابه.
   لا اسم ولا حساب، ولا يُرسل شيء: ما ينجزه الطالب يُحفظ في جهازه وحده (localStorage)، وسياسة الصفحة أعلاه تمنع أي اتصال خارج الموقع.
   البيانات: student/d/g{6..9}.json و icons.json يبنيها m2/st_build.js من بيانات الدليل نفسها (ls/s*.json وفهرس الدروس وبنك الأسئلة).
-  الملفات: st.css (الهوية)، st.js (النواة والرئيسية وقائمة الدروس)، st-tree.js (الشجيرات وتنزيلها)، st-bag.js (حقيبة الدرس والتمارين والحفظ والأوراق)، st-sum.js (الملخصات المرسومة والمعرضان)، st-compass.js (البوصلة)، st-games.js (الألعاب، v161).
+  الملفات: st.css (الهوية)، st.js (النواة والرئيسية وقائمة الدروس)، st-tree.js (الشجيرات وتنزيلها)، st-bag.js (حقيبة الدرس والتمارين والحفظ والأوراق)، st-sum.js (الملخصات المرسومة والمعرضان)، st-compass.js (البوصلة)، st-games.js (الألعاب، v161)، st-cw.js (الكلمات المتقاطعة، v161).
 -->
 </head>
 <body>
@@ -31,11 +31,12 @@
   <nav class="nav" id="nav" aria-label="أقسام الدليل"></nav>
   <div class="tools">
     <button class="grade" id="gradeBtn" type="button">أختار صفّي</button>
+    <a class="icon-btn" id="mailBtn" href="#" title="الاقتراحات والاستفسارات" aria-label="الاقتراحات والاستفسارات (رسالة إلى بريد المعلم)"></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="أبدّل بين الوضع النهاري والليلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </div>
 </div></header>
 <main id="app" tabindex="-1"><div class="wrap sec"><p class="lead">يُفتح الدليل…</p></div></main>
-<footer class="foot"><div class="wrap"><span>دليل الطالب الألمعي · من «دليل المعلم الألمعي»</span><a href="../">للمعلّم: دليل المعلم الألمعي</a></div></footer>
+<footer class="foot"><div class="wrap"><span>دليل الطالب الألمعي · من «دليل المعلم الألمعي»</span><span class="foot-l"><a id="mailFoot" href="#">الاقتراحات والاستفسارات</a><a href="../">للمعلّم: دليل المعلم الألمعي</a></span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="print"></div>
 <noscript><div class="wrap sec"><p>يحتاج دليل الطالب الألمعي إلى تشغيل JavaScript في المتصفح.</p></div></noscript>
@@ -45,5 +46,6 @@
 <script defer src="st-sum.js"></script>
 <script defer src="st-compass.js"></script>
 <script defer src="st-games.js"></script>
+<script defer src="st-cw.js"></script>
 </body>
 </html>

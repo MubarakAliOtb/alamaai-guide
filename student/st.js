@@ -71,9 +71,13 @@
 
   /* ---------- التنقل ---------- */
   const NAV = [['', 'الرئيسية', 'home'], ['compass', 'البوصلة', 'journey-map'], ['bags', 'الحقائب', 'backpack'], ['trees', 'الشجيرات', 'idea-tree'], ['sums', 'الملخصات', 'summary'], ['games', 'الألعاب', 'puzzle']];
+  /* الاقتراحات والاستفسارات: رسالة جاهزة إلى بريد المعلم الرسمي تُفتح في تطبيق البريد، فلا يُرسل شيء إلا بيد الطالب */
+  const MAIL = ['t294030200237', 'moe.edu.kw'].join('@');
+  ST.mailto = () => 'mailto:' + MAIL + '?subject=' + encodeURIComponent('دليل الطالب الألمعي: اقتراح أو استفسار') + '&body=' + encodeURIComponent('اقتراحي أو استفساري:\n\n\n\n—\nمن «دليل الطالب الألمعي»' + (S.g ? '، الصف ' + GR[S.g] : '') + (document.title && document.title.indexOf(' · ') > 0 ? '، صفحة «' + document.title.split(' · ')[0] + '»' : '') + '.').replace(/%0A/g, '%0D%0A');
   function shell() {
     $('#nav').innerHTML = NAV.map(n => '<a href="#/' + n[0] + '" data-nav="' + (n[0] || 'home') + '">' + ST.ic(n[2]) + '<span>' + n[1] + '</span></a>').join('');
-    $('#gradeBtn').innerHTML = S.g ? 'الصف ' + GR[S.g] : 'أختار صفّي';
+    $('#gradeBtn').innerHTML = S.g ? '<span class="gl">الصف </span>' + GR[S.g] : 'أختار صفّي';
+    const mb = $('#mailBtn'); if (mb && !mb.firstChild) mb.innerHTML = ST.ic('letter');
   }
   ST.pickGrade = () => {
     const d = ST.dialog('<h2>في أي صف أنت؟</h2><div class="chips" role="radiogroup" aria-label="الصف">' + [6, 7, 8, 9].map(g => '<button class="chip" role="radio" aria-checked="' + (S.g === g) + '" data-g="' + g + '">الصف ' + GR[g] + '</button>').join('') + '</div><p class="sub" style="color:var(--ink2);font-size:15px">يُحفظ الاختيار في جهازي، وأغيّره متى شئت.</p>');
@@ -90,6 +94,7 @@
     if (ST._leave) { try { ST._leave(); } catch (e) { } ST._leave = null; }
     const v = ST.views[key](a.slice(1)) || {};
     const view = document.createElement('div'); view.innerHTML = v.html || ''; app.textContent = ''; app.appendChild(view); document.title = (v.title ? v.title + ' · ' : '') + 'دليل الطالب الألمعي';
+    ['mailBtn', 'mailFoot'].forEach(i => { const a = document.getElementById(i); if (a) a.href = ST.mailto(); });
     if (v.init) v.init(view);
     if (ST._hash !== name + '/' + (a[1] || '')) { window.scrollTo(0, 0); const h1 = $('h1', app); if (h1 && ST._hash != null) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); } }
     ST._hash = name + '/' + (a[1] || '');
@@ -163,6 +168,7 @@
     if (S.theme) root.dataset.theme = S.theme;
     $('#themeBtn').addEventListener('click', () => { const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; S.theme = dark ? 'light' : 'dark'; root.dataset.theme = S.theme; ST.save(); if (ST._retheme) ST._retheme(); });
     $('#gradeBtn').addEventListener('click', ST.pickGrade);
+    ['#mailBtn', '#mailFoot'].forEach(s => { const a = $(s); if (a) a.addEventListener('click', () => { a.href = ST.mailto(); }); });
     window.addEventListener('hashchange', route);
     const g = /[?&]g=([6-9])/.exec(location.search); if (g && !S.g) { S.g = +g[1]; ST.save(); }
     route();
