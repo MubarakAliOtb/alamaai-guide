@@ -1,6 +1,8 @@
 """يصوّر مقاطع نموذج 2 من مشاهد stage.html.
 الاستعمال: python3 render.py stills name[,name] t1,t2 ... ← صور للمراجعة في /tmp/clipf
            python3 render.py video name[,name|all]         ← vid/m2/<name>.mp4
+           python3 render.py posters name[,name|all]       ← أغلفة المقاطع vid/m2/<name>.webp للنهار و<name>-d.webp لليل
+                                                             (إطار الثانية 6.6 بمقاس 800×600؛ وغلاف الليل بمرشّح العرض الليلي نفسه)
 """
 import asyncio, os, subprocess, sys
 from playwright.async_api import async_playwright
@@ -38,6 +40,19 @@ async def video(br, name):
     if rc == 0: os.replace(tmp, out); print('ok', name, os.path.getsize(out))
     else: print('FAILED', name, rc)
 
+async def posters(br, name):
+    from PIL import Image
+    import io
+    pg = await open_scene(br, name)
+    await pg.evaluate('render(6.6)')
+    day = await pg.screenshot(type='png')
+    await pg.evaluate("document.documentElement.style.filter='invert(.92) hue-rotate(180deg)'")   # كما في m2.css للمقاطع ليلًا
+    night = await pg.screenshot(type='png'); await pg.close()
+    for data, suf in ((day, ''), (night, '-d')):
+        im = Image.open(io.BytesIO(data)).convert('RGB').resize((800, 600), Image.LANCZOS)
+        im.save(os.path.join(ROOT, 'vid', 'm2', name + suf + '.webp'), 'WEBP', quality=86, method=6)
+    print('posters', name)
+
 async def main():
     mode, names = sys.argv[1], sys.argv[2]
     names = ALL if names == 'all' else names.split(',')
@@ -46,6 +61,8 @@ async def main():
         if mode == 'stills':
             times = [float(x) for x in sys.argv[3].split(',')]
             await asyncio.gather(*[stills(br, n, times) for n in names])
+        elif mode == 'posters':
+            for n in names: await posters(br, n)
         else:
             sem = asyncio.Semaphore(2)
             async def one(n):

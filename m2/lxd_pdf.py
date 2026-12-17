@@ -1,5 +1,5 @@
 # يبني lxd/lxd-part18.pdf (نسخة A4 من الجزء الثامن عشر) بنظام التصميم الحالي، من صفحة الدليل في lxd/index.html نفسها:
-# غلاف بالنيلي وشعار الدليل، ثم صفحات الجزء كما تظهر في الموقع (خط Alm Sans والأرقام 0–9 والنيلي والبنفسجي والنعناعي)،
+# غلاف بلون الحبر وشعار الدليل، ثم صفحات الجزء كما تظهر في الموقع (خط Alm Sans والأرقام 0–9، والحبر وأزرق القلم والكهرماني)،
 # ورأس جارٍ ورقم صفحة على كل صفحة بعد الغلاف. يلزمه خادم محلي للمستودع في المنفذ 8765.
 import io, os, sys, base64, subprocess
 import pymupdf, pikepdf
@@ -36,12 +36,12 @@ body{{width:210mm;height:297mm;background:#15161C;color:#fff;font-family:AlmD,Al
 .in{{position:absolute;right:20mm;left:20mm;bottom:28mm}}
 .logo{{display:flex;align-items:center;gap:4mm;font-weight:700;font-size:15pt;margin-bottom:22mm}}
 .logo svg{{width:15mm;height:15mm}}
-.logo small{{display:block;font-weight:400;font-size:10pt;color:#C9C5EA}}
+.logo small{{display:block;font-weight:400;font-size:10pt;color:#B9BCC9}}
 .tag{{display:inline-block;background:#FFB627;color:#0E0F14;font-weight:700;font-size:12pt;padding:2.2mm 6mm;border-radius:99px;margin-bottom:7mm}}
 h1{{font-size:44pt;line-height:1.2;margin-bottom:7mm}}
-p{{font-size:13pt;line-height:1.75;color:#DDD9F5;max-width:150mm}}
+p{{font-size:13pt;line-height:1.75;color:#E4E4ED;max-width:150mm}}
 .rule{{height:1.4mm;width:60mm;background:#FFB627;border-radius:1mm;margin:12mm 0 7mm}}
-.by{{font-size:11pt;color:#C9C5EA;line-height:1.8}}.by b{{color:#fff}}
+.by{{font-size:11pt;color:#B9BCC9;line-height:1.8}}.by b{{color:#fff}}
 </style></head><body><div class="dots"></div><div class="c1"></div><div class="c3"></div><div class="c2"></div>
 <div class="in"><div class="logo">{logo_svg}<div>دليل المعلم الألمعي<small>التربية الإسلامية والقرآن الكريم للموهوبين</small></div></div>
 <div class="tag">الجزء الثامن عشر</div><h1>هندسة تجربة التعلّم</h1>
@@ -68,7 +68,7 @@ def main():
     for i in range(1, len(doc)):
         pgp = doc[i]; W, H = pgp.rect.width, pgp.rect.height
         pgp.insert_htmlbox(pymupdf.Rect(42, 26, W - 42, 46), f'<p dir="rtl" style="text-align:right">{RUN}</p>', css=css, archive=arch)
-        pgp.draw_line(pymupdf.Point(42, 48), pymupdf.Point(W - 42, 48), color=(0.906, 0.898, 0.949), width=0.8)
+        pgp.draw_line(pymupdf.Point(42, 48), pymupdf.Point(W - 42, 48), color=(0.851, 0.835, 0.8), width=0.8)
         pgp.insert_htmlbox(pymupdf.Rect(W / 2 - 40, H - 34, W / 2 + 40, H - 18), f'<p style="text-align:center">{i + 1}</p>', css=css, archive=arch)
     doc.set_metadata({'title': TITLE, 'author': 'مبارك علي العتيبي', 'subject': 'تصميم تجارب التعلّم في التربية الإسلامية والقرآن الكريم للموهوبين', 'creator': 'دليل المعلم الألمعي', 'producer': ''})
     data = doc.tobytes(garbage=4, deflate=True)
