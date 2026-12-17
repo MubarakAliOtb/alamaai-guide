@@ -53,6 +53,10 @@ ct_css += (M / 'mk-ink.css').read_text(encoding='utf-8') + (M / 'mk.css').read_t
 ct_css += (M / 'gd.css').read_text(encoding='utf-8')
 # «دروسي» وصفحة الدرس بالهوية (v158): ln.js يحلّ محل n5LessonsHTML و n5Week و n5Row
 ct_css += (M / 'ln.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'ln.js').read_text(encoding='utf-8')
+# «حلول المواقف» بالهوية (v158): dx.js يحلّ محل fdDoHTML
+ct_css += (M / 'dx.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'dx.js').read_text(encoding='utf-8')
+# طبقة الصفحات بالهوية (v158): رؤوس الصفحات والأدوات، وأيقونات القلم مكان الرموز في صناديقها، والصورة المطبوعة مكان شريط الصورة
+ct_css += (M / 'pk.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pk.js').read_text(encoding='utf-8')
 ct_js = (M / 'mk.js').read_text(encoding='utf-8') + '\n' + (M / 'gs.js').read_text(encoding='utf-8') + '\n' + ct_js + '\n' + (M / 'mkh.js').read_text(encoding='utf-8')
 # «سبورة العرض» (v154): إخراج شاشات الحصة — طبقة CSS فوق عرض الدرس، وكسوة lsScrHTML برمز الطباشير
 ct_css += (M / 'lxb.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'lxb.js').read_text(encoding='utf-8')

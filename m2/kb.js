@@ -269,16 +269,8 @@ window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);i
 
 /* ---------- صفحة «الدليل»: البحث والمختارات والأبواب والبلاطات ---------- */
 /* أيقونة كل موضوع مرسومة بالقلم (m2/mk/sprite.svg): من رمز الموضوع في البيانات إلى اسم الأيقونة، وما له معنى أدقّ يُسمّى بمعرّفه */
-const KB_MK={anchor:'heart-faith',ask:'question-answer',board:'board',bolt:'warning',books:'bookshelf',box:'treasure',brain:'brain',bulb:'idea',cal5:'date',calendar:'calendar',camera:'camera',
-  card:'approved',cards:'cards',chain:'idea-to-plan',chart:'bars',chat2:'chat',check2:'edit',chip:'qr',clipboard:'folder',clock:'clock',cup:'think',cycle:'footsteps',doc:'document',dots:'puzzle',
-  drop:'wudu',dual:'layout',eye:'eye',eyeoff:'focus',flame:'lantern',flask:'binoculars',flow:'stairs-flag',gauge:'magnifier',gear:'road',gem:'gem',globe:'dialogue',grid:'layout',hand:'cooperate',
-  heart2:'charity',home2:'home',key:'key',ladder:'summit',layers:'blocks',layout:'mind-map',leaf:'paper',lens:'read-page',lock:'lock',loop:'memorize',map6:'journey-map',merge:'shared-idea',
-  mic:'recitation',mushaf:'mushaf',network:'mind-map',note:'notebook',num:'bars',paths:'classify',pen:'pencil',people:'group',percent:'done',proj:'teamwork',pulse:'exit-ticket',qbulb:'question',
-  qmark:'ask',quote:'manuscript',reply:'comment',rocket:'send',role:'solo',route:'mountain-cave',scale:'scale',scale2:'scale',screen:'results',scroll:'isnad',shield:'award-shield',
-  sliders:'settings',spark:'celebrate',sprout:'seedling',star:'medal',steps:'stairs',talk:'discussion',target:'target',tasks:'checklist',toolbox:'backpack',tree:'classify',tri:'idea-tree',
-  trophy:'trophy',type:'marker',wave:'tajweed',book:'book-open'};
 const KB_MKID={who:'excellence','r-pond':'paper-boat'};
-const kbMk=(ic,id,s)=>mkI(KB_MKID[id]||KB_MK[String(ic||'').replace(/^a?i-/,'')]||'book-open',s);
+const kbMk=(ic,id,s)=>mkI(KB_MKID[id]||mkGlN(ic)||'book-open',s);
 function kbTile(a,st,lab){const done=st.done[a.id];
   return `<a class="kbt${done?' done':''}" href="#k-${a.id}"><span class="kbt-ic">${kbMk(a.ic,a.id,40)}</span><span class="kbt-t"><b>${esc(a.n)}</b>${lab?`<small class="l">${esc(lab)}</small>`:''}${kbHasAct(a)?'<small>تفاعلية</small>':''}</span>${done?'<i class="kbt-ok" role="img" aria-label="أتممتها"></i>':kbIc('i-arrow')}</a>`}
 function kbRTile(r,st){const done=st.done[r.id];return `<a class="kbt${done?' done':''}" href="#k-${r.id}"><span class="kbt-ic">${kbMk(r.ic,r.id,40)}</span><span class="kbt-t"><b>${esc(r.n)}</b><small>${esc(r.tag)}</small></span>${done?'<i class="kbt-ok" role="img" aria-label="أتممتها"></i>':kbIc('i-arrow')}</a>`}
