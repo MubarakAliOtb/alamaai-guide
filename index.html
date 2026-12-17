@@ -23654,9 +23654,8 @@ function fxEssOf(g,keys,used,LS){return qzEss(g,keys).filter(x=>!used.has(qzKey(
 /* توزيع يبدأ بالدروس التي لم يدخلها سؤال بعد */
 function fxSpread(P,n,used,cov,pri){const by={};tkShuffle(P).forEach(x=>{if(used.has(qzKey(x)))return;(by[x.k]=by[x.k]||[]).push(x)});if(pri)Object.values(by).forEach(a=>a.sort((x,y)=>pri(y)-pri(x)));const ks=tkShuffle(Object.keys(by)).sort((a,b)=>(cov[a]||0)-(cov[b]||0));const out=[];let guard=0;
   while(out.length<n&&ks.some(k=>by[k].length)&&guard++<60)for(const k of ks){if(out.length>=n)break;const x=by[k].shift();if(x){out.push(x);used.add(qzKey(x));cov[k]=(cov[k]||0)+1}}return out}
-function fxBuild(){const F=TK.fx,g=F.g;const P=fxPlan(F);const H=qzHad(g);const hs=[...new Set(F.hsel)].filter(i=>H[i]&&H[i].ok);const notes=[];const asc=a=>a.slice().sort((x,y)=>x-y);
-  const HP=tkShuffle(hs),A=HP.slice(0,3);const B=HP.length>=6?HP.slice(3,6):HP.length>3?[...HP.slice(3),...tkShuffle(A)].slice(0,3):A.slice();
-  if(hs.length<3)notes.push('الأحاديث المختارة أقل من ثلاثة، وسؤال الحفظ ثلاثة أحاديث؛ فاختر ثلاثة على الأقل من «الأحاديث المقرر حفظها».');else if(hs.length<6&&F.ver>1)notes.push('الأحاديث المختارة أقل من ستة، فيشترك النموذجان في بعض أحاديث الحفظ.');
+function fxBuild(){const F=TK.fx,g=F.g;F.hsel=[];const P=fxPlan(F);const notes=[];const asc=a=>a.slice().sort((x,y)=>x-y);
+  const A=[],B=[];/* لا سؤال لحفظ الحديث في امتحان نهاية الفصل (v151) */
   const LS=qzLeakSet(g,F.ver>1?[...A,...B]:A);const used=new Set();const tyN={},cov={};const need={hot:1,app:1};
   const qs=P.rows.map(row=>{const keys=row.L.map(x=>x.k);const ord=x=>keys.indexOf(x.k);const here=new Set();
     const parts=row.parts.map(pt=>{
@@ -23731,7 +23730,7 @@ function fxCheckList(){const F=TK.fx,S=F.sp;const P=fxPrep(0);const st=fxStats()
   const hot=FX_HOT.some(l=>st.lv[l]);add(hot,hot?'في الامتحان سؤال يعالج مهارات التفكير العليا':'لا سؤال لمهارات التفكير العليا','«تضمين الامتحان سؤالًا… لمعالجة مهارات التفكير المقررة»؛ ويُكتفى بواحد. أضفه من «رؤوس الأسئلة» إن غاب.');
   const app=!!st.lv['تطبيق'];add(app,app?'في الامتحان سؤال تطبيقي يقيس القيمة ومظهرها السلوكي أو يربط بالواقع':'لا سؤال للقيم ومظاهرها السلوكية أو للربط بالواقع','«سؤال لقياس القيم ومظاهرها السلوكية»، وسؤال واحد للربط بالواقع لا يأخذ درجة كبيرة.');
   const heads={};P.qs.forEach(q=>q.parts.forEach(p=>{if(p.k==='o')heads[p.t]=(heads[p.t]||0)+1}));add(Object.keys(heads).length>=3,`أنواع الأسئلة الموضوعية: ${Object.keys(heads).map(t=>QZ_PTN[t]||t).join('، ')||'—'}`,'«عدم تكرار رؤوس الأسئلة» قدر الإمكان.');
-  const W=qzRules(P.qs.flatMap((q,i)=>q.parts.map(p=>({l:`السؤال ${QZ_ORD[i+1]||bgN(i+2)} (${p.l})`,t:p.t,L:p.L}))));add(!W.length,W.length?'ملاحظات على الصياغة: '+W.join(' '):'لا ملاحظة آلية على الصياغة','البدائل رأسية وبالحروف ولا تقل عن ثلاثة، ولا «جميع ما سبق»، ولا فراغ في نص آية أو حديث، والمزاوجة لا تزيد على أربع بمكمل زائد.');
+  const W=qzRules(P.qs.flatMap((q,i)=>q.parts.map(p=>({l:`السؤال ${QZ_ORD[i+((S.h[0]||[]).length?1:0)]||bgN(i+1+((S.h[0]||[]).length?1:0))} (${p.l})`,t:p.t,L:p.L}))));add(!W.length,W.length?'ملاحظات على الصياغة: '+W.join(' '):'لا ملاحظة آلية على الصياغة','البدائل رأسية وبالحروف ولا تقل عن ثلاثة، ولا «جميع ما سبق»، ولا فراغ في نص آية أو حديث، والمزاوجة لا تزيد على أربع بمكمل زائد.');
   if(!S.v&&S.qs.some(q=>q.parts.some(p=>p.t==='mcq'||p.t==='fill')))add(false,'هذه الورقة أُنشئت قبل تحديث الأداة، وفيها بدائل بترتيب بنك الأسئلة: الإجابة الصحيحة أولها','أنشئ الامتحان من جديد لتُخلط البدائل وتتوزع مواضع الصواب.');
   const LS=qzLeakSet(F.g,[...(S.h[0]||[]),...(F.ver>1?(S.h[1]||[]):[])]);let lk=0;S.qs.forEach(q=>q.parts.forEach(p=>p.items.forEach(x=>{if(qzLeaks(x,LS))lk++})));if((S.h[0]||[]).length)add(!lk,lk?'بند يكشف تتمة حديث مطلوب حفظه':'لا بند يكشف تتمة حديث مطلوب حفظه','«عدم وجود إجابة سؤال في سؤال آخر».');
   return R}
@@ -23766,7 +23765,7 @@ function fxSetup(F){const g=F.g,w=tkWeek();const H=qzHad(g);const L=fxLes(g);con
      ${P.sum!==F.tot?`<p class="tk-warn">مجموع الدرجات ${bgN(P.sum)} والدرجة الكلية ${bgN(F.tot)}؛ عدّل درجات المجالات أو اضغط «أعد التوزيع».</p>`:''}</div>
    <div class="tk-bar"><label class="tk-lb tk-grow">زمن الامتحان <small>(يُكتب في الديباجة)</small><input class="tk-in" data-tki="fdur" maxlength="30" value="${esc(F.dur)}" placeholder="مثل: ساعتان"></label><div class="tk-lb">النماذج${tkSeg('fver',[[1,'نموذج واحد'],[2,'نموذجان (أ) و(ب)']],F.ver)}</div></div>`}
 function fxOut(F){const S=F.sp;const R=fxCheckList();const bad=R.filter(r=>!r[0]);const pv=F.ver>1?fxPV:0;const tot=fxTot(S);
-  return `<div class="tk-card"><div class="tk-card-h"><h3>${tkIc('ai-scroll')}الامتحان جاهز: ${lxCnt(1+S.qs.length,'سؤال واحد','سؤالان','أسئلة','سؤالًا')}، ${qzDeg(tot)}</h3><div class="tk-row-btns"><button class="tk-btn sm pri" data-tk="fpdf">${tkI('dl')}نزّل PDF</button><button class="tk-btn sm" data-tk="fdocx">${tkI('dl')}ملف Word</button><button class="tk-btn sm ghost" data-tk="fprint">${tkI('print')}اطبع</button></div></div>
+  return `<div class="tk-card"><div class="tk-card-h"><h3>${tkIc('ai-scroll')}الامتحان جاهز: ${lxCnt(((S.h[0]||[]).length?1:0)+S.qs.length,'سؤال واحد','سؤالان','أسئلة','سؤالًا')}، ${qzDeg(tot)}</h3><div class="tk-row-btns"><button class="tk-btn sm pri" data-tk="fpdf">${tkI('dl')}نزّل PDF</button><button class="tk-btn sm" data-tk="fdocx">${tkI('dl')}ملف Word</button><button class="tk-btn sm ghost" data-tk="fprint">${tkI('print')}اطبع</button></div></div>
     ${bad.length?`<ul class="qz-notes qz-warns">${bad.map(r=>`<li>${esc(r[1])}${r[2]?` <small>${esc(r[2])}</small>`:''}</li>`).join('')}</ul>`:'<p class="tk-tip qz-okl">البناء موافق لما يفحصه البرنامج من ضوابط «الميزان». راجع الأسئلة، وبدّل ما تشاء بزر الاستبدال بجانب كل بند.</p>'}
     ${(F.notes||[]).length?`<ul class="qz-notes">${F.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
     <details class="qz-own"><summary>${tkI('plus')}أضف سؤالًا مقاليًا من عندك</summary><div class="tk-bar">${qzStems()}</div><div class="tk-bar"><label class="tk-lb tk-grow">نص السؤال<textarea class="tk-in" data-tki="qoq" rows="2" maxlength="400"></textarea></label><label class="tk-lb tk-grow">الإجابة النموذجية<textarea class="tk-in" data-tki="qoa" rows="2" maxlength="400"></textarea></label></div>
@@ -23775,12 +23774,12 @@ function fxOut(F){const S=F.sp;const R=fxCheckList();const bad=R.filter(r=>!r[0]
    <div class="ps-prev qz-prev fx-prev">${fxPaper(pv,true)}</div>`}
 TK_PAGES.final={render(M){const F=fxQ();const g=F.g;
   if(!qzD||qzD.__g!==g){M.innerHTML='<div class="tk-empty"><b>تُجهَّز أسئلة الصف…</b></div>';tkGrade(g).then(D=>{qzD=D?Object.assign(Object.create(null),D,{__g:g}):{__g:g};if(tkCur==='final')tkRe()});return}
-  if(F.selG!==g){const L=fxLes(g);F.sel=L.map(x=>x.k);F.hsel=qzHad(g).filter(h=>h.ok).map(h=>h.i);F.dm={};F.sp=null;F.selG=g;F.notes=[]}
+  if(F.selG!==g){const L=fxLes(g);F.sel=L.map(x=>x.k);F.hsel=[];F.dm={};F.sp=null;F.selG=g;F.notes=[]}
   const has=!!F.sp;const can=F.sel.length>0;
   M.innerHTML=`<div class="qz-grid"><section class="tk-card qz-set fx-set"><h3>${tkI('edit')}إعداد الامتحان</h3>${fxSetup(F)}
     <button class="tk-btn pri" data-tk="fbuild"${can?'':' disabled'}>${tkI('shuffle')}${has?'أنشئ امتحانًا جديدًا':'أنشئ الامتحان'}</button>
     <p class="tk-tip">امتحانات القرآن الكريم في المرحلة المتوسطة شفهية («الميزان» ص٥٧)، ودروس التلاوة لا تدخل الامتحان التحريري.</p></section>
-   <section class="qz-out">${has?fxOut(F):`<div class="tk-card tk-empty"><b>اختر الدروس والأحاديث ثم «أنشئ الامتحان»</b><span>يخرج امتحان نهاية الفصل بسؤال لكل مجال في صفحة: حفظ الحديث، ثم العقيدة، وفهم الحديث، والسيرة، والفقه، والتهذيب، والثقافة الإسلامية؛ ومعه نموذج الإجابة، وجدول المواصفات، وصفحة مطابقة الضوابط.</span></div>`}</section></div>`},
+   <section class="qz-out">${has?fxOut(F):`<div class="tk-card tk-empty"><b>اختر الصف والدروس ثم «أنشئ الامتحان»</b><span>يخرج امتحان نهاية الفصل لأي صف من السادس إلى التاسع، بسؤال لكل مجال في صفحة: العقيدة، وفهم الحديث، والسيرة، والفقه، والتهذيب، والثقافة الإسلامية؛ ومعه نموذج الإجابة، وجدول المواصفات، وصفحة مطابقة الضوابط.</span></div>`}</section></div>`},
  act(a,t){const F=TK.fx,S=F.sp;const keep=()=>{const y=window.scrollY;tkSave();tkRe();window.scrollTo(0,y)};
   if(a==='ftot'){F.tot=+t.dataset.v===60?60:50;F.hk=F.tot>=58?'334':'333';F.dm={};keep();return}
   if(a==='fhk'){if(FX_HM[t.dataset.v])F.hk=t.dataset.v;F.dm={};keep();return}
