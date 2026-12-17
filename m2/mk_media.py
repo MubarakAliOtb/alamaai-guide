@@ -1,8 +1,8 @@
-# مقطعا رأس الصفحتين الداخليتين وغلافاهما بهوية «سبورة ودفتر وقلم»، بجدول ألوان ثلاثي الأبعاد (LUT) يطبّقه ffmpeg على كل إطار:
-#   vx-hero (الحلول البصرية): أشكال مسطّحة بألوان التصميم السابق ← خريطة اللوحة نفسها التي حُوّلت بها صور الحقائب (m2/mk_static.py).
-#   lx-door (هندسة تجربة التعلّم): مشهد مصوَّر؛ يُزاح لون وهجه البنفسجي نحو أزرق القلم بضع درجات، وما سواه كما هو.
-# يُشغَّل مرة واحدة على الملفات الأصلية (تحويل في المكان):  python3 m2/mk_media.py
-import os, sys, subprocess, colorsys, tempfile
+# مقطع رأس «الحلول البصرية» وغلافه بهوية «سبورة ودفتر وقلم»، بجدول ألوان ثلاثي الأبعاد (LUT) يطبّقه ffmpeg على كل إطار:
+#   vx-hero: أشكال مسطّحة بألوان التصميم السابق ← خريطة اللوحة نفسها التي حُوّلت بها صور الحقائب (m2/mk_static.py).
+# (v159: مقطع القوس المضيء في رأس «هندسة تجربة التعلّم» حُذف، ومكانه صورة ثابتة من محتوى الصفحة: lxd/img/design.webp.)
+# يُشغَّل مرة واحدة على الملف الأصلي (تحويل في المكان):  python3 m2/mk_media.py
+import os, sys, subprocess, tempfile
 import numpy as np
 from PIL import Image
 M = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(M)
@@ -17,14 +17,6 @@ def grid():
 def palette_lut():
     R = mk_static._kit_tables()
     return R.remap_pixels(np.rint(grid()).astype(np.uint8).reshape(1, -1, 3)).reshape(-1, 3).astype(float)
-
-def hue_lut(delta=-8.0, lo=205.0, hi=290.0, soft=12.0):
-    out = []
-    for r, g, b in grid() / 255.0:
-        h, s, v = colorsys.rgb_to_hsv(r, g, b); hd = h * 360
-        w = max(0.0, min(1.0, (hd - lo) / soft, (hi - hd) / soft)) * min(1.0, s / 0.25)
-        out.append(colorsys.hsv_to_rgb(((hd + delta * w) % 360) / 360, s, v))
-    return np.array(out) * 255.0
 
 def write_cube(lut, path):
     with open(path, 'w') as f:
@@ -50,8 +42,8 @@ def video(cube, src, crf):
 
 if __name__ == '__main__':
     os.chdir(ROOT); d = tempfile.mkdtemp()
-    pal = palette_lut(); hue = hue_lut()
-    write_cube(pal, os.path.join(d, 'pal.cube')); write_cube(hue, os.path.join(d, 'hue.cube'))
-    for lut, cube, vid, poster, crf in ((pal, 'pal.cube', 'vid/m2/vx-hero.mp4', 'vsc/img/vx-hero.webp', 26), (hue, 'hue.cube', 'vid/m2/lx-door.mp4', 'lxd/img/door.webp', 26)):
+    pal = palette_lut()
+    write_cube(pal, os.path.join(d, 'pal.cube'))
+    for lut, cube, vid, poster, crf in ((pal, 'pal.cube', 'vid/m2/vx-hero.mp4', 'vsc/img/vx-hero.webp', 26),):
         apply_image(lut, poster, poster); video(os.path.join(d, cube), vid, crf)
         print(vid, os.path.getsize(vid), poster, os.path.getsize(poster))

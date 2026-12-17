@@ -162,14 +162,13 @@ function msg(t){const m=$('#lbMsg',root);if(m){m.textContent=t;clearTimeout(msg.
 
 /* ---------- الهيكل: الرأس المصوَّر، والحصص، والمراحل ---------- */
 function shell(){
-  root.innerHTML='<header class="bnd bnd-top lx-top"><span class="bnd-m"><video src="../vid/m2/lx-door.mp4" poster="img/door.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-lxm></video></span><span class="bnd-veil"></span>'
+  root.innerHTML='<header class="bnd bnd-top lx-top"><span class="bnd-m bnd-mc"><img src="img/design.webp" alt="" width="1200" height="800" decoding="async"><span class="bnd-cap">هنا تُصمَّم الحصة</span></span><span class="bnd-veil"></span>'
     +'<div class="bnd-in"><p class="bnd-k">دليل المعلم الألمعي · الجزء الثامن عشر</p><h1>مختبر هندسة تجربة التعلّم</h1>'
     +'<p>صمّم الحصة تجربةً داخل القالب الرسمي، ثم شغّلها بمؤقّت منحناها، وقِس أثرها بصوت المتعلم، وحسّنها في دورة ثانية. ما تكتبه يبقى في متصفحك وحده.</p>'
     +'</div></header>'
     +'<nav class="lx-tabs" id="lxTabs" aria-label="مراحل العمل">'+PHASES.map((p,i)=>'<a href="#lab'+(i?'/'+p[0]:'')+'" data-ph="'+p[0]+'" title="'+p[2]+'"><b>'+ar(i+1)+'</b><span>'+p[1]+'</span></a>').join('')+'</nav>'
     +'<div class="lx-les" id="lxLes"></div><div id="lxBody"></div><p class="lb-msg" id="lbMsg" role="status"></p>'
     +'<section class="lb-sheet" id="lbSheet" aria-label="ورقة الطباعة"></section><input type="file" id="lbFile" accept="application/json,.json" hidden>';
-  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){const v=$('[data-lxm]',root);try{v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 }
 function lessons(){
   const a=DB.list;

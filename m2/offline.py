@@ -15,7 +15,9 @@ for f in add:
 # «المقاطع القصيرة»: مقاطع التصميم الحالي وحدها (vid/m2)؛ مقاطع النموذج السابق في vid/ لا تُستعمل
 d['groups']['vid']['u'] = sorted(glob.glob('vid/m2/*.mp4'))
 # v132: صور «الحلول البصرية» الجديدة ورمز QR لرابط شاشة الحصة، وصفحة «هندسة تجربة التعلّم» (مختبر الجزء الثامن عشر) مع فصول الدليل
-for k, fs in (('vsc', ['vsc/img/vx-hero.webp', 'vsc/img/class.webp', 'vsc/img/dome.webp', 'remote/qr.js']), ('guide', ['lxd/', 'lxd/img/door.webp'])):
+# v159: صورتا رأس «هندسة تجربة التعلّم» من محتواها (طاولة التصميم ومقعد المتعلم) مكان غلاف مقطع الباب
+for k, fs in (('vsc', ['vsc/img/vx-hero.webp', 'vsc/img/class.webp', 'vsc/img/dome.webp', 'remote/qr.js']), ('guide', ['lxd/', 'lxd/img/design.webp', 'lxd/img/seat.webp'])):
+    d['groups'][k]['u'][:] = [u for u in d['groups'][k]['u'] if u != 'lxd/img/door.webp']
     for f in fs:
         if f not in d['groups'][k]['u']: d['groups'][k]['u'].append(f)
 CDN = {'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js': 198689, 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js': 97630, 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js': 477529}
@@ -25,6 +27,6 @@ def sz(u):
 def fp(u): return 'index.html' if u == './' else (u + 'index.html' if u.endswith('/') else u)
 for g in d['groups'].values():
     g['n'] = len(g['u']); g['b'] = sum(sz(u) for u in g['u'])
-d['v'] = 123
+d['v'] = 124
 json.dump(d, open('offline.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print({k: (g['n'], g['b']) for k, g in d['groups'].items()})

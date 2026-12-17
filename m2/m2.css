@@ -356,8 +356,6 @@ html[data-model="2"] header.nb-hero::after{order:-1;flex:0 0 100%;height:120px;m
 /* ٧) الحلول البصرية: صورة حقيقية مكان الرسم في واجهة الصفحة */
 html[data-model="2"] .hero-art{aspect-ratio:16/10;border-radius:16px;background:var(--s-sunk) url("m2/img/vsc.webp") center/cover no-repeat}
 html[data-model="2"] .hero-art > svg{display:none}
-/* ٨) مختبر هندسة تجربة التعلّم: شريط في الهاتف، وصورة جانبية في الشاشة الواسعة */
-html[data-model="2"] header.lb-head::before{height:120px;background-image:url("m2/img/lxd.webp")}
 @media (min-width:861px){
   html[data-model="2"] #fdHello::before{height:420px}
   html[data-model="2"] :is(.n5-lsh,.do-head:has(~ .tk-find),.do-head:has(.do-q),.home-hero)::before{height:220px}
@@ -368,8 +366,6 @@ html[data-model="2"] header.lb-head::before{height:120px;background-image:url("m
   html[data-model="2"] .me-card::before{width:168px}
   html[data-model="2"] header.nb-hero{flex-wrap:nowrap}
   html[data-model="2"] header.nb-hero::after{order:0;flex:0 0 320px;height:150px;margin-inline-start:auto}
-  html[data-model="2"] header.lb-head{display:flow-root}
-  html[data-model="2"] header.lb-head::before{float:left;width:380px;height:220px;margin:0 32px 12px 0}
 }
 /* الوضع الليلي: الصور أخفت قليلًا حتى لا تبهر العين */
 html[data-model="2"][data-theme="dark"] :is(#fdHello,.n5-lsh,.do-head,.home-hero,section.lab,section.ch,section.block,article.about,.bf-hero-in,header.b-top,.me-card,header.lb-head)::before,html[data-model="2"][data-theme="dark"] header.nb-hero::after,html[data-model="2"][data-theme="dark"] .hero-art{filter:brightness(.8) saturate(.92)}
