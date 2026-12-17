@@ -1462,6 +1462,12 @@ function modal(title, cls=""){
 }
 
 /* ===== الهيكل ===== */
+/* وضع الطالب (v164): الصفحة نفسها تُفتح من «دليل الطالب الألمعي» بـ ?st=1، فتعود روابطها إليه لا إلى دليل المعلم،
+   وتُخفى «أفكار صفية» (للمعلم)، وتُذكر مصادر الإلهام نصًّا بلا رابط خارجي. المحتوى نفسه لا يتغير. */
+const STU = (()=>{ try{ return new URLSearchParams(location.search).has("st"); }catch(e){ return false; } })();
+const GUIDE = STU ? "دليل الطالب الألمعي" : "دليل المعلم الألمعي";
+const BACK_URL = STU ? "../student/index.html#/games" : "../index.html#tools";
+const srcLine = h => STU ? h.replace(/<a [^>]*>@?([^<]*)<\/a>/g, "حساب $1") : h;
 const PAGES = [
   {id:"home", t:"أفكار صفية", c:1},
   {id:"games", t:"ألعاب جماعية", c:2},
@@ -1472,16 +1478,16 @@ const PAGES = [
 function shell(){
   $("#app").innerHTML = `
   <header class="top"><div class="wrap">
-    <a class="brand" href="../index.html" aria-label="دليل المعلم الألمعي"><img src="../m2/mk-logo.svg" alt="" width="40" height="40"><span><b>دليل المعلم الألمعي</b><small>متعة صفية · إعداد وتطوير: ${esc(getName())}</small></span></a>
-    <nav class="nav" aria-label="أقسام متعة صفية">${PAGES.map(p=>`<a href="#${p.id}" data-p="${p.id}">${p.t}</a>`).join("")}</nav>
+    <a class="brand" href="${STU?"../student/index.html":"../index.html"}" aria-label="${GUIDE}"><img src="../m2/mk-logo.svg" alt="" width="40" height="40"><span><b>${GUIDE}</b><small>متعة صفية · إعداد وتطوير: ${esc(getName())}</small></span></a>
+    <nav class="nav" aria-label="أقسام متعة صفية">${PAGES.filter(p=>!STU||p.id!=="home").map(p=>`<a href="#${p.id}" data-p="${p.id}">${p.t}</a>`).join("")}</nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="الوضع الليلي">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
-    <a class="btn ghost sm back" href="../index.html#tools">أدواتي</a>
+    <a class="btn ghost sm back" href="${BACK_URL}">${STU?"ألعابي":"أدواتي"}</a>
   </div></header>
   <main id="page"></main>
-  <footer><div class="wrap"><img src="../m2/mk-logo.svg" alt="" width="36" height="36"><b>متعة صفية</b><span>إعداد وتطوير: ${esc(getName())}</span><span>جميع الأفكار والألغاز مكتوبة خصيصاً، ومستلهمة من أساليب الحسابات المذكورة في كل قسم دون نسخ محتواها.</span><a href="../index.html#tools">ضمن «دليل المعلم الألمعي» ← أدواتي</a></div></footer>`;
+  <footer><div class="wrap"><img src="../m2/mk-logo.svg" alt="" width="36" height="36"><b>متعة صفية</b><span>إعداد وتطوير: ${esc(getName())}</span><span>جميع الأفكار والألغاز مكتوبة خصيصاً، ومستلهمة من أساليب الحسابات المذكورة في كل قسم دون نسخ محتواها.</span><a href="${BACK_URL}">ضمن «${GUIDE}» ← ${STU?"الألعاب":"أدواتي"}</a></div></footer>`;
   const tb = $("#themeBtn"), paintTheme = () => { const d = document.documentElement.getAttribute("data-theme") === "dark"; tb.setAttribute("aria-label", d ? "الوضع النهاري" : "الوضع الليلي"); tb.setAttribute("aria-pressed", String(d)); };
   tb.onclick = () => {
     const nx = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -1500,7 +1506,7 @@ const CLOCK = SVGI("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"), PRINTER 
 function hero(key, eyebrow, title, lead, chips=[]){
   const ph = HERO_PH[key] || HERO_PH.home;
   return `<section class="hero"><div class="wrap">
-    <div class="float-in"><span class="eyebrow"><a href="../index.html#tools">دليل المعلم الألمعي</a> · ${eyebrow}</span><h1>${title}</h1>
+    <div class="float-in"><span class="eyebrow"><a href="${BACK_URL}">${GUIDE}</a> · ${eyebrow}</span><h1>${title}</h1>
       <p class="author"><span class="by">إعداد وتطوير:</span> <span class="name">${esc(getName())}</span></p>
       <p class="lead">${lead}</p>
       ${chips.length?`<div class="chips">${chips.map(c=>`<span class="chip"><b>${c[0]}</b>${c[1]}</span>`).join("")}</div>`:""}
@@ -1558,17 +1564,17 @@ function pageHome(P){
 
 /* ===== الألعاب الجماعية ===== */
 function pageGames(P){
-  P.innerHTML = hero("games","متعة صفية",`ألعاب جماعية <span class="hl">تُشعل الفصل</span>`,
-    "أكثر من مئة لعبة جماعية بروح ألعاب البطاقات والحفلات الشهيرة، مكيّفة للفصل: كلامية، حركية، تمثيل، رسم، وألعاب ورقية لها نماذج طباعة. مع بطاقات رقمية جاهزة للعرض على الشاشة.",
+  P.innerHTML = hero("games","متعة صفية",STU?`ألعاب جماعية <span class="hl">مع الأصدقاء والأهل</span>`:`ألعاب جماعية <span class="hl">تُشعل الفصل</span>`,
+    STU?"أكثر من مئة لعبة جماعية بروح ألعاب البطاقات والحفلات الشهيرة: كلامية، حركية، تمثيل، رسم، وألعاب ورقية لها نماذج طباعة. كُتبت للفصل، وتصلح في البيت ومع الأصدقاء: حيث ترد كلمة «الفصل» فهي مجموعتكم، و«المعلم» هو من يقود اللعبة.":"أكثر من مئة لعبة جماعية بروح ألعاب البطاقات والحفلات الشهيرة، مكيّفة للفصل: كلامية، حركية، تمثيل، رسم، وألعاب ورقية لها نماذج طباعة. مع بطاقات رقمية جاهزة للعرض على الشاشة.",
     [[GROUP_GAMES.length,"لعبة"],[DECK_WYR.length+DECK_MLT.length+DECK_TABOO.length+DECK_WHATIF.length,"بطاقة رقمية"],[Object.keys(countBy(GROUP_GAMES,"tag")).length,"أنواع"]])
-  + `<section class="sec"><div class="wrap"><div class="sources">مصدر الإلهام: <a href="https://www.instagram.com/socialgamebox/" target="_blank" rel="noopener">@socialgamebox</a> وما يشبهه من حسابات ألعاب البطاقات الجماعية</div></div></section>
-  <section class="sec"><div class="wrap"><div class="sec-h"><div><h2>أدوات المعلم أثناء اللعب</h2><p>اختر لعبة عشوائية، شغّل المؤقت، وسجّل نقاط الفرق على الشاشة.</p></div></div>
+  + `<section class="sec"><div class="wrap"><div class="sources">${srcLine(`مصدر الإلهام: <a href="https://www.instagram.com/socialgamebox/" target="_blank" rel="noopener">@socialgamebox</a> وما يشبهه من حسابات ألعاب البطاقات الجماعية`)}</div></div></section>
+  <section class="sec"><div class="wrap"><div class="sec-h"><div><h2>${STU?"أدوات اللعب":"أدوات المعلم أثناء اللعب"}</h2><p>اختر لعبة عشوائية، شغّل المؤقت، وسجّل نقاط الفرق على الشاشة.</p></div></div>
     <div class="tools">
       <div class="panel"><h3>اختيار عشوائي</h3><p class="sub">دع القرعة تختار لعبة اليوم</p><div class="picked" id="gPick"><b>؟</b><span>اضغط الزر لاختيار لعبة</span></div><div class="btnrow" style="margin-top:10px"><button class="btn sun" id="gPickBtn">اختر لعبة</button><button class="btn ghost" id="gPickHi">من الأكثر تفاعلاً</button></div></div>
       <div class="panel"><h3>المؤقت</h3><p class="sub">للجولات والتحديات</p><div class="timer-face num" id="tFace">01:00</div><div class="btnrow">${[[30,"٣٠ث"],[60,"١د"],[120,"٢د"],[300,"٥د"]].map(t=>`<button class="pill" data-ts="${t[0]}">${t[1]}</button>`).join("")}</div><div class="btnrow" style="margin-top:8px"><button class="btn teal" id="tGo">ابدأ</button><button class="btn ghost" id="tReset">إعادة</button></div></div>
       <div class="panel"><h3>نقاط الفرق</h3><p class="sub">اكتب اسم الفريق واضغط + أو −</p><div id="teams"></div><div class="btnrow"><button class="btn ghost sm" id="addTeam">+ فريق</button><button class="btn ghost sm" id="resetTeams">تصفير</button></div></div>
     </div></div></section>
-  <section class="sec"><div class="wrap"><div class="sec-h"><div><h2>بطاقات جاهزة للعرض</h2><p>اعرضها على شاشة الفصل وتنقّل بينها. لعبة «الجاسوس» توزّع الأدوار سراً بتمرير الجهاز.</p></div></div>
+  <section class="sec"><div class="wrap"><div class="sec-h"><div><h2>بطاقات جاهزة للعرض</h2><p>${STU?"اعرضها على الشاشة":"اعرضها على شاشة الفصل"} وتنقّل بينها. لعبة «الجاسوس» توزّع الأدوار سراً بتمرير الجهاز.</p></div></div>
     <div class="panel"><div class="deck-tabs" id="deckTabs"></div><div id="deckArea"></div></div></div></section>
   ${strip(3,"printer","ألعاب ورقية؟ نماذجها جاهزة","بنغو التعارف، بنغو المفردات، البحث عن الكلمات، اسم حيوان نبات، من أنا، أنا لدي من لديه، الكلمة المحظورة... كلها بمولّدات تطبع على A4.","print","افتح نماذج الطباعة")}
   <section class="sec"><div class="wrap"><div class="sec-h"><div><h2>${GROUP_GAMES.length} لعبة جماعية</h2><p>كل بطاقة توضح طريقة اللعب، والأدوات، والوقت، ومؤشر التفاعل (من ١ إلى ٥).</p></div><span class="count" id="gCount"></span></div>
@@ -1726,7 +1732,7 @@ function pageRiddles(P){
   P.innerHTML = hero("riddles","متعة صفية",`ألغاز ذهنية <span class="hl">بالعربية</span>`,
     "مئة لغز مكتوبة بالعربية: ألغاز كلمات، ومنطق، وأرقام، وألغاز بصرية بالرموز، وتفكير جانبي. لكل لغز تلميح وإجابة، ومستوى صعوبة، ووضع عرض كبير لشاشة الفصل.",
     [[RIDDLES.length,"لغز"],[Object.keys(RIDDLE_TYPES).length,"أنواع"],["٣","مستويات"]])
-  + `<section class="sec"><div class="wrap"><div class="sources">مصدر الإلهام: <a href="https://www.instagram.com/oddlinearchive/" target="_blank" rel="noopener">@oddlinearchive</a> — بصياغة عربية جديدة</div></div></section>
+  + `<section class="sec"><div class="wrap"><div class="sources">${srcLine(`مصدر الإلهام: <a href="https://www.instagram.com/oddlinearchive/" target="_blank" rel="noopener">@oddlinearchive</a> — بصياغة عربية جديدة`)}</div></div></section>
   <section class="sec"><div class="wrap"><div class="sec-h"><div><h2>بنك الألغاز</h2><p id="rProg"></p></div><div class="btnrow"><button class="btn" id="rShow">${icon("eye",2,20)} وضع العرض</button><a class="btn ghost" href="#print">${PRINTER}بطاقات للطباعة</a></div></div>
     <div class="toolbar">${searchBox("qR","ابحث في الألغاز...")}<select class="pill" id="rLvl" aria-label="المستوى"><option value="0">كل المستويات</option><option value="1">★ سهل</option><option value="2">★★ متوسط</option><option value="3">★★★ صعب</option></select><button class="pill" id="rUnsolved">غير المحلولة فقط</button></div>
     <div class="toolbar" id="rTypes"></div>
@@ -1796,12 +1802,12 @@ const ROUTES={home:pageHome,games:pageGames,brain:pageBrain,riddles:pageRiddles,
 function route(){
   $$(".overlay .x").forEach(b=>{try{b.click()}catch(e){}});
   ROUTE_CLEANUP.forEach(f=>{try{f()}catch(e){}}); ROUTE_CLEANUP=[];
-  const id=(location.hash||"#home").slice(1); const fn=ROUTES[id]||pageHome; const P=$("#page");
+  const id0=(location.hash||"#home").slice(1), id=STU&&(!ROUTES[id0]||id0==="home")?"games":id0; const fn=ROUTES[id]||pageHome; const P=$("#page");
   fn(P); bindName();
   $$(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===(ROUTES[id]?id:"home")));
   const on=$(".nav a.on"); if(on) on.scrollIntoView({inline:"center",block:"nearest"});
   const T={home:"أفكار إبداعية لمتعة صفية",games:"ألعاب جماعية",brain:"ألعاب ذهنية",riddles:"ألغاز ذهنية",print:"نماذج للطباعة"};
-  document.title = (ROUTES[id]&&id!=="home"? T[id]+" · ":"") + "متعة صفية · دليل المعلم الألمعي";
+  document.title = (ROUTES[id]&&id!=="home"? T[id]+" · ":"") + "متعة صفية · " + GUIDE;
   scrollTo({top:0});
 }
 shell(); addEventListener("hashchange",route); route();
