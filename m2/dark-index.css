@@ -1,5 +1,4 @@
 /* مولَّد آليًّا بالأداة m2/dark.py: الوضع الليلي لألوان الصفحة المكتوبة. لا يُعدَّل باليد. */
-html[data-model="2"][data-theme="dark"] body:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){background:#2D303B;color:#F3EFE6}
 html[data-model="2"][data-theme="dark"] .bins span:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){color:#B9BCC9}
 html[data-model="2"][data-theme="dark"] .opts:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){color:#B9BCC9}
 html[data-model="2"][data-theme="dark"] .stage-ctrl button.primary:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){background:#D99A1C;color:#F3EFE6}
@@ -474,8 +473,6 @@ html[data-model="2"][data-theme="dark"] .bag .n5-lsbar .bg-cls option:not(:where
 html[data-model="2"][data-theme="dark"] .a6-skip:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){box-shadow:0 6px 18px rgba(0,0,0,0.60)}
 html[data-model="2"][data-theme="dark"] .a6-skip:focus:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *), html[data-model="2"][data-theme="dark"] .a6-skip:focus-visible:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){outline:3px solid var(--t-brand,#D99A1C)}
 html[data-model="2"][data-theme="dark"] .a6-tip:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){box-shadow:0 8px 22px rgba(0,0,0,0.60)}
-html[data-model="2"][data-theme="dark"], html[data-model="2"][data-theme="dark"] body:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){background:#343743}
-html[data-model="2"][data-theme="dark"] .nbx-bar button:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){color:#F3EFE6}
 html[data-model="2"][data-theme="dark"] .stage-ctrl button.primary:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){background:#D99A1C}
 html[data-model="2"][data-theme="dark"] .q-n:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){background:#D99A1C}
 html[data-model="2"][data-theme="dark"] .bins span:not(:where(.ps,.sheet,.nbp,#fdPrint,.tk-pdfbox,.lx,.lb-sheet) *){border:2px solid #555866}

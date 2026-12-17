@@ -28,10 +28,30 @@ function watch(root){const R=root||document;const els=R.querySelectorAll?R.query
   if(still()||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
   els.forEach(e=>io.observe(e))}
+/* الأشرطة المقسّمة على الشاشة الضيقة (.seg.wrap و.tk-seg): يُقاس العرض الطبيعي لأزرارها؛ فإن وسعها سطر واحد أخذ كل زر
+   عرض نصّه (mk-seg-1، فلا ينكسر النص الأطول داخل زرّه)، وإلا وُزّعت على صفوف متساوية (mk-seg-g: أربعة 2×2، خمسة 3+2،
+   سبعة 4+3) بدل أن ينكسر آخرها وحده ويخرج عن استدارة الشريط. يُعاد الحساب حين يتغيّر عرض الشريط أو أزراره.
+   وبلا هذا الحساب يبقى توزيع CSS (ثلاثة في السطر، وأربعة 2×2). */
+const SEG_K=new WeakMap();
+function segFit(root){let els;try{els=(root||document).querySelectorAll('.seg.wrap,.tk-seg')}catch(e){return}
+  els.forEach(s=>{const cs=getComputedStyle(s);if(cs.display==='none'||!s.clientWidth)return;
+    const kids=[...s.children].filter(c=>c.offsetWidth>0),n=kids.length,W=s.clientWidth,key=W+'|'+n+'|'+s.textContent.length;
+    if(SEG_K.get(s)===key)return;SEG_K.set(s,key);
+    s.classList.remove('mk-seg-g','mk-seg-1');s.style.removeProperty('--seg-c');
+    if(cs.flexWrap!=='wrap'||n<2)return;
+    const pad=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0),gap=parseFloat(cs.columnGap)||2,avail=W-pad;
+    /* العرض الطبيعي: الزر بلا تمدد ولا انكماش ولا انكسار */
+    const w=kids.map(k=>{const st=k.style,f=st.flex,ws=st.whiteSpace;st.flex='none';st.whiteSpace='nowrap';const x=k.getBoundingClientRect().width;st.flex=f;st.whiteSpace=ws;return x});
+    const sum=w.reduce((a,b)=>a+b,0)+gap*(n-1);
+    if(sum<=avail+.5){s.classList.add('mk-seg-1');return}
+    if(n<3)return;
+    const mx=Math.max.apply(null,w),cmax=Math.max(1,Math.floor((avail+gap)/(mx+gap))),rows=Math.ceil(n/cmax),cols=Math.ceil(n/rows);
+    s.style.setProperty('--seg-c',cols);s.classList.add('mk-seg-g')})}
 /* الصفحة تُعاد كتابتها عند كل تنقل: يُراقب ما أُضيف مرة في الإطار */
-let sched=false;const kick=()=>{if(sched)return;sched=true;requestAnimationFrame(()=>{sched=false;watch(document)})};
+let sched=false;const kick=()=>{if(sched)return;sched=true;requestAnimationFrame(()=>{sched=false;watch(document);segFit(document)})};
+window.addEventListener('resize',kick);
 try{new MutationObserver(kick).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 document.addEventListener('DOMContentLoaded',kick);kick();
-return {watch,still};
+return {watch,still,segFit};
 })();
 window.ALM_MK={icon:mkI,toolIcon:mkToolI,pen:mkPen};

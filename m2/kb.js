@@ -268,13 +268,24 @@ window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);i
   kbD=null;if(kbIO){kbIO.disconnect();kbIO=null}kbFrom='';if(h!=='guide')kbBackY=null});
 
 /* ---------- صفحة «الدليل»: البحث والمختارات والأبواب والبلاطات ---------- */
+/* أيقونة كل موضوع مرسومة بالقلم (m2/mk/sprite.svg): من رمز الموضوع في البيانات إلى اسم الأيقونة، وما له معنى أدقّ يُسمّى بمعرّفه */
+const KB_MK={anchor:'heart-faith',ask:'question-answer',board:'board',bolt:'warning',books:'bookshelf',box:'treasure',brain:'brain',bulb:'idea',cal5:'date',calendar:'calendar',camera:'camera',
+  card:'approved',cards:'cards',chain:'idea-to-plan',chart:'bars',chat2:'chat',check2:'edit',chip:'qr',clipboard:'folder',clock:'clock',cup:'think',cycle:'footsteps',doc:'document',dots:'puzzle',
+  drop:'wudu',dual:'layout',eye:'eye',eyeoff:'focus',flame:'lantern',flask:'binoculars',flow:'stairs-flag',gauge:'magnifier',gear:'road',gem:'gem',globe:'dialogue',grid:'layout',hand:'cooperate',
+  heart2:'charity',home2:'home',key:'key',ladder:'summit',layers:'blocks',layout:'mind-map',leaf:'paper',lens:'read-page',lock:'lock',loop:'memorize',map6:'journey-map',merge:'shared-idea',
+  mic:'recitation',mushaf:'mushaf',network:'mind-map',note:'notebook',num:'bars',paths:'classify',pen:'pencil',people:'group',percent:'done',proj:'teamwork',pulse:'exit-ticket',qbulb:'question',
+  qmark:'ask',quote:'manuscript',reply:'comment',rocket:'send',role:'solo',route:'mountain-cave',scale:'scale',scale2:'scale',screen:'results',scroll:'isnad',shield:'award-shield',
+  sliders:'settings',spark:'celebrate',sprout:'seedling',star:'medal',steps:'stairs',talk:'discussion',target:'target',tasks:'checklist',toolbox:'backpack',tree:'classify',tri:'idea-tree',
+  trophy:'trophy',type:'marker',wave:'tajweed',book:'book-open'};
+const KB_MKID={who:'excellence','r-pond':'paper-boat'};
+const kbMk=(ic,id,s)=>mkI(KB_MKID[id]||KB_MK[String(ic||'').replace(/^a?i-/,'')]||'book-open',s);
 function kbTile(a,st,lab){const done=st.done[a.id];
-  return `<a class="kbt${done?' done':''}" href="#k-${a.id}"><span class="kbt-ic">${fdIc(a)}</span><b>${esc(a.n)}</b>${lab?`<small class="l">${esc(lab)}</small>`:''}${kbHasAct(a)?'<small>تفاعلية</small>':''}${done?`<i class="kbt-ok" role="img" aria-label="أتممتها">${kbIc('i-check')}</i>`:''}</a>`}
-function kbRTile(r,st){const done=st.done[r.id];return `<a class="kbt${done?' done':''}" href="#k-${r.id}"><span class="kbt-ic">${kbIc('ai-'+r.ic)}</span><b>${esc(r.n)}</b><small>${esc(r.tag)}</small>${done?`<i class="kbt-ok" role="img" aria-label="أتممتها">${kbIc('i-check')}</i>`:''}</a>`}
+  return `<a class="kbt${done?' done':''}" href="#k-${a.id}"><span class="kbt-ic">${kbMk(a.ic,a.id,40)}</span><span class="kbt-t"><b>${esc(a.n)}</b>${lab?`<small class="l">${esc(lab)}</small>`:''}${kbHasAct(a)?'<small>تفاعلية</small>':''}</span>${done?'<i class="kbt-ok" role="img" aria-label="أتممتها"></i>':kbIc('i-arrow')}</a>`}
+function kbRTile(r,st){const done=st.done[r.id];return `<a class="kbt${done?' done':''}" href="#k-${r.id}"><span class="kbt-ic">${kbMk(r.ic,r.id,40)}</span><span class="kbt-t"><b>${esc(r.n)}</b><small>${esc(r.tag)}</small></span>${done?'<i class="kbt-ok" role="img" aria-label="أتممتها"></i>':kbIc('i-arrow')}</a>`}
 function kbDoor(di){const st=kbSt(),BY=kbTopics(),G=KB_NEED[di];if(!G)return;
   $$('#kbTabs [data-kbdoor]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.kbdoor===di));
   const lead=`<p class="kbh-gd">${esc(G.d)}</p>`;
-  if(G.r){$('#kbList').innerHTML=lead+`<section class="kbp"><header><span class="kbp-n">من البحوث</span><h3>دراسات تُضاف إلى الدليل</h3><div class="kbp-m"><span>${KB_R.length===1?'دراسة واحدة':KB_R.length===2?'دراستان':KB_R.length<=10?KB_R.length+' دراسات':KB_R.length+' دراسة'}</span></div></header><div class="kbp-g">${KB_R.map(r=>kbRTile(r,st)).join('')}</div></section>`;return}
+  if(G.r){$('#kbList').innerHTML=lead+`<section class="kbp"><header><span class="kbp-n mk-hand">من البحوث</span><h3>دراسات تُضاف إلى الدليل</h3><div class="kbp-m"><span>${KB_R.length===1?'دراسة واحدة':KB_R.length===2?'دراستان':KB_R.length<=10?KB_R.length+' دراسات':KB_R.length+' دراسة'}</span></div></header><div class="kbp-g">${KB_R.map(r=>kbRTile(r,st)).join('')}</div></section>`;return}
   /* الأجزاء السبعة عشر كتلًا بسؤالها وبلاطات موضوعاتها؛ والملاحق والمدخل شبكة واحدة في آخر المجموعة، وعلى كل بلاطة اسم ملحقها */
   let html='';const APP=[];
   G.parts.forEach(pi=>{const P=PARTS[pi],T=BY[pi]||[],S=(typeof SUM!=='undefined'&&SUM[pi])||null;if(!P)return;
@@ -282,8 +293,8 @@ function kbDoor(di){const st=kbSt(),BY=kbTopics(),G=KB_NEED[di];if(!G)return;
     let tiles='',last='';
     T.forEach(a=>{if(pi===5&&FD_AX[a.ax]){const ax=FD_AX[a.ax][0];if(ax!==last){tiles+=`<h4 class="kbp-ax">${esc(ax)}</h4>`;last=ax}}tiles+=kbTile(a,st)});
     const dn=T.filter(a=>st.done[a.id]).length;
-    html+=`<section class="kbp"><header><span class="kbp-n">${esc(P.label)}</span><h3>${esc(P.title.split(':')[0])}</h3>${S&&S.q?`<p>${S.q}</p>`:''}<div class="kbp-m">${T.length?`<span>${dn?'أتممت '+dn+' من '+T.length:kbTop(T.length)}</span>`:''}<a href="#part-${pi}">الجزء كاملًا${kbIc('i-arrow')}</a></div></header>${T.length?`<div class="kbp-g">${tiles}</div>`:''}</section>`});
-  if(APP.length)html+=`<section class="kbp"><header><span class="kbp-n">الملاحق</span><h3>أدوات ومراجع جاهزة</h3><div class="kbp-m"><span>${kbTop(APP.length)}</span><a href="#map">الخريطة كاملة${kbIc('i-arrow')}</a></div></header><div class="kbp-g">${APP.map(x=>kbTile(x[0],st,x[1])).join('')}</div></section>`;
+    html+=`<section class="kbp"><header><span class="kbp-n mk-hand">${esc(P.label)}</span><h3>${esc(P.title.split(':')[0])}</h3>${S&&S.q?`<p>${S.q}</p>`:''}<div class="kbp-m">${T.length?`<span>${dn?'أتممت '+dn+' من '+T.length:kbTop(T.length)}</span>`:''}<a href="#part-${pi}">الجزء كاملًا${kbIc('i-arrow')}</a></div></header>${T.length?`<div class="kbp-g">${tiles}</div>`:''}</section>`});
+  if(APP.length)html+=`<section class="kbp"><header><span class="kbp-n mk-hand">الملاحق</span><h3>أدوات ومراجع جاهزة</h3><div class="kbp-m"><span>${kbTop(APP.length)}</span><a href="#map">الخريطة كاملة${kbIc('i-arrow')}</a></div></header><div class="kbp-g">${APP.map(x=>kbTile(x[0],st,x[1])).join('')}</div></section>`;
   $('#kbList').innerHTML=lead+html}
 function kbFind(q){kbQv=q;const nq=kbNorm(q).trim(),R=$('#kbRes');if(!R)return;
   if(!nq){R.hidden=true;R.innerHTML='';return}
@@ -292,8 +303,11 @@ function kbFind(q){kbQv=q;const nq=kbNorm(q).trim(),R=$('#kbRes');if(!R)return;
   const rh=KB_R.filter(r=>kbNorm(r.n+' '+r.q+' '+r.who+' '+r.tag).indexOf(nq)>-1);
   R.hidden=false;R.innerHTML=(hit.length+rh.length?`<div class="kbp-g">${rh.map(r=>kbRTile(r,st)).join('')}${hit.map(a=>kbTile(a,st)).join('')}</div>`:'<p class="kbh-none">لا موضوع بهذه الكلمة في البطاقات.</p>')+`<button type="button" class="kbh-full" data-kbfull>ابحث في نص الدليل كله${kbIc('i-arrow')}</button>`}
 function kbHub(){const F=$('#kbFeat');if(!F)return;const st=kbSt(),all=kbAll();
-  F.innerHTML=KB_FEAT.map(id=>{const D=kbDeck(id);if(!D)return '';const done=st.done[id];
-    return `<a class="kbf${D.r?' r':''}${done?' done':''}" href="#k-${id}"><small>${esc(D.r?D.tag:(D.who||shortT(D.part)))}${D.r&&!done?'<em>جديد</em>':''}</small><span class="kbf-ic">${kbIc(D.ic)}</span><b>${esc(D.n)}</b><p>${D.q}</p><i>${done?kbIc('i-check')+'أتممتها':kbCnt(D.cards.length-2)+(D.r||kbHasAct(D.a)?' · تفاعلية':'')}</i></a>`}).join('');
+  let amber=true;const TILT=[-1.4,.9,-.7,1.2,-1,.6];
+  F.innerHTML=KB_FEAT.map((id,i)=>{const D=kbDeck(id);if(!D)return '';const done=st.done[id],fresh=D.r&&!done,tag=fresh?(amber?'<em class="mk-tag">جديد</em>':'<em class="mk-hand">جديد</em>'):'';if(fresh)amber=false;
+    return `<a class="kbf${D.r?' r':''}${done?' done':''}" href="#k-${id}" style="--r:${TILT[i%6]}deg"><small><span>${esc(D.r?D.tag:(D.who||shortT(D.part)))}</span>${tag}</small><span class="kbf-ic">${kbMk(D.ic,id,52)}</span><b>${esc(D.n)}</b><p>${D.q}</p><i>${done?'<span class="kbt-ok" aria-hidden="true"></span>أتممتها':kbCnt(D.cards.length-2)+(D.r||kbHasAct(D.a)?' · تفاعلية':'')}</i></a>`}).join('');
+  const GC=$('#gdCount');if(GC)GC.textContent=kbTop(KB_R.length+all.length);
+  const GN=$('#gdNote');if(GN&&!GN.firstChild)GN.innerHTML=mkNote('كلمة واحدة تكفي','curl',64);
   const tot=KB_R.length+all.length,dn=KB_R.filter(r=>st.done[r.id]).length+all.filter(a=>st.done[a.id]).length;
   $('#kbProg').innerHTML=`<span>${dn?'أتممت '+dn+' من '+kbTop(tot):kbTop(tot)+' في بطاقات، وكل موضوع يفتح صفحته في الدليل'}</span><div class="kbh-pb"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div>`;
   const pk=Object.keys(st.plan),PL=$('#kbPlan');PL.hidden=!pk.length;

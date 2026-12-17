@@ -49,6 +49,10 @@ ct_css += (M / 'pm.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pm.j
 # هوية «سبورة ودفتر وقلم» (v152): أقنعة آثار القلم، والطبقة العامة (أزرار حبّات، خطوط شعرية، خط اليد، الصورة المطبوعة)، وأيقونات القلم (m2/mk/sprite.svg)، والرئيسية الجديدة
 import mk_icons as _mki; _mki.build()
 ct_css += (M / 'mk-ink.css').read_text(encoding='utf-8') + (M / 'mk.css').read_text(encoding='utf-8') + (M / 'mkh.css').read_text(encoding='utf-8') + (M / 'gs.css').read_text(encoding='utf-8')
+# صفحة «الدليل» بالهوية (v158): رأس ورقي وصورة مطبوعة، ومختارات على السبورة، وموضوعات صفوفًا بأيقونات القلم (قوالبها في kb.js)
+ct_css += (M / 'gd.css').read_text(encoding='utf-8')
+# «دروسي» وصفحة الدرس بالهوية (v158): ln.js يحلّ محل n5LessonsHTML و n5Week و n5Row
+ct_css += (M / 'ln.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'ln.js').read_text(encoding='utf-8')
 ct_js = (M / 'mk.js').read_text(encoding='utf-8') + '\n' + (M / 'gs.js').read_text(encoding='utf-8') + '\n' + ct_js + '\n' + (M / 'mkh.js').read_text(encoding='utf-8')
 # «سبورة العرض» (v154): إخراج شاشات الحصة — طبقة CSS فوق عرض الدرس، وكسوة lsScrHTML برمز الطباشير
 ct_css += (M / 'lxb.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'lxb.js').read_text(encoding='utf-8')

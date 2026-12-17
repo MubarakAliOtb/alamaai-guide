@@ -1,0 +1,147 @@
+/* ================= صفحة «الدليل» بهوية «سبورة ودفتر وقلم» (m2/gd.css) =================
+   رأس ورقي بعنوان خفيف كبير وخط قلم تحت «الألمعي» وصورة مطبوعة، ثم بحث بخط واحد، ثم «بطاقات مختارة» أوراقًا على السبورة،
+   ثم «كل الموضوعات» صفوفًا بخطوط شعرية وأيقونة مرسومة لكل موضوع، وعلامة قلم لما أُتمّ.
+   الألوان الثابتة ليلًا ونهارًا (السبورة وأوراقها) مكتوبة بـrgb() عمدًا فلا يولّد لها dark.py مقابلًا. */
+html[data-model="2"] .home-hero.gd{overflow:visible;padding-block:clamp(26px,5vw,60px) 8px}
+html[data-model="2"] .home-hero.gd::before,html[data-model="2"] .home-hero.gd::after{content:none!important}
+html[data-model="2"] .gd-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center;margin-bottom:clamp(22px,3vw,40px)}
+html[data-model="2"] .gd-ed{margin:0 0 4px;font-size:20px}
+html[data-model="2"] .gd-ed .mk-tilt{--r:-2.5deg;transform-origin:100% 50%}
+html[data-model="2"] .gd .home-title{margin:0 0 12px;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1.3;color:var(--s-ink)}
+html[data-model="2"] .gd .home-title span{color:inherit}
+html[data-model="2"] .gd .home-sub{max-width:34em;margin:0;font-size:clamp(16.5px,1.5vw,19px);line-height:1.85;color:var(--s-ink2)}
+html[data-model="2"] .gd-ph{max-width:440px;width:100%;justify-self:center}
+html[data-model="2"] .gd-bar{margin-bottom:clamp(22px,3vw,36px)}
+html[data-model="2"] .gd-bar b{margin-inline-end:8px}
+html[data-model="2"] .gd .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px)}
+html[data-model="2"] .gd .hero-grid:not(:has(#contCard:not(:empty),#kbPlan:not([hidden]))){grid-template-columns:minmax(0,1fr)}
+html[data-model="2"] .gd .hero-grid:not(:has(#contCard:not(:empty),#kbPlan:not([hidden])))>.side-stack{display:none}
+html[data-model="2"] .gd .need{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+html[data-model="2"] .gd .need h2{margin:0 0 10px;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.35;color:var(--s-ink)}
+/* البحث: خط واحد تحت الحقل، لا صندوق */
+html[data-model="2"] .gd .kbh-find{height:56px;padding:0 4px;border:0;border-bottom:1.5px solid var(--s-field);border-radius:0;background:none}
+html[data-model="2"] .gd .kbh-find:focus-within{border-color:var(--s-pri);outline:0;box-shadow:0 1.5px 0 var(--s-pri)}
+html[data-model="2"] .gd .kbh-find .ic{width:22px;height:22px;color:var(--s-ink2)}
+html[data-model="2"] .gd .kbh-find input{font-size:18px}
+html[data-model="2"] .gd-note{margin:10px 10px 0;min-height:44px}
+html[data-model="2"] .gd-note .mk-note{font-size:18px}
+html[data-model="2"] .gd #kbRes:not([hidden])~.gd-note{display:none}
+html[data-model="2"] .gd #kbRes{margin-top:6px}
+html[data-model="2"] .gd .kbh-full{margin-top:6px;font-size:15.5px}
+/* «أو اختر موقفك»: صف بخط شعري وأيقونة */
+html[data-model="2"] .gd .kbh-need{grid-template-columns:52px minmax(0,1fr) auto;gap:0 8px;margin-top:8px;padding:14px 4px;border-block:1px solid var(--s-line);min-height:76px}
+html[data-model="2"] .gd .kbh-need:hover{background:var(--s-pri-100)}
+html[data-model="2"] .gd .kbh-need .mk-i{grid-column:1;grid-row:1/3;--s:44px}
+html[data-model="2"] .gd .kbh-need b{grid-column:2;font-size:17.5px;line-height:1.5}
+html[data-model="2"] .gd .kbh-need span{grid-column:2;font-size:14.5px;line-height:1.6;color:var(--s-ink2)}
+html[data-model="2"] .gd .kbh-need .ic{grid-column:3}
+html[data-model="2"] .gd #needWrap{padding-top:14px}
+/* «أكمل من حيث توقفت» و«خطتي»: ورقة بخطين شعريين، لا بطاقة داكنة */
+html[data-model="2"] .gd .cont-card{background:none!important;color:var(--s-ink)!important;border:0!important;border-block:1px solid var(--s-line)!important;border-radius:0!important;box-shadow:none!important;padding:18px 4px 20px}
+html[data-model="2"] .gd .cont-card:empty{display:none}
+html[data-model="2"] .gd .cont-card .k{font-family:var(--f-hand);font-size:19px;opacity:1!important;color:var(--s-pen-ink)!important;transform:rotate(-2deg);transform-origin:100% 50%;display:inline-block;margin:0 0 4px}
+html[data-model="2"] .gd .cont-card :is(h2,h3){margin:0 0 10px;font-size:22px;font-weight:700;line-height:1.5;color:var(--s-ink)!important}
+html[data-model="2"] .gd .cont-card p{color:var(--s-ink2)}
+html[data-model="2"] .gd .cont-card .bar{height:4px;border-radius:0;background:var(--s-line)!important}
+html[data-model="2"] .gd .cont-card .bar i{background:var(--s-pen)!important}
+html[data-model="2"] .gd .cont-card .btn{background:var(--s-pri-bg)!important;border-color:var(--s-pri-bg)!important;color:rgb(255,255,255)!important}
+html[data-model="2"] .gd .cont-card .btn:hover{background:var(--s-pri-bg-h)!important;border-color:var(--s-pri-bg-h)!important}
+html[data-model="2"] .gd .kbh-plan{padding:16px 4px 6px;border:0;border-block:1px solid var(--s-line);border-radius:0;background:none}
+html[data-model="2"] .gd .cont-card:not(:empty)+.kbh-plan{border-top:0}
+html[data-model="2"] .gd .kbh-plan h3{font-family:var(--f-hand);font-weight:400;font-size:22px;color:var(--s-pen-ink)}
+html[data-model="2"] .gd .kbh-plan h3 small{font-family:var(--f-body,inherit);font-size:13.5px;color:var(--s-ink2)}
+html[data-model="2"] .gd .kbh-plan li button{border-color:var(--s-field);color:var(--s-pen);background:none}
+
+/* ---------- «بطاقات مختارة»: أوراق على السبورة ---------- */
+html[data-model="2"] .gd-band{margin-block:clamp(36px,6vw,80px);padding-block:clamp(44px,7vw,92px);background:rgb(36,38,47);color:rgb(243,239,230)}
+html[data-model="2"][data-theme="dark"] .gd-band{background:rgb(21,22,28)}
+html[data-model="2"] .gd-band .kbh-h{margin-bottom:clamp(18px,3vw,34px);align-items:flex-end}
+html[data-model="2"] .gd-band .kbh-h h2{font-weight:400;font-size:clamp(30px,4.3vw,56px);line-height:1.36;color:rgb(243,239,230)}
+html[data-model="2"] .gd-band .mk-ring::after{background:rgb(157,176,255)}
+html[data-model="2"] .gd-band .kbh-rand{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:rgb(243,239,230);color:rgb(21,22,28);font-size:15.5px}
+html[data-model="2"] .gd-band .kbh-rand:hover{background:rgb(255,255,255)}
+html[data-model="2"] .gd-band .kbh-rand:focus-visible{outline:3px solid rgb(255,182,39);outline-offset:3px}
+html[data-model="2"] .gd-band .kbh-feat{gap:18px;padding:14px 16px 22px;margin:0 -16px;scroll-padding-inline:16px}
+html[data-model="2"] .gd-band .kbf,html[data-model="2"] .gd-band .kbf.r{flex:0 0 244px;gap:10px;min-height:268px;padding:18px 18px 16px;border:0;border-radius:4px;background:rgb(255,253,248);color:rgb(21,22,28);box-shadow:0 16px 34px rgba(8,9,14,.42);transform:rotate(var(--r,0deg));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+html[data-model="2"] .gd-band .kbf:hover{transform:rotate(0deg) translateY(-6px)}
+html[data-model="2"] .gd-band .kbf:focus-visible{outline:3px solid rgb(255,182,39);outline-offset:4px}
+html[data-model="2"] .gd-band .kbf small,html[data-model="2"] .gd-band .kbf.r small{align-items:flex-start;color:rgb(86,90,107);font-size:13px;line-height:1.6}
+html[data-model="2"] .gd-band .kbf small em{flex:none;font-style:normal;padding:0;border-radius:0;background:none;color:rgb(30,51,216);font-size:15px}
+html[data-model="2"] .gd-band .kbf small em.mk-tag{padding:1px 12px 3px;background:rgb(255,182,39);color:rgb(26,18,0);font-size:14px}
+html[data-model="2"] .gd-band .kbf small em.mk-hand{transform:rotate(-4deg)}
+html[data-model="2"] .gd-band .kbf-ic,html[data-model="2"] .gd-band .kbf.r .kbf-ic{width:auto;height:auto;border-radius:0;background:none;place-items:start;color:rgb(30,51,216)}
+html[data-model="2"] .gd-band .kbf-ic .mk-i{color:rgb(30,51,216)}
+html[data-model="2"] .gd-band .kbf b,html[data-model="2"] .gd-band .kbf.r b{font-size:19px;line-height:1.5;color:rgb(21,22,28)}
+html[data-model="2"] .gd-band .kbf p,html[data-model="2"] .gd-band .kbf.r p{font-size:14.5px;line-height:1.75;color:rgb(63,65,74)}
+html[data-model="2"] .gd-band .kbf i,html[data-model="2"] .gd-band .kbf.r i{color:rgb(30,51,216);font-size:13.5px}
+html[data-model="2"] .gd-band .kbf i .kbt-ok{width:20px;height:18px;background:rgb(30,51,216)}
+
+/* ---------- «كل الموضوعات» ---------- */
+html[data-model="2"] .gd-all .kbh-h h2,html[data-model="2"] .gd-oh h2{font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.34}
+html[data-model="2"] .gd-all .kbh-prog{gap:8px;font-size:14.5px;color:var(--s-ink2)}
+html[data-model="2"] .gd-all .kbh-pb{height:3px;border-radius:0;background:var(--s-line)}
+html[data-model="2"] .gd-all .kbh-pb i{border-radius:0;background:var(--s-pen)}
+html[data-model="2"] .gd-all .kbh-cap{margin:0 0 6px;font-size:14.5px;color:var(--s-ink2)}
+html[data-model="2"] .gd-all .kbh-tabs{gap:2px;padding:8px 16px;background:var(--s-bg);border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .gd-all .kbh-tabs button{position:relative;height:48px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--s-ink2);font-size:16.5px;font-weight:400}
+html[data-model="2"] .gd-all .kbh-tabs button:hover{background:var(--s-pri-100);color:var(--s-ink)}
+html[data-model="2"] .gd-all .kbh-tabs button[aria-selected="true"]{background:none;border:0;color:var(--s-ink);font-weight:700}
+html[data-model="2"] .gd-all .kbh-tabs button[aria-selected="true"]::after{content:"";position:absolute;inset:auto 12px 3px;height:8px;background:var(--s-pen);-webkit-mask:var(--mk-i-underline) 0 0/100% 100% no-repeat;mask:var(--mk-i-underline) 0 0/100% 100% no-repeat}
+html[data-model="2"] .gd-all .kbh-gd{margin:18px 0 0;max-width:40em;font-size:17px;line-height:1.85;color:var(--s-ink2)}
+html[data-model="2"] .gd-all .kbp{padding:clamp(26px,4vw,44px) 0 clamp(18px,3vw,30px)}
+html[data-model="2"] .gd-all .kbp header{gap:2px;margin-bottom:10px}
+html[data-model="2"] .gd-all .kbp-n{justify-self:start;font-size:19px;font-weight:400;color:var(--s-pen-ink);transform:rotate(-2deg);transform-origin:100% 50%}
+html[data-model="2"] .gd-all .kbp h3{font-weight:400;font-size:clamp(24px,2.8vw,34px);line-height:1.4}
+html[data-model="2"] .gd-all .kbp header p{max-width:42em;font-size:16px;line-height:1.8}
+html[data-model="2"] .gd-all .kbp-m{margin-top:6px;font-size:14.5px;color:var(--s-ink2)}
+html[data-model="2"] .gd-all .kbp-m a{min-height:44px;font-size:15px}
+/* الموضوعات صفوفًا: أيقونة مرسومة، فالاسم، فسهم أو علامة القلم لما أُتمّ */
+html[data-model="2"] :is(.gd,.gd-all) .kbp-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--s-line)}
+html[data-model="2"] .gd .kbt,html[data-model="2"] .gd-all .kbt{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;align-content:center;gap:0 12px;min-height:72px;padding:10px 4px;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none;transition:background-color .18s}
+html[data-model="2"] :is(.gd,.gd-all) .kbt:hover{background:var(--s-pri-100);border-color:var(--s-line)}
+html[data-model="2"] :is(.gd,.gd-all) .kbt:active{transform:none}
+html[data-model="2"] :is(.gd,.gd-all) .kbt-ic{width:44px;height:44px;border-radius:0;background:none}
+html[data-model="2"] :is(.gd,.gd-all) .kbt-t{display:grid;gap:1px;min-width:0}
+html[data-model="2"] :is(.gd,.gd-all) .kbt b{font-size:16.5px;line-height:1.55;font-weight:700}
+html[data-model="2"] :is(.gd,.gd-all) .kbt small{font-size:13px;font-weight:400;color:var(--s-ink3)}
+html[data-model="2"] :is(.gd,.gd-all) .kbt>.ic{width:16px;height:16px;color:var(--s-ink3)}
+html[data-model="2"] :is(.gd,.gd-all,.gd-band) .kbt-ok{display:inline-block;flex:none;width:26px;height:22px;background:var(--s-pen);-webkit-mask:var(--mk-i-tick) center/contain no-repeat;mask:var(--mk-i-tick) center/contain no-repeat}
+html[data-model="2"] :is(.gd,.gd-all) .kbt.done b{font-weight:400;color:var(--s-ink2)}
+html[data-model="2"] .gd-all .kbp-ax{margin:0;padding:18px 4px 8px;border-bottom:1px solid var(--s-line);font-size:14px;font-weight:700;color:var(--s-ink2)}
+
+/* ---------- «طرق أخرى إلى الدليل»: صفوف بأيقونات القلم ---------- */
+html[data-model="2"] .gd-oh{margin-bottom:6px}
+html[data-model="2"] .gd-links{border:0;border-top:1px solid var(--s-line);border-radius:0;background:none;overflow:visible;margin-bottom:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+html[data-model="2"] .gd-links a{grid-template-columns:52px minmax(0,1fr) auto;gap:0 8px;min-height:78px;padding:12px 4px;border-top:0;border-bottom:1px solid var(--s-line)}
+html[data-model="2"] .gd-links a:hover{background:var(--s-pri-100)}
+html[data-model="2"] .gd-links a .mk-i{grid-column:1;grid-row:1/3;--s:44px}
+html[data-model="2"] .gd-links b{grid-column:2;font-size:17px;line-height:1.5}
+html[data-model="2"] .gd-links a>span{grid-column:2;font-size:14.5px;line-height:1.6;color:var(--s-ink2)}
+html[data-model="2"] .gd-links .ic{grid-column:3;grid-row:1/3}
+html[data-model="2"] .gd-det{margin:0;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none;overflow:visible}
+html[data-model="2"] .gd-det summary{grid-template-columns:52px minmax(0,1fr);gap:0 8px;align-items:center;min-height:78px;padding:12px 4px;padding-inline-end:46px}
+html[data-model="2"] .gd-det summary:hover{background:var(--s-pri-100)}
+html[data-model="2"] .gd-det summary .mk-i{grid-column:1;grid-row:1/3;--s:44px}
+html[data-model="2"] .gd-det summary b{grid-column:2;font-size:17px;line-height:1.5}
+html[data-model="2"] .gd-det summary span{grid-column:2;font-size:14.5px;line-height:1.6;color:var(--s-ink2)}
+html[data-model="2"] .gd-det>.kbh-in{padding:6px 4px 22px}
+
+@media (max-width:899px){
+  html[data-model="2"] .gd-head{grid-template-columns:minmax(0,1fr);gap:26px}
+  html[data-model="2"] .gd-ph{max-width:300px;justify-self:start;margin-inline-start:10px}
+  html[data-model="2"] .gd .hero-grid{grid-template-columns:minmax(0,1fr)}
+  html[data-model="2"] :is(.gd,.gd-all) .kbp-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  html[data-model="2"] .gd-bar{font-size:13.5px}
+  html[data-model="2"] .gd-bar>*{padding-inline:10px}
+  html[data-model="2"] :is(.gd,.gd-all) .kbp-g{grid-template-columns:minmax(0,1fr)}
+  html[data-model="2"] .gd-links{grid-template-columns:minmax(0,1fr)}
+  html[data-model="2"] .gd-band .kbh-h{flex-direction:column;align-items:flex-start;gap:14px}
+  html[data-model="2"] .gd-all .kbh-tabs button{padding:0 11px;font-size:16px}
+}
+@media (min-width:900px){
+  html[data-model="2"] .gd-band .kbh-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px;overflow:visible;padding:8px 0 4px;margin:0}
+  html[data-model="2"] .gd-band .kbf,html[data-model="2"] .gd-band .kbf.r{flex:initial;min-height:250px}
+}
+@media print{html[data-model="2"] .gd-band{background:none;color:#1A1A1A}html[data-model="2"] .gd-band .kbf{box-shadow:none;transform:none;border:1px solid #999}}
