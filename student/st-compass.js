@@ -1,5 +1,7 @@
-/* «دليل الطالب الألمعي» — البوصلة: رحلة من اثنتي عشرة محطة، ست لمهارات التعلّم عامة، وست لمهارات تعلّم المادتين.
-   كل محطة: ما المهارة، ولماذا تنفع، وكيف أفعلها، ثم «أجرّبها الآن» على درس من دروسي، ثم عادة آخذها معي.
+/* «دليل الطالب الألمعي» — البوصلة: رحلة محطات في ثلاثة مسارات: مهارات التعلّم عامة، ومهارات تعلّم المادتين، والاستعداد للاختبار.
+   هنا المحطات الاثنتا عشرة الأولى (ست لمهارات التعلّم وست لمهارات المادتين) والخريطة وصفحة المحطة؛
+   ومحطات المهارات الدراسية الأخرى ومسار «أستعدّ للاختبار» بتمارينها في st-skills.js (v163).
+   كل محطة: ما المهارة، ولماذا تنفع، وكيف أفعلها، ونصائح وإرشادات، ثم «أجرّبها الآن» على درس من دروسي، ثم عادة آخذها معي.
    المهارات مما ثبت نفعه في أبحاث التعلّم (الاسترجاع، والتباعد، والترميز بالكلمة والصورة، والشرح للغير، والخطة المحددة)،
    ومن طرق الحفظ والتدبر في دليل المعلم. لا ذكر فيها لأنماط التعلّم ولا لما شاع بلا دليل.
    لا قفل على المحطات: البوصلة تقترح التالية، والطالب يختار. ولا ترتيب بين الطلبة ولا نقاط. */
@@ -20,7 +22,10 @@
     { id: 'evidence', tr: 's', t: 'أستدل', ic: 'scale', sub: 'قول ودليل ووجه دلالة', one: 'لا أكتفي بالحكم، بل أذكر دليله وأبيّن كيف يدل عليه.', why: 'الجواب الذي معه دليله ووجه دلالته أقوى في الاختبار وأثبت في الذهن.', how: ['القول: ما الحكم أو الفكرة؟', 'الدليل: آية أو حديث من كتابي بلفظه.', 'وجه الدلالة: كيف يدل هذا النص على هذا القول؟', 'أسأل نفسي دائمًا: ما دليلي؟ وكيف يدل على قولي؟'], habit: 'مع كل حكم أحفظه: دليل ووجه دلالة.', tryT: 'أملأ بطاقة دليل', kind: 'evidence', need: 'e' },
     { id: 'act', tr: 's', t: 'أعمل بما علمت', ic: 'footsteps', sub: 'عمل واحد كل أسبوع', one: 'أختار من الدرس عملًا واحدًا صغيرًا أبدأ به هذا الأسبوع.', why: 'العمل الصغير المحدد يُنجَز، والكبير المبهم يُؤجَّل؛ وما أعمل به لا أنساه.', how: ['أقرأ قيمة الدرس ومظاهرها.', 'أختار مظهرًا واحدًا يناسب يومي.', 'أحدد متى أفعله أول مرة.', 'في آخر الأسبوع أسأل نفسي: هل فعلت؟ وما الذي أعانني؟'], habit: 'عمل واحد كل أسبوع، أتابعه في «يومي».', tryT: 'أختار عملي لهذا الأسبوع', kind: 'act' }
   ];
-  const TR = { g: 'مهارات التعلّم', s: 'مهارات المادتين' };
+  const TR = ST.TRACKS = { g: 'مهارات التعلّم', s: 'مهارات المادتين', x: 'أستعدّ للاختبار' };
+  const tracks = () => Object.keys(TR).filter(t => STN.some(s => s.tr === t));
+  const NUM = ['', 'واحدة', 'اثنتان', 'ثلاث', 'أربع', 'خمس', 'ست', 'سبع', 'ثمانٍ', 'تسع', 'عشر', 'إحدى عشرة', 'اثنتا عشرة'];
+  const nSt = n => NUM[n] || String(n);
   const done = id => !!(S.st && S.st[id]);
   const nextId = () => { const n = STN.find(s => !done(s.id)); return n ? n.id : null; };
 
@@ -34,16 +39,18 @@
   }
   const rose = '<svg class="rose" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="58" fill="none" stroke="var(--pen)" stroke-width="2.5"/><circle cx="66" cy="66" r="47" fill="none" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="2 7"/><path d="M66 4v13M66 115v13M4 66h13M115 66h13" stroke="var(--pen)" stroke-width="2.5" stroke-linecap="round"/><g class="ndl"><path d="M66 22L76 66H56Z" fill="var(--amber)" stroke="var(--pen)" stroke-width="2" stroke-linejoin="round"/><path d="M66 110L76 66H56Z" fill="var(--paper)" stroke="var(--pen)" stroke-width="2" stroke-linejoin="round"/></g><circle cx="66" cy="66" r="5" fill="var(--pen)"/></svg>';
   ST.views.compass = a => {
-    if (a[0]) return station(a[0]);
-    const n = STN.filter(s => done(s.id)).length, nx = nextId();
+    if (a[0] && !TR[a[0]]) return station(a[0]);
+    const n = STN.filter(s => done(s.id)).length, nx = nextId(), goTr = a[0], T = tracks();
+    const leadT = (STN.length <= 12 ? nSt(STN.length) + ' محطة' : STN.length + ' محطة') + ' في ' + (T.length === 3 ? 'ثلاثة مسارات' : 'مسارين') + ': ' + T.map(t => nSt(STN.filter(s => s.tr === t).length) + (t === 'g' ? ' لمهارات التعلّم' : t === 's' ? ' لمهارات المادتين' : ' للاستعداد للاختبار')).join('، و') + '.';
     return {
       title: 'البوصلة',
-      html: '<section class="sec"><div class="wrap"><div class="maph"><div><p class="eyebrow">رحلة مهارات التعلّم</p><h1 class="h1" style="font-size:clamp(32px,6vw,54px)"><span class="ul">البوصلة</span></h1><p class="lead">اثنتا عشرة محطة: ست لمهارات التعلّم، وست لمهارات المادتين. في كل محطة مهارة أجرّبها على درس من دروسي.</p><p style="margin-top:10px;color:var(--ink2)" role="status">' + (n ? 'أتممتُ ' + n + ' من ' + STN.length + '.' : 'لم أبدأ بعد.') + (nx ? ' البوصلة تشير إلى «' + esc(STN.find(s => s.id === nx).t) + '»، وأختار ما أشاء.' : ' أتممتُ الرحلة كلها؛ أعود إلى أي محطة متى احتجت.') + '</p></div>' + rose + '</div><div id="maps"></div></div></section>',
+      html: '<section class="sec"><div class="wrap"><div class="maph"><div><p class="eyebrow">رحلة مهارات التعلّم</p><h1 class="h1" style="font-size:clamp(32px,6vw,54px)"><span class="ul">البوصلة</span></h1><p class="lead">' + leadT + ' في كل محطة مهارة ونصائحها، وتمرين أجرّبه على دروسي.</p><p style="margin-top:10px;color:var(--ink2)" role="status">' + (n ? 'أتممتُ ' + n + ' من ' + STN.length + '.' : 'لم أبدأ بعد.') + (nx ? ' البوصلة تشير إلى «' + esc(STN.find(s => s.id === nx).t) + '»، وأختار ما أشاء.' : ' أتممتُ الرحلة كلها؛ أعود إلى أي محطة متى احتجت.') + '</p></div>' + rose + '</div><div id="maps"></div></div></section>',
       init(root) {
         const box = $('#maps', root), ndl = $('.ndl', root), roseEl = $('.rose', root);
         const point = el => { if (!el) return; const r = roseEl.getBoundingClientRect(), p = $('.pin', el).getBoundingClientRect(); const ang = Math.atan2((p.left + p.width / 2) - (r.left + r.width / 2), -((p.top + p.height / 2) - (r.top + r.height / 2))) * 180 / Math.PI; ndl.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)'; };
         let W0 = 0;
-        const draw = () => { const W = Math.round(box.clientWidth); if (!W || Math.abs(W - W0) < 8) return; W0 = W; box.innerHTML = ['g', 's'].map(t => '<h2 class="trail">' + TR[t] + '</h2>' + roadHTML(STN.filter(s => s.tr === t), W, nx)).join(''); setTimeout(() => point($('.stn.next', box) || $('.stn', box)), 60); };
+        const draw = () => { const W = Math.round(box.clientWidth); if (!W || Math.abs(W - W0) < 8) return; const first = !W0; W0 = W; box.innerHTML = T.map(t => '<h2 class="trail" id="trail-' + t + '">' + TR[t] + '</h2>' + roadHTML(STN.filter(s => s.tr === t), W, nx)).join(''); setTimeout(() => point($('.stn.next', box) || $('.stn', box)), 60);
+          if (first && goTr) { const h = $('#trail-' + goTr, box); if (h) setTimeout(() => { try { window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 86); } catch (e) { } }, 30); } };
         draw(); let rt0 = 0; const ro = new ResizeObserver(() => { clearTimeout(rt0); rt0 = setTimeout(draw, 140); }); ro.observe(box); ST._leave = () => ro.disconnect();
         box.addEventListener('pointerover', e => { const s = e.target.closest('.stn'); if (s) point(s); });
         box.addEventListener('focusin', e => { const s = e.target.closest('.stn'); if (s) point(s); });
@@ -59,19 +66,21 @@
     D.lessons.forEach(l => l.parts.forEach((p, i) => {
       const hasQ = (p.v || []).some(v => v.m && v.ay), hasH = (p.h || []).some(h => /«[^»]{12,}»/.test(h.t)), hasE = (p.v || []).length + (p.h || []).length > 0;
       if ((need === 'q' && !hasQ) || (need === 'h' && !hasH) || (need === 'e' && !hasE)) return;
+      if (typeof need === 'function' && !need(p, l, D)) return;
       opts.push('<option value="' + p.id + '"' + (S.last === l.id && i === 0 ? ' selected' : '') + '>' + esc(l.t) + esc(ST.partLabel(l, i)) + (need === 'q' && p.hz ? ' · ' + esc(p.hz.l) : '') + '</option>');
     }));
     return opts.length ? '<label class="lb" for="stL">أختار درسًا</label><select class="field" id="stL">' + opts.join('') + '</select>' : '';
   }
   function station(id) {
     const s = STN.find(x => x.id === id); if (!s) return { title: 'البوصلة', html: '<div class="wrap sec"><h1 class="h2">لم أجد هذه المحطة</h1><p><a href="#/compass">أعود إلى البوصلة</a></p></div>' };
-    const idx = STN.indexOf(s), nx = STN[idx + 1], sel = lessonSelect(s.need);
+    const idx = STN.indexOf(s), nx = STN[idx + 1], sel = s.nosel ? '' : lessonSelect(s.need), mine = STN.filter(x => x.tr === s.tr);
     return {
       title: s.t,
-      html: '<section class="sec"><div class="wrap" style="max-width:820px">' + ST.back('#/compass', 'البوصلة') + '<p class="eyebrow">' + TR[s.tr] + ' · المحطة ' + (idx + 1) + ' من ' + STN.length + '</p><h1 class="h2" style="display:flex;align-items:center;gap:14px;margin:4px 0 14px">' + ST.ic(s.ic, 46) + '<span>' + esc(s.t) + '</span></h1>' +
+      html: '<section class="sec"><div class="wrap" style="max-width:820px">' + ST.back('#/compass', 'البوصلة') + '<p class="eyebrow">' + TR[s.tr] + ' · المحطة ' + (mine.indexOf(s) + 1) + ' من ' + mine.length + '</p><h1 class="h2" style="display:flex;align-items:center;gap:14px;margin:4px 0 14px">' + ST.ic(s.ic, 46) + '<span>' + esc(s.t) + '</span></h1>' +
         '<div class="stp"><p class="big" style="font-size:clamp(20px,2.8vw,25px)">' + esc(s.one) + '</p><div><span class="note" style="--r:-2deg">لماذا تنفع؟</span><p class="why">' + esc(s.why) + '</p></div>' +
         '<div><h2 class="h3" style="margin-bottom:4px">كيف أفعلها؟</h2><ol class="how">' + s.how.map(h => '<li><span>' + esc(h) + '</span></li>').join('') + '</ol></div>' +
-        '<div class="try" id="try"><h3>' + ST.ic('target') + 'أجرّبها الآن: ' + esc(s.tryT) + '</h3>' + (s.tip ? '<p>' + esc(s.tip) + '</p>' : '') + (s.kind === 'plan' ? '' : sel || '<p>لا درس في صفي يناسب هذه المحطة الآن.</p>') + '<div id="tryB" style="margin-top:14px"></div></div>' +
+        (s.tips && s.tips.length ? '<div class="tips"><h2 class="h3">نصائح وإرشادات</h2><ul>' + s.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' : '') +
+        '<div class="try" id="try"><h3>' + ST.ic('target') + 'أجرّبها الآن: ' + esc(s.tryT) + '</h3>' + (s.tip ? '<p>' + esc(s.tip) + '</p>' : '') + (s.kind === 'plan' || s.nosel ? '' : sel || '<p>لا درس في صفي يناسب هذه المحطة الآن.</p>') + '<div id="tryB" style="margin-top:14px"></div></div><div id="tryP" class="tryp" hidden></div>' +
         '<p><span class="tagA">عادتي</span> <b style="margin-inline-start:10px">' + esc(s.habit) + '</b></p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:18px"><button class="btn ' + (done(id) ? 'sec' : 'pri') + '" id="stDone" aria-pressed="' + done(id) + '">' + (done(id) ? '<span class="tick"></span>أتممتُها' : 'جرّبتُها وأتممتُ المحطة') + '</button>' + (nx ? '<a class="btn qt" href="#/compass/' + nx.id + '">المحطة التالية: ' + esc(nx.t) + ' ←</a>' : '<a class="btn qt" href="#/compass">أعود إلى الخريطة ←</a>') + '</div></div></div></section>',
       init(root) {
@@ -109,11 +118,15 @@
             tb.innerHTML = v && v.b.length ? '<p>قيمة الدرس: <b style="color:var(--chalk)">' + esc(v.n) + '</b></p><div class="chips" role="radiogroup" aria-label="عمل هذا الأسبوع" style="flex-direction:column;align-items:flex-start;margin-top:8px">' + v.b.map(b => '<button class="chip" role="radio" style="text-align:start;height:auto" data-act="' + esc(b) + '" aria-checked="' + (a.t === b) + '" aria-pressed="' + (a.t === b) + '">' + esc(b) + '</button>').join('') + '</div>' + (a.t ? '<p style="margin-top:14px"><button class="btn sec" data-done aria-pressed="' + !!a.done + '">' + (a.done ? 'تمّ هذا الأسبوع' : 'فعلتُه هذا الأسبوع') + '</button></p>' : '') : '<p>لا قيمة مسجلة لهذا الدرس. أختار درسًا آخر.</p>';
           }
         };
-        const paint = () => { if (s.kind !== 'plan' && !cur()) { tb.innerHTML = ''; return; } K[s.kind](); };
+        /* تمارين المحطات الجديدة (st-skills.js): تُرسم في السبورة tb، وأسئلتها في الورقة tp تحتها */
+        const tp = $('#tryP', root), leaves = [], X = { s, id, tb, tp, root, D, cur, stamp, onLeave: f => leaves.push(f) };
+        ST._leave = () => { leaves.splice(0).forEach(f => { try { f(); } catch (e) { } }); };
+        const paint = () => { leaves.splice(0).forEach(f => { try { f(); } catch (e) { } }); tb.onclick = tb.oninput = tb.onchange = null; tp.hidden = true; tp.innerHTML = '';
+          if (s.kind !== 'plan' && !s.nosel && !cur()) { tb.innerHTML = ''; return; } if (K[s.kind]) K[s.kind](); else if (ST.SK && ST.SK[s.kind]) ST.SK[s.kind](X); };
         if (selEl) selEl.onchange = paint; paint();
         tb.addEventListener('input', e => { const n = e.target.closest('[data-note]'); if (n) { ST.sub('notes')[n.dataset.note] = n.value; ST.save(); } });
         tb.addEventListener('click', e => {
-          const t = e.target, o = cur();
+          const t = e.target, o = cur(); if (!K[s.kind]) return;
           const ib = t.closest('[data-ic]'); if (ib) { const I = ST.sub('ic'), u = I[o.p.id] || (I[o.p.id] = {}); u[+ib.dataset.k] = ib.dataset.ic; ST.save(); $$('[data-k="' + ib.dataset.k + '"]', tb).forEach(x => { x.setAttribute('aria-checked', x === ib); x.setAttribute('aria-pressed', x === ib); }); stamp(); return; }
           const ab = t.closest('[data-act]'); if (ab) { S.act = { t: ab.dataset.act, l: o.l.id, done: false, ts: Date.now() }; ST.save(); stamp(); return paint(); }
           if (t.closest('[data-done]')) { S.act.done = !S.act.done; ST.save(); return paint(); }

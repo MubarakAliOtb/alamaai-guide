@@ -1,6 +1,8 @@
-/* «دليل الطالب الألمعي» — الألعاب (v161): رفّ أغلفة كرفّ الألعاب في «أدواتي»، وألعاب يلعبها الطالب وحده على جهازه.
-   - «نداء المنارات» لعبة مستقلة في manarat/ يفتحها الرفّ كما هي.
-   - شُهُب المعرفة، ورحلة البوم، وحصن اليقين، وبطاقات الذاكرة: من بنك أسئلة دروس صفّه (student/d/g*.json)، فلا يُكتب هنا سؤال ولا جواب.
+/* «دليل الطالب الألمعي» — الألعاب: علبة أقراص تقف فيها الألعاب بكعوبها، والمختارة تخرج بغلافها وتحدّيها (v163؛ كانت رفّ أغلفة في v161).
+   - الأغلفة مرسومة في st-covers.js. و«نداء المنارات» لعبة مستقلة في manarat/، و«ألعاب ذهنية» و«ألغاز ذهنية» من «متعة صفية» (أ. عمر خالد العتيبي) في fun/.
+   - هنا: شُهُب المعرفة، ورحلة البوم، وحصن اليقين، وبطاقات الذاكرة. والكلمات المتقاطعة في st-cw.js.
+   - ألعاب دليل المعلم المنقولة (الكأس، والقمة، والديوانية، والخلية، والميدان، والشبكة، واكتشف الخطأ، وسباق الإجابات) في st-play.js، والمبارزة وشدّ الحبل في st-vs.js.
+   كل الأسئلة من بنك دروس الصف (student/d/g*.json)، فلا يُكتب هنا سؤال ولا جواب.
    الضوابط كما في ألعاب الدليل: لا آية ولا حديث ولا نص منقول يتحرك أو يُلمس ليُفنَّد (تُستبعد أسئلة النص القرآني، وما في خياراته نص بين علامتين،
    وإكمال النص المنقول، وما يتوقف على خياراته كلها)، ولا يُزرع خطأ في عبارة فيها نص منقول، ولا حظّ ولا رهان، ولا ترتيب بين أحد:
    أفضل نتيجة للطالب نفسه تبقى في جهازه. والحكم بقلم واحد: صحّ وخطأ، بلا أخضر ولا أحمر.
@@ -17,31 +19,88 @@
   const still = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
   const nPts = n => n % 100 >= 3 && n % 100 <= 10 ? 'نقاط' : 'نقطة', nTry = n => n === 1 ? 'محاولة واحدة' : n === 2 ? 'محاولتان' : n + (n % 100 >= 3 && n % 100 <= 10 ? ' محاولات' : ' محاولة');
-  const GM = () => { const g = ST.sub('gm'); g.best = g.best || {}; g.sc = g.sc || {}; if (![1, 2, 3].includes(+g.sp)) g.sp = 1; return g; };
+  const GM = () => { const g = ST.sub('gm'); g.best = g.best || {}; g.sc = g.sc || {}; g.np = g.np || {}; g.go = g.go || {}; if (![1, 2, 3].includes(+g.sp)) g.sp = 1; return g; };
 
   /* ---------- الألعاب ---------- */
+  /* لكل لعبة: hook سطر التحدي على العلبة، و pl من يلعبها (1 وحدي، 2 مع زميل)، و kind محرّكها:
+     motion/fort/pairs/cw في هذا الملف وst-cw.js، و play في st-play.js وst-vs.js (need أقل عدد من الأسئلة أو الفئات)، وبلا kind رابط خارجي. */
+  const one = b => b + ' ' + nPts(b);
   const GAMES = [
-    { id: 'manarat', name: 'نداء المنارات', tags: ['مغامرة ثلاثية الأبعاد', 'على دروس صفّي'], cb: '#15161C', img: '../m2/img/gs-manarat.webp', wide: '../m2/img/gs-manarat-w.webp', href: '../manarat/', go: 'أفتح اللعبة',
-      desc: 'مغامرة أجتاز فيها تحديات دروس صفّي فأوقد سبع منارات، وفي ختامها شهادة أعرضها على معلمي.' },
-    { id: 'cw', name: 'الكلمات المتقاطعة', tags: ['كلمات متقاطعة', 'مفاهيم دروسي'], cb: '#101A4A', kind: 'cw',
+    { id: 'manarat', name: 'نداء المنارات', tags: ['مغامرة ثلاثية الأبعاد'], pl: [1], cb: '#0A1226', href: '../manarat/', go: 'أفتح اللعبة',
+      hook: 'سبع منارات مطفأة تنتظرني. هل أوقدها كلها؟',
+      desc: 'مغامرة أجتاز فيها تحديات دروس صفّي فأوقد المنارات واحدة بعد واحدة، وفي ختامها شهادة أعرضها على معلمي.' },
+    { id: 'cup', name: 'مسابقة الكأس', tags: ['مسابقة مراحل'], pl: [1], cb: '#101A4A', kind: 'play', need: 3, scope: false, go2: 'أفتح الخريطة',
+      hook: 'كل درس مرحلة، وخلف البوابة الأخيرة كأس. كم نجمة أجمع في طريقي؟',
+      desc: 'أتدرّج على دروس صفّي مرحلةً مرحلة: 80٪ تفتح المرحلة التالية، والإجابة الكاملة بثلاث نجوم. وتقدّمي محفوظ في جهازي.',
+      how: ['كل درس مرحلة من عشرة أسئلة، وأبدأ من الأولى.', 'أفتح المرحلة التالية إذا أصبتُ 80٪ فأكثر، وأعيد أي مرحلة لأكمل نجومها.', 'بعد المراحل كلها: البوابة الأخيرة من 12 سؤالًا، والعبور بعشرة فأكثر.'] },
+    { id: 'summit', name: 'سلّم القمة', tags: ['سلّم أسئلة'], pl: [1], cb: '#12208F', kind: 'play', need: 12, fmt: b => b >= 100 ? 'بلغتُ القمة' : 'الدرجة ' + Math.floor(b / 10),
+      hook: 'عشر درجات بيني وبين القمة، ومعي حبلان فقط. هل أرفع الراية؟',
+      desc: 'لكل درجة سؤال. الصواب يرفعني درجة، والخطأ يُنزلني إلى آخر مخيم ويأخذ حبل أمان. ومعي ثلاث وسائل مساعدة، كل واحدة مرة.',
+      how: ['في الدرجتين الثالثة والسادسة مخيمان: من بلغ مخيمًا لم ينزل دونه.', 'الخطأ يستهلك حبل أمان، ومعي حبلان. والخطأ بعد نفادهما ينهي الصعود.', 'وسائلي ثلاث، كل واحدة مرة: أحذف من الخيارات، وفرصة ثانية، وأبدّل السؤال.'] },
+    { id: 'diwan', name: 'ديوانية الأسئلة', tags: ['مسابقة فئات'], pl: [1, 2], cb: '#7A1D17', kind: 'play', need: 3, fmt: one,
+      hook: 'ست فئات، وأغلى سؤال بستمئة. هل أجمع اللوحة كلها؟',
+      desc: 'لوحة من مجالات منهجي: في كل فئة أسئلة بمئتين وأربعمئة وستمئة، وكلما ارتفعت القيمة ارتقى السؤال. ألعبها وحدي، أو أتحدى زميلي على الجهاز نفسه.',
+      how: ['أختار فئة وقيمة، فيظهر سؤالها.', '200 بالخيارات، و400 ترتيب أو توصيل أو فراغات أو اكتشاف خطأ، و600 سؤال مفتوح يُحكم فيه بالإجابة النموذجية.', 'وحدي: معي ثلاث وسائل مساعدة. ومع زميلي: من أخطأ انتقل سؤاله إلى الآخر فرصةً واحدة.'] },
+    { id: 'hive', name: 'خلية المعرفة', tags: ['وصل الخلايا'], pl: [1, 2], cb: '#8A5A00', kind: 'play', need: 8, fmt: b => b ? 'وصلتُ الجانبين وأُغلقت ' + b : 'وصلتُ الجانبين بلا خطأ',
+      opt: [{ k: 'n', t: 'حجم اللوحة', v: [[4, '4×4 · سريعة'], [5, '5×5']] }],
+      hook: 'كل خطأ يغلق خلية في طريقي. هل أصل الجانبين قبل أن ينقطع الطريق؟',
+      desc: 'لوحة من خلايا سداسية، ولكل خلية سؤال. أصل يمين اللوحة بيسارها بخلايا متجاورة: الفوز بالمعرفة وحسن اختيار الطريق معًا.',
+      how: ['أختار خلية فيظهر سؤالها، والجواب الصحيح يلوّنها بلوني.', 'وحدي: الخطأ يغلق الخلية، فإن انقطع كل طريق انتهت اللعبة.', 'مع زميلي: الأزرق يصل اليمين باليسار، والذهبي يصل الأعلى بالأسفل، ومن أخطأ انتقل سؤاله إلى الآخر.'] },
+    { id: 'cw', name: 'الكلمات المتقاطعة', tags: ['كلمات متقاطعة'], pl: [1], cb: '#101A4A', kind: 'cw',
+      hook: 'شبكة من كلمات دروسي تنتظر حروفها. في كم دقيقة أملؤها بلا مساعدة؟',
       desc: 'شبكة من كلمات دروسي: أقرأ التلميح أفقيًّا أو عموديًّا، وأكتب الكلمة حرفًا حرفًا حتى تمتلئ الشبكة.',
       how: ['ألمس مربعًا أبيض، فيظهر تلميح كلمته وتتلوّن مربعاتها.', 'أكتب الحروف من «الأحرف العربية» أسفل الشبكة، أو من لوحة جهازي.', 'أبدّل الاتجاه بالأسهم، أو بلمسة ثانية على المربع نفسه.'] },
-    { id: 'meteor', name: 'شُهُب المعرفة', tags: ['آركيد', 'سريعة'], cb: '#070B1C', kind: 'motion',
+    { id: 'meteor', name: 'شُهُب المعرفة', tags: ['آركيد'], pl: [1], cb: '#070B1C', kind: 'motion',
+      hook: 'الشُّهُب تهبط، وواحد منها فقط يحمل الصواب. كم ألتقط قبل أن تبلغ الأرض؟',
       desc: 'خيارات السؤال تهبط شُهُبًا: ألمس الصحيح قبل أن يبلغ الأرض. لي ثلاث محاولات، وسلسلة الإصابات تزيد نقاطي.',
       how: ['أقرأ السؤال أعلى الساحة.', 'ألمس الخيار الصحيح قبل أن يبلغ الأرض.', 'إن فاتني جواب رأيتُ الصحيح وسببه، ثم أتابع.'] },
-    { id: 'boat', name: 'رحلة البوم', tags: ['آركيد', 'من تراث الغوص'], cb: '#0E3E63', kind: 'motion',
+    { id: 'boat', name: 'رحلة البوم', tags: ['آركيد', 'من تراث الغوص'], pl: [1], cb: '#0E3E63', kind: 'motion',
+      hook: 'البوم يشقّ الموج والبوابات تقترب. هل أوجّهه إلى الصواب في كل مرة؟',
       desc: 'بوابات بخيارات السؤال تقترب من البوم: أوجّهه إلى بوابة الجواب الصحيح قبل أن يبلغها، وأجمع اللآلئ.',
       how: ['أقرأ السؤال أعلى الساحة.', 'ألمس البوابة الصحيحة أو جهتها فيتجه البوم إليها، أو أستعمل الأسهم.', 'أغيّر وجهتي ما دامت البوابة لم تصل.'] },
-    { id: 'fort', name: 'حصن اليقين', tags: ['تفكير ناقد', 'صواب أم خطأ'], cb: '#5C3A12', kind: 'fort',
+    { id: 'fort', name: 'حصن اليقين', tags: ['تفكير ناقد'], pl: [1], cb: '#5C3A12', kind: 'fort',
+      hook: 'عبارات تقترب من السور، وبينها خاطئة متخفّية. هل أكشفها كلها قبل أن تثبت؟',
       desc: 'عبارات من دروسي تقترب من السور: أفنّد الخاطئة بلمسة، وأترك الصحيحة تبلغه فتثبت فيه لبنة.',
       how: ['أقرأ العبارة وأحكم عليها قبل أن تبلغ السور.', 'الخاطئة ألمسها فأفنّدها.', 'الصحيحة أتركها تصل فتثبت لبنة في السور.'] },
-    { id: 'pairs', name: 'بطاقات الذاكرة', tags: ['ذاكرة ومطابقة', 'الكلمة ومعناها'], cb: '#0C3532', kind: 'pairs',
+    { id: 'tug', name: 'شدّ الحبل', tags: ['آركيد'], pl: [1, 2], cb: '#15161C', kind: 'play', need: 8, sp: true, fmt: b => 'شددتُه في ' + b + ' ثانية',
+      hook: 'الآلي لا يتعب ولا يتوقف. هل أشدّ الحبل أسرع منه؟',
+      desc: 'كل جواب صحيح يشدّ الحبل خطوة نحوي، والخطأ يوقفني ثانيتين. أتحدى الآلي وحدي، أو أتحدى زميلي: لكل واحد نصف الشاشة وأسئلته.',
+      how: ['أجيب بأسرع ما أستطيع: كل صواب خطوة، وخمس خطوات تحسم الشدّ.', 'الخطأ يوقفني ثانيتين وأرى الصواب.', 'مع زميلي: نجلس متقابلين والجهاز بيننا، ولكل واحد نصفه.'] },
+    { id: 'duel', name: 'مبارزة السبورة', tags: ['مبارزة'], pl: [2], cb: '#12208F', kind: 'play', need: 7,
+      hook: 'السؤال نفسه أمامي وأمام زميلي. من يلمس الصواب أولًا؟',
+      desc: 'سبع جولات على شاشة واحدة: من لمس الجواب الصحيح أولًا أخذ الجولة، ومن أخطأ أُقفل نصفه فيها. فالسرعة وحدها لا تكفي.',
+      how: ['نجلس متقابلين والجهاز بيننا، ولكل واحد نصف الشاشة.', 'السؤال نفسه في النصفين: من لمس الصواب أولًا أخذ الجولة.', 'من لمس جوابًا خطأ أُقفل نصفه في هذه الجولة، وبقيت الفرصة لزميله.'] },
+    { id: 'spot', name: 'اكتشف الخطأ', tags: ['تفكير ناقد'], pl: [1], cb: '#15161C', kind: 'play', need: 6, fmt: one,
+      hook: 'جواب معروض أمامي: صحيح هو أم فيه خطأ؟ هل تخدعني عبارة تشبه الصواب؟',
+      desc: 'عشرة بنود: أحكم على الجواب المعروض، وإن كان فيه خطأ صوّبتُه. نقطة للحكم الصائب، ونقطة للتصويب.',
+      how: ['يظهر سؤال من دروسي ومعه جواب معروض.', 'أحكم: «الجواب صحيح» أم «فيه خطأ».', 'إن كشفتُ الخطأ اخترتُ الصواب من الخيارات.'] },
+    { id: 'grid', name: 'شبكة الاستدعاء', tags: ['خمس دقائق'], pl: [1], cb: '#2D303B', kind: 'play', need: 6, fmt: one,
+      hook: 'ست بطاقات، وأغلاها بلا خيارات ومع التعليل. ماذا بقي في ذاكرتي من الدرس؟',
+      desc: 'مراجعة في خمس دقائق: بطاقة 100 بالخيارات، و200 من الذاكرة بلا خيارات، و300 من الذاكرة مع التعليل. ومن أخطأ لا يخسر شيئًا.',
+      how: ['أختار بطاقة من الست.', 'في بطاقتي 200 و300 أجيب في نفسي، ثم أكشف الجواب وأحكم على نفسي.', 'ما فاتني يعود إليّ في مراجعتي القادمة.'] },
+    { id: 'arena', name: 'ميدان التحدي', tags: ['أسئلة مفتوحة'], pl: [1, 2], cb: '#12208F', kind: 'play', need: 1, fmt: one,
+      hook: 'أسئلة بلا خيارات، ودرجاتها ترتقي حتى التقويم والإبداع. إلى أي درجة يبلغ تفكيري؟',
+      desc: 'لوحة أسئلة مفتوحة من دروسي بدرجات من 100 إلى 500. أجيب، ثم أكشف الإجابة النموذجية وأحكم على جوابي، أو يحكم زميلي.',
+      how: ['لكل درس صف من الأسئلة، وكلما ارتفعت الدرجة ارتقى مستوى التفكير.', 'أجيب في نفسي أو كتابةً، ثم أكشف الإجابة النموذجية.', 'الحكم بالمعنى والدليل: الدرجة كاملة، أو نصفها لإجابة ناقصة.'] },
+    { id: 'pairs', name: 'بطاقات الذاكرة', tags: ['ذاكرة ومطابقة'], pl: [1], cb: '#0C3532', kind: 'pairs',
+      hook: 'البطاقات مقلوبة وذاكرتي هي الدليل. في كم محاولة أكشفها كلها؟',
       desc: 'أقلب بطاقتين فأطابق الكلمة بمعناها، حتى تنكشف البطاقات كلها بأقل عدد من المحاولات.',
-      how: ['أقلب بطاقة، ثم بطاقة ثانية.', 'إن كانتا كلمة ومعناها بقيتا مكشوفتين.', 'وإلا انقلبتا، فأتذكر مكانهما.'] }
+      how: ['أقلب بطاقة، ثم بطاقة ثانية.', 'إن كانتا كلمة ومعناها بقيتا مكشوفتين.', 'وإلا انقلبتا، فأتذكر مكانهما.'] },
+    { id: 'feud', name: 'سباق الإجابات', tags: ['تعداد من الذاكرة'], pl: [1], cb: '#0B3B36', kind: 'play', need: 3, fmt: one, has: D => (D.ff || []).length >= 3,
+      hook: 'قائمة كاملة مخفية خلف السؤال. كم بندًا أستحضر قبل أن أكشفها؟',
+      desc: 'سؤال «اذكر» أو «عدّد» من كتابي، وبنوده مخفية. أعدّدها من ذاكرتي، ثم أكشفها وأحتسب ما ذكرتُه.',
+      how: ['أقرأ السؤال، وأعدّد بنوده في نفسي أو كتابةً.', 'أكشف البنود، وأضغط كل بند ذكرتُه بمعناه.', 'لكل بند نقاطه، ومجموع الجولة مئة.'] },
+    { id: 'fbrain', name: 'ألعاب ذهنية', tags: ['ألعاب قصيرة'], pl: [1], cb: '#2A1E5C', href: '../fun/index.html#brain', go: 'أفتح الألعاب', by: 'أ. عمر خالد العتيبي',
+      hook: 'أربع عشرة لعبة للذاكرة والانتباه والسرعة والمنطق. أيّها أُتقن أولًا؟',
+      desc: 'ألعاب قصيرة تُلعب على الشاشة: ذاكرة وانتباه وسرعة ومنطق. استراحة تنشّط الذهن بين درس ودرس.' },
+    { id: 'friddle', name: 'ألغاز ذهنية', tags: ['ألغاز'], pl: [1], cb: '#5A2A0E', href: '../fun/index.html#riddles', go: 'أفتح الألغاز', by: 'أ. عمر خالد العتيبي',
+      hook: 'مئة لغز، ولكل لغز تلميح واحد. كم لغزًا أحلّ قبل أن أطلبه؟',
+      desc: 'مئة لغز بالعربية بمستوياتها: كلمات ومنطق وأرقام وتفكير جانبي، ولكل لغز تلميح وإجابة.' }
   ];
+  const list = D => GAMES.filter(g => !g.has || (D && g.has(D)));
   const byId = id => GAMES.find(g => g.id === id);
   const SPEED = [[1, 'هادئة'], [2, 'متوسطة'], [3, 'سريعة']];
-  const cover = (g, wide) => g.img ? '<img class="gs-art" src="' + (wide ? g.wide : g.img) + '" alt="" decoding="async">' : '<img class="gs-art" src="img/g-' + g.id + '.svg" alt="" decoding="async">';
+  const cover = g => ST.cover ? ST.cover(g.id) : '';
 
   /* ---------- الأسئلة: من بنك كل درس، بالضوابط ---------- */
   const short = t => String(t).length <= 56;
@@ -73,82 +132,94 @@
   }
   const rightText = q => q.t === 'tf' ? (q.a ? 'العبارة صحيحة' : 'العبارة خاطئة') : q.opts[q.a];
 
-  /* ---------- الرفّ ---------- */
+  /* ---------- علبة الأقراص: الألعاب واقفة بكعوبها، والمختارة تخرج بغلافها ---------- */
   ST.views.games = a => a[0] ? gameView(a[0]) : shelfView();
-  function bestLine(g) {
-    if (!g.kind) return '';
-    const G = GM(), D = ST.D(), sc = G.sc[g.id] || 'all';
-    if (g.kind === 'cw') { const c = ST.cw && ST.cw.best(g, sc); return '<p class="gs-best">' + (c ? 'أسرع حلّ لي على ' + esc(scName(D, sc)) + ': <b>' + ST.cw.hms(c.t) + '</b>' + (c.h ? ' بمساعدة' : ' بلا مساعدة') : 'لم أحلّها بعد على ' + esc(scName(D, sc)) + '.') + '</p>'; }
-    const k = keyOf(g, sc), b = G.best[k];
-    if (b == null) return '<p class="gs-best">لم ألعبها بعد على ' + esc(scName(D, sc)) + '.</p>';
-    return '<p class="gs-best">أفضل نتيجة لي على ' + esc(scName(D, sc)) + ': <b>' + (g.kind === 'pairs' ? nTry(b) : b + ' ' + nPts(b)) + '</b></p>';
+  const plTag = g => !g.pl ? [] : [g.pl.length > 1 ? 'لاعب أو لاعبان' : g.pl[0] === 2 ? 'لاعبان' : 'لاعب واحد'];
+  const npOf = g => { const G = GM(); return g.pl && g.pl.includes(G.np[g.id]) ? G.np[g.id] : (g.pl || [1])[0]; };
+  function bestText(g, sc, D) {
+    const G = GM(), on = ' على ' + scName(D, sc);
+    if (g.id === 'cup') { const c = (S.cup || {})[S.g], n = c ? Object.keys(c.st || {}).reduce((a, k) => a + c.st[k][0], 0) : 0; return c && c.gate ? ['الكأس لي، ومعي ', n + ' نجمة'] : n ? ['جمعتُ ', n + ' نجمة'] : ['لم أبدأ المسابقة بعد.', '']; }
+    if (g.kind === 'cw') { const c = ST.cw && ST.cw.best(g, sc); return c ? ['أسرع حلّ لي' + on + ': ', ST.cw.hms(c.t) + (c.h ? ' بمساعدة' : ' بلا مساعدة')] : ['لم أحلّها بعد' + on + '.', '']; }
+    if (g.kind === 'play' && npOf(g) === 2) return ['لعبة لاثنين على جهاز واحد: لا تُحفظ فيها نتيجة.', ''];
+    const b = G.best[keyOf(g, sc)], fast = g.kind === 'motion' || g.kind === 'fort' ? ' بهذه السرعة' : '';
+    if (b == null) return ['لم ألعبها بعد' + on + fast + '.', ''];
+    return ['أفضل نتيجة لي' + on + fast + ': ', g.kind === 'pairs' ? nTry(b) : g.fmt ? g.fmt(b) : b + ' ' + nPts(b)];
   }
+  function bestLine(g) { if (!g.kind) return ''; const D = ST.D(), sc = g.scope === false ? 'all' : GM().sc[g.id] || 'all', t = bestText(g, sc, D); return '<p class="gs-best">' + esc(t[0]) + (t[1] ? '<b>' + esc(t[1]) + '</b>' : '') + '</p>'; }
   function info(g) {
-    return '<p class="gs-tags">' + g.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</p><h2 class="gs-title">' + esc(g.name) + '</h2><p class="gs-desc">' + esc(g.desc) + '</p>' + bestLine(g) +
+    return (g.hook ? '<p class="rk-hook">' + esc(g.hook) + '</p>' : '') + '<p class="gs-tags">' + g.tags.concat(plTag(g)).map(t => '<span>' + esc(t) + '</span>').join('') + '</p><h2 class="gs-title">' + esc(g.name) + '</h2><p class="gs-desc">' + esc(g.desc) + '</p>' +
+      (g.by ? '<p class="gs-best">من «متعة صفية»، إعداد وتطوير: <b>' + esc(g.by) + '</b></p>' : bestLine(g)) +
       '<div class="gs-acts"><a class="gs-play" href="' + (g.href || '#/games/' + g.id) + '">' + play + '<span>' + (g.go || 'ألعب الآن') + '</span></a></div>';
   }
+  const caseHTML = (g, on) => '<button type="button" class="rk-c" role="option" data-gsid="' + g.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" aria-label="' + esc(g.name) + '" style="--cb:' + g.cb + '"><span class="rk-sp" aria-hidden="true"><i>' + ST.ic('book-open', 18) + '</i><b>' + esc(g.name) + '</b></span><span class="rk-fr" aria-hidden="true"><span class="rk-st">' + ST.ic('book-open', 16) + '<b>دليل الطالب الألمعي</b></span><span class="rk-art">' + cover(g) + '</span></span></button>';
+  const fit = root => { if (!ST.coverFit) return; ST.coverFit(root); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.coverFit(root)); };
   function shelfView() {
-    const G = GM(); let cur = byId(G.cur) ? G.cur : GAMES[0].id;
+    const G = GM(), D = ST.D(), L = list(D); let cur = L.some(g => g.id === G.cur) ? G.cur : L[0].id;
     return {
       title: 'الألعاب',
       html: '<section class="sec"><div class="wrap"><p class="eyebrow">الصف ' + ST.GR[S.g] + ' · الفصل الدراسي الأول</p><h1 class="h1" style="font-size:clamp(32px,6vw,54px)">ألعاب <span class="ul">دروسي</span></h1>' +
-        '<p class="lead">أختار لعبة، ثم أختار دروسها. ألعب وحدي على جهازي، وأفضل نتيجة لي تبقى فيه، ولا ترتيب بيني وبين أحد.</p>' +
-        '<div class="gs" data-gs><div class="gs-bg" aria-hidden="true">' + cover(byId(cur), 1) + '</div>' +
-        '<div class="gs-top"><b>ألعابي</b><span>على دروس الصف ' + ST.GR[S.g] + '</span><i>' + GAMES.length + '</i></div>' +
-        '<div class="gs-row" role="listbox" aria-label="الألعاب" aria-orientation="horizontal">' + GAMES.map(g => '<button type="button" class="gs-c" role="option" data-gsid="' + g.id + '" aria-selected="' + (g.id === cur) + '" tabindex="' + (g.id === cur ? 0 : -1) + '" style="--cb:' + g.cb + '"><span class="gs-cv">' + cover(g) + '<span class="gs-ct">' + esc(g.name) + '</span></span></button>').join('') + '</div>' +
+        '<p class="lead">أسحب لعبة من العلبة فأرى غلافها وتحدّيها. ألعب وحدي أو مع زميلي على الجهاز نفسه، وأفضل نتيجة لي تبقى في جهازي، ولا ترتيب بيني وبين أحد.</p>' +
+        '<div class="rk" data-rk><div class="gs-top"><b>علبة ألعابي</b><span>على دروس الصف ' + ST.GR[S.g] + '</span><i>' + L.length + '</i></div>' +
+        '<div class="rk-sc"><div class="rk-in"><div class="rk-row" role="listbox" aria-label="الألعاب" aria-orientation="horizontal">' + L.map(g => caseHTML(g, g.id === cur)).join('') + '</div><div class="rk-base" aria-hidden="true"><span>ألعاب دروسي</span></div></div></div>' +
         '<div class="gs-info" aria-live="polite">' + info(byId(cur)) + '</div></div>' +
         '<p class="priv" style="margin-top:22px">' + ST.ic('lock') + '<span>لا اسم ولا حساب في الألعاب. نتائجي تبقى في جهازي وحده.</span></p></div></section>',
       init(root) {
+        const show = b => { try { b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still() ? 'auto' : 'smooth' }); } catch (e) { } };
         const pick = (id, focus) => { const g = byId(id); if (!g) return; cur = id; G.cur = id; ST.save();
-          $$('.gs-c', root).forEach(b => { const on = b.dataset.gsid === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { if (focus) b.focus({ preventScroll: true }); try { b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still() ? 'auto' : 'smooth' }); } catch (e) { } } });
-          $('.gs-bg', root).innerHTML = cover(g, 1); $('.gs-info', root).innerHTML = info(g); };
-        root.addEventListener('click', e => { const b = e.target.closest('.gs-c'); if (!b) return; const id = b.dataset.gsid;
+          $$('.rk-c', root).forEach(b => { const on = b.dataset.gsid === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { if (focus) b.focus({ preventScroll: true }); setTimeout(() => show(b), still() ? 0 : 330); } });
+          $('.gs-info', root).innerHTML = info(g); };
+        root.addEventListener('click', e => { const b = e.target.closest('.rk-c'); if (!b) return; const id = b.dataset.gsid;
           if (id === cur && b.dataset.armed) { const p = $('.gs-play', root); if (p) p.click(); return; }
-          pick(id, false); $$('.gs-c', root).forEach(x => delete x.dataset.armed); b.dataset.armed = '1'; });
-        root.addEventListener('keydown', e => { const b = e.target.closest('.gs-c'); if (!b) return; const all = $$('.gs-c', root), i = all.indexOf(b); let j = -1;
+          pick(id, false); $$('.rk-c', root).forEach(x => delete x.dataset.armed); b.dataset.armed = '1'; });
+        root.addEventListener('keydown', e => { const b = e.target.closest('.rk-c'); if (!b) return; const all = $$('.rk-c', root), i = all.indexOf(b); let j = -1;
           if (e.key === 'ArrowLeft') j = i + 1; else if (e.key === 'ArrowRight') j = i - 1; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = all.length - 1;
           else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const p = $('.gs-play', root); if (p) p.click(); return; }
           if (j >= 0 && j < all.length) { e.preventDefault(); pick(all[j].dataset.gsid, true); } });
-        const sel = $('.gs-c[aria-selected="true"]', root); if (sel) try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { }
+        fit(root); const sel = $('.rk-c[aria-selected="true"]', root); if (sel) { sel.dataset.armed = '1'; try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { } }
       }
     };
   }
 
   /* ---------- صفحة اللعبة: الإعداد، ثم الساحة، ثم النتيجة ---------- */
   function scName(D, sc) { if (sc === 'all') return 'كل دروس الفصل'; if (sc === 'i') return 'دروس التربية الإسلامية'; if (sc === 'q') return 'دروس القرآن الكريم'; const l = D && D.byId[sc]; return l ? 'درس «' + l.t + '»' : 'كل دروس الفصل'; }
-  const keyOf = (g, sc) => g.id + ':' + S.g + ':' + sc + (g.kind !== 'pairs' ? ':' + GM().sp : '');
+  const keyOf = (g, sc) => { const G = GM(); if (g.kind === 'play') { const o = G.go[g.id] || {}; return g.id + ':' + S.g + ':' + (g.scope === false ? 'all' : sc) + (npOf(g) === 2 ? ':2' : '') + (g.id === 'hive' ? ':' + (o.n || 4) : '') + (g.sp ? ':' + G.sp : ''); } return g.id + ':' + S.g + ':' + sc + (g.kind !== 'pairs' ? ':' + G.sp : ''); };
   function gameView(id) {
     const g = byId(id);
-    if (!g || !g.kind) { location.hash = '#/games'; return { title: 'الألعاب', html: '' }; }
+    if (!g || !g.kind || (g.has && !g.has(ST.D()))) { location.hash = '#/games'; return { title: 'الألعاب', html: '' }; }
     return {
       title: g.name,
       html: '<section class="sec gm-sec"><div class="wrap gm-w' + (g.kind === 'cw' ? ' gm-wide' : '') + '">' + ST.back('#/games', 'الألعاب') +
-        '<div class="gm-head"><span class="gm-cv" style="--cb:' + g.cb + '">' + cover(g) + '</span><div><p class="eyebrow">' + g.tags.map(esc).join(' · ') + '</p><h1 class="h2">' + esc(g.name) + '</h1></div></div>' +
+        '<div class="gm-head"><span class="gm-cv" style="--cb:' + g.cb + '">' + cover(g) + '</span><div><p class="eyebrow">' + g.tags.concat(plTag(g)).map(esc).join(' · ') + '</p><h1 class="h2">' + esc(g.name) + '</h1></div></div>' +
         '<div id="gmBox"></div></div></section>',
-      init(root) { setup(root, g); ST._leave = () => { stop(); E.R = null; }; }
+      init(root) { setup(root, g); fit(root); ST._leave = () => { stop(); E.R = null; }; }
     };
   }
   function setup(root, g) {
     stop(); E.R = null;
-    const D = ST.D(), G = GM(); let sc = G.sc[g.id] || 'all';
-    const ok = s => poolOf(g.kind, D, lessonsOf(D, s)).length >= NEED[g.kind];
-    if (!ok(sc)) sc = 'all';
-    const opts = [['all', 'كل دروس الفصل'], ['i', 'دروس التربية الإسلامية'], ['q', 'دروس القرآن الكريم']].filter(x => ok(x[0]));
-    const les = D.lessons.filter(l => ok(l.id));
+    const D = ST.D(), G = GM(), PL = g.kind === 'play' ? ST.play[g.id] : null, need = PL ? g.need : NEED[g.kind], free = g.scope !== false; let sc = free ? G.sc[g.id] || 'all' : 'all', np = npOf(g);
+    const ok = s => (PL ? PL.pool(D, lessonsOf(D, s)) : poolOf(g.kind, D, lessonsOf(D, s))).length >= need;
+    if (!ok(sc)) sc = 'all'; const can = ok(sc);
+    const opts = [['all', 'كل دروس الفصل'], ['i', 'دروس التربية الإسلامية'], ['q', 'دروس القرآن الكريم']].filter(x => ok(x[0])), les = free ? D.lessons.filter(l => ok(l.id)) : [];
+    const GO = G.go[g.id] = G.go[g.id] || {}; (g.opt || []).forEach(o => { if (!o.v.some(v => v[0] === GO[o.k])) GO[o.k] = o.v[0][0]; });
+    const fast = () => g.kind === 'motion' || g.kind === 'fort' || (!!g.sp && np === 1), chips = (attr, list, cur, lbl) => '<div class="chips" role="radiogroup" aria-label="' + lbl + '">' + list.map(x => '<button type="button" class="chip" role="radio" aria-checked="' + (cur === x[0]) + '" ' + attr + '="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
     const box = $('#gmBox', root);
-    box.innerHTML = '<div class="card gm-set"><p class="gm-desc">' + esc(g.desc) + '</p>' +
+    box.innerHTML = '<div class="card gm-set">' + (g.hook ? '<p class="gm-hook">' + esc(g.hook) + '</p>' : '') + '<p class="gm-desc">' + esc(g.desc) + '</p>' +
       '<ol class="gm-how">' + g.how.map((h, i) => '<li><span class="n">' + (i + 1) + '</span><span>' + esc(h) + '</span></li>').join('') + '</ol>' +
-      '<label class="gm-lbl" for="gmSc">ألعب على</label><select class="field" id="gmSc">' + opts.map(x => '<option value="' + x[0] + '"' + (sc === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') +
-      (les.length ? '<optgroup label="درس واحد">' + les.map(l => '<option value="' + l.id + '"' + (sc === l.id ? ' selected' : '') + '>' + esc(l.t) + '</option>').join('') + '</optgroup>' : '') + '</select>' +
-      (g.kind === 'motion' || g.kind === 'fort' ? '<p class="gm-lbl" id="gmSpL">السرعة</p><div class="chips" role="radiogroup" aria-labelledby="gmSpL">' + SPEED.map(s => '<button class="chip" role="radio" aria-checked="' + (G.sp === s[0]) + '" data-sp="' + s[0] + '">' + s[1] + '</button>').join('') + '</div>' : '') +
-      '<p class="gm-best" id="gmBest"></p><div class="qacts" style="justify-content:flex-start"><button class="btn pri" id="gmGo">' + play.replace('<svg', '<svg class="gm-pl"') + 'ألعب</button></div></div>';
-    const paintBest = () => { if (g.kind === 'cw') { const c = ST.cw && ST.cw.best(g, sc), go = $('#gmGo', box); $('#gmBest', box).textContent = c ? 'أسرع حلّ لي على ' + scName(D, sc) + ': ' + ST.cw.hms(c.t) + (c.h ? ' بمساعدة.' : ' بلا مساعدة.') : 'لم أحلّها بعد على ' + scName(D, sc) + '.'; if (go && ST.cw) go.lastChild.textContent = ST.cw.hasCur(sc) ? 'أكمل شبكتي' : 'ألعب'; return; } const k = keyOf(g, sc), b = G.best[k]; $('#gmBest', box).textContent = b == null ? 'لم ألعبها بعد على ' + scName(D, sc) + (g.kind !== 'pairs' ? ' بهذه السرعة' : '') + '.' : 'أفضل نتيجة لي على ' + scName(D, sc) + (g.kind !== 'pairs' ? ' بهذه السرعة' : '') + ': ' + (g.kind === 'pairs' ? nTry(b) : b + ' ' + nPts(b)) + '.'; };
-    paintBest();
-    $('#gmSc', box).addEventListener('change', e => { sc = e.target.value; G.sc[g.id] = sc; ST.save(); paintBest(); });
-    box.addEventListener('click', e => {
-      const s = e.target.closest('[data-sp]'); if (s) { G.sp = +s.dataset.sp; ST.save(); $$('[data-sp]', box).forEach(x => x.setAttribute('aria-checked', x === s)); paintBest(); return; }
-      if (e.target.closest('#gmGo')) { G.sc[g.id] = sc; ST.save(); begin(root, g, sc); }
-    });
+      (!can ? '<p class="gm-best">لا أسئلة كافية لهذه اللعبة في دروس صفّي بعد.</p>' : (free ? '<label class="gm-lbl" for="gmSc">ألعب على</label><select class="field" id="gmSc">' + opts.map(x => '<option value="' + x[0] + '"' + (sc === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') +
+        (les.length ? '<optgroup label="درس واحد">' + les.map(l => '<option value="' + l.id + '"' + (sc === l.id ? ' selected' : '') + '>' + esc(l.t) + '</option>').join('') + '</optgroup>' : '') + '</select>' : '') +
+      (g.pl && g.pl.length > 1 ? '<p class="gm-lbl">من يلعب؟</p>' + chips('data-np', [[1, 'ألعب وحدي'], [2, 'مع زميلي على الجهاز نفسه']], np, 'من يلعب؟') : '') +
+      (g.opt || []).map(o => '<p class="gm-lbl">' + o.t + '</p>' + chips('data-opt="' + o.k + '" data-v', o.v, GO[o.k], o.t)).join('') +
+      '<div id="gmSpB"' + (fast() ? '' : ' hidden') + '><p class="gm-lbl">' + (g.sp ? 'سرعة الآلي' : 'السرعة') + '</p>' + chips('data-sp', SPEED, G.sp, 'السرعة') + '</div>' +
+      '<p class="gm-best" id="gmBest"></p><div class="qacts" style="justify-content:flex-start"><button type="button" class="btn pri" id="gmGo">' + play.replace('<svg', '<svg class="gm-pl"') + '<span>' + (g.go2 || 'ألعب') + '</span></button></div>') + '</div>';
+    if (!can) { box.onclick = null; return; }
+    const paintBest = () => { const t = bestText(g, sc, D); $('#gmBest', box).textContent = t[0] + t[1] + (t[1] ? '.' : ''); if (g.kind === 'cw' && ST.cw) $('#gmGo span', box).textContent = ST.cw.hasCur(sc) ? 'أكمل شبكتي' : 'ألعب'; };
+    paintBest(); const sel = $('#gmSc', box); if (sel) sel.onchange = e => { sc = e.target.value; G.sc[g.id] = sc; ST.save(); paintBest(); };
+    box.onkeydown = null;
+    box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const mark = a => $$('[' + a + ']', box).forEach(x => x.setAttribute('aria-checked', x === b));
+      if (b.dataset.sp) { G.sp = +b.dataset.sp; ST.save(); mark('data-sp'); return paintBest(); }
+      if (b.dataset.np) { np = +b.dataset.np; G.np[g.id] = np; ST.save(); mark('data-np'); $('#gmSpB', box).hidden = !fast(); return paintBest(); }
+      if (b.dataset.opt) { const o = g.opt.find(x => x.k === b.dataset.opt), v = o.v.find(x => String(x[0]) === b.dataset.v); GO[o.k] = v[0]; ST.save(); $$('[data-opt="' + o.k + '"]', box).forEach(x => x.setAttribute('aria-checked', x === b)); return paintBest(); }
+      if (b.id === 'gmGo') { if (free) G.sc[g.id] = sc; ST.save(); begin(root, g, sc); } };
   }
 
   /* ---------- المحرك المشترك للألعاب المتحركة ---------- */
@@ -189,7 +260,10 @@
 
   function begin(root, g, sc) {
     const D = ST.D();
+    $('#gmBox', root).onclick = null;
     if (g.kind === 'cw') { stop(); E.R = null; return ST.cw.start(root, g, sc, lessonsOf(D, sc)); }
+    if (g.kind === 'play') { stop(); E.R = null; const G = GM(), box = $('#gmBox', root); ST._leave = () => { stop(); E.R = null; };
+      return ST.play[g.id].start({ root, box, g, sc, D, ls: lessonsOf(D, sc), np: npOf(g), o: Object.assign({ sp: G.sp }, G.go[g.id]), key: keyOf(g, sc), again: () => begin(root, g, sc), exit: () => { setup(root, g); try { box.scrollIntoView({ block: 'start' }); } catch (e) { } } }); }
     const pool = ordered(poolOf(g.kind, D, lessonsOf(D, sc))), sp = GM().sp;
     const R = { g, scope: sc, kind: g.kind, sp, sc: 0, lives: 3, combo: 0, maxc: 0, ok: 0, bad: 0, miss: [], over: false, paused: false, hold: false, cd: still() ? 0 : 3.2, k: 0, still: still() };
     if (g.kind === 'pairs') return PAIRS.start(root, R, pool);
@@ -424,5 +498,5 @@
   document.addEventListener('visibilitychange', () => { const R = E.R; if (document.hidden && R && !R.over && R.kind !== 'pairs' && !R.hold) pause(R, true); });
 
   /* مقبض للفحص الآلي: الحالة الجارية وحدها (لا بيانات للطالب) */
-  ST.games = { list: GAMES, peek: () => { const R = E.R; if (!R || R.over) return null; if (R.kind === 'pairs') return R.cards.map(c => c.id); return { k: R.k, n: R.n, lives: R.lives, sc: R.sc, hold: R.hold, cd: R.cd, ans: E.game && E.game.peek ? E.game.peek(R) : null }; } };
+  ST.games = { list: GAMES, count: () => list(ST.D()).length, mini: () => '<span class="mrk">' + ['summit', 'cup', 'diwan'].map(id => '<span class="mrk-c">' + cover(byId(id)) + '</span>').join('') + '</span>', fit, peek: () => { const R = E.R; if (!R || R.over) return null; if (R.kind === 'pairs') return R.cards.map(c => c.id); return { k: R.k, n: R.n, lives: R.lives, sc: R.sc, hold: R.hold, cd: R.cd, ans: E.game && E.game.peek ? E.game.peek(R) : null }; } };
 })();

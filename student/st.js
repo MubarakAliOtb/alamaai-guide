@@ -94,7 +94,7 @@
     try { await ST.load(S.g); } catch (e) { app.innerHTML = '<div class="wrap sec"><h1 class="h2">تعذّر تحميل الدروس</h1><p class="lead">أتحقق من الاتصال ثم أعيد المحاولة.</p><p style="margin-top:14px"><button class="btn pri" id="retry">أعيد المحاولة</button></p></div>'; $('#retry').onclick = route; return; }
     shell();
     const key = ST.views[name] ? name : 'home';
-    $$('#nav a').forEach(x => { const on = x.dataset.nav === (key === 'bag' ? 'bags' : key === 'review' ? 'home' : key); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+    $$('#nav a').forEach(x => { const on = x.dataset.nav === (key === 'bag' ? 'bags' : (key === 'review' || key === 'test') ? 'home' : key); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
     if (key !== 'home' && !S.g) { location.hash = '#/'; return; }
     if (ST._leave) { try { ST._leave(); } catch (e) { } ST._leave = null; }
     const v = ST.views[key](a.slice(1)) || {};
@@ -114,6 +114,12 @@
     const st = S.st || {}, nSt = Object.keys(st).length, T = S.tree || {};
     const ripe = has ? Object.keys(D.part).filter(pid => T[pid] && T[pid].ripe).length : 0, nParts = has ? Object.keys(D.part).length : 0;
     const act = S.act && S.act.t ? S.act : null, plan = S.plan && S.plan.what ? S.plan : null;
+    const nGames = has && ST.games && ST.games.count ? ST.games.count() : 0;
+    const xp = has && ST.xplan ? ST.xplan.today() : null;
+    /* أول ما يراه الطالب بعد اختيار صفّه: «اختبر نفسك» وعلبة الألعاب */
+    const start = !has ? '' : '<div class="start"><a class="st-t" href="#/test">' + ST.ic('target', 40) + '<span class="tx"><b>اختبر نفسك</b><small>أختار دروسي ومستواي، وأسئلة تتنوع صياغتها</small></span><span class="go">أبدأ ←</span></a>' +
+      '<a class="st-t st-g" href="#/games"><span class="st-rk" id="stRk" aria-hidden="true"></span><span class="tx"><b>علبة الألعاب</b><small>' + nGames + ' لعبة على دروسي: أتحدى نفسي أو زميلي</small></span><span class="go">أفتح ←</span></a>' +
+      (ST.SK && ST.SK.xplan ? '<a class="st-t st-x" href="' + (xp ? '#/compass/xplan' : '#/compass/x') + '">' + ST.ic('date', 40) + '<span class="tx"><b>أستعدّ للاختبار</b><small>' + (xp ? 'اختباري ' + (xp.left <= 0 ? 'اليوم' : xp.left === 1 ? 'غدًا' : 'بعد ' + ST.cnt(xp.left, 'يوم', 'يومين', 'أيام', 'يومًا')) + (xp.all ? '، و' + (xp.todo ? 'بقي من مهام اليوم ' + xp.todo : 'أنجزتُ مهام اليوم') : '') : 'خطة مراجعة بتاريخ اختباري، وطريقة كل نوع من الأسئلة') + '</small></span><span class="go">' + (xp ? 'خطتي ←' : 'أبدأ ←') + '</span></a>' : '') + '</div>';
     const grade = '<div class="pick"><h2>' + (S.g ? 'صفّي' : 'أختار صفّي لأبدأ') + '</h2><div class="chips" role="radiogroup" aria-label="الصف">' + [6, 7, 8, 9].map(g => '<button class="chip" role="radio" aria-checked="' + (S.g === g) + '" data-g="' + g + '">' + GR[g] + '</button>').join('') + '</div></div>';
     const today = !has ? '' : '<section class="band" aria-labelledby="tdh"><div class="wrap"><div class="sech"><h2 class="h2" id="tdh">يومي</h2><span class="sub">' + ST.dayName(ST.day()) + '</span></div><div class="today">' +
       '<div><h3>' + ST.ic('seedling', 26) + 'أسقي شجيراتي</h3>' + (due.length ? '<ul>' + due.slice(0, 4).map(pid => { const o = D.part[pid]; return '<li><a href="#/bag/' + o.l.id + '/tree/' + (o.i + 1) + '/quiz"><span><b>' + esc(o.l.t) + esc(ST.partLabel(o.l, o.i)) + '</b><small>حان موعد مراجعتها</small></span><span class="go">أراجعها ←</span></a></li>'; }).join('') + '</ul>' + (due.length > 4 ? '<p class="sub" style="margin-top:8px;font-size:14px">و' + ST.cnt(due.length - 4, 'شجيرة أخرى', 'شجيرتان أخريان', 'شجيرات أخرى', 'شجيرة أخرى') + '</p>' : '')
@@ -123,23 +129,25 @@
       (plan ? '<li><a href="#/compass/plan"><span><b>خطتي</b><small>إذا ' + esc(plan.when) + ' فسوف ' + esc(plan.what) + (plan.where ? ' في ' + esc(plan.where) : '') + '</small></span><span class="go">أعدّلها ←</span></a></li>' : '') +
       (act ? '<li><a href="#/compass/act"><span><b>عملي هذا الأسبوع' + (act.done ? ' · تمّ' : '') + '</b><small>' + esc(act.t) + '</small></span><span class="go">' + (act.done ? 'أختار غيره ←' : 'أحدّثه ←') + '</span></a></li>' : '') +
       '<li><a href="#/review"><span><b>مراجعة مخلوطة</b><small>عشرة أسئلة من دروس متفرقة</small></span><span class="go">أبدأ ←</span></a></li></ul></div></div></div></section>';
-    const doors = !has ? '' : '<section class="sec"><div class="wrap"><div class="sech"><h2 class="h2">خمسة أبواب</h2></div><div class="doors">' +
-      door(1, 'compass', 'journey-map', 'البوصلة', 'رحلة في مهارات التعلّم: كيف أحفظ، وكيف أفهم، وكيف أراجع فلا أنسى.', nSt ? 'أتممتُ ' + nSt + ' من ' + (ST.STATIONS ? ST.STATIONS.length : 12) + ' محطة' : (ST.STATIONS ? ST.STATIONS.length : 12) + ' محطة، كل واحدة تُجرَّب على درس من دروسي', 'img/mushaf.webp', 'مصحف على حامله', -1.6) +
+    const doors = !has ? '' : '<section class="sec"><div class="wrap"><div class="sech"><h2 class="h2">ستة أبواب</h2></div><div class="doors">' +
+      door(1, 'compass', 'journey-map', 'البوصلة', 'رحلة في مهارات التعلّم: كيف أحفظ وأفهم، وكيف أراجع فلا أنسى، وكيف أستعدّ للاختبار. في كل محطة نصائح وتمرين.', nSt ? 'أتممتُ ' + nSt + ' من ' + (ST.STATIONS ? ST.STATIONS.length : 12) + ' محطة' : (ST.STATIONS ? ST.STATIONS.length : 12) + ' محطة، كل واحدة تُجرَّب على درس من دروسي', 'img/mushaf.webp', 'مصحف على حامله', -1.6) +
       door(2, 'bags', 'backpack', 'حقائب الدروس', 'لكل درس حقيبته: خلاصة، وشجيرة، وتمارين، وأوراق تُطبع، وأفكار ومشاريع.', ST.cnt(D.lessons.length, 'درس واحد', 'درسان', 'دروس', 'درسًا') + ' في التربية الإسلامية والقرآن الكريم', 'img/reading.webp', 'ركن للقراءة', 1.4) +
       door(3, 'trees', 'idea-tree', 'الشجيرات', 'خريطة لكل درس تثبّت محاوره ومفاتيحه. أختار منها ما أشاء وأحمّله PDF أو صورة.', ripe ? 'أنضجتُ ' + ripe + ' من ' + nParts : ST.cnt(nParts, 'شجيرة واحدة', 'شجيرتان', 'شجيرات', 'شجيرة') + ' تنتظر أن تنضج', 'img/seedling.webp', 'نبتة في أولها', -1.1) +
       door(4, 'sums', 'summary', 'الملخصات', 'ورقة مذاكرة مرسومة لكل درس: فكرته الكبرى، ومفاتيحه، ومحاوره بنقاطها، ودليله، وقيمته.', ST.cnt(nParts, 'ملخّص واحد', 'ملخّصان', 'ملخصات', 'ملخّصًا') + '، تُحمَّل PDF أو صورًا', 'img/notes.webp', 'مقعد ومصباح للقراءة', 1.2) +
-      door(5, 'games', 'puzzle', 'الألعاب', 'أتعلّم وأنا ألعب على دروس صفّي: شُهُب وبوابات وحصن وبطاقات، ومغامرة «نداء المنارات».', (ST.games ? ST.games.list.length : 5) + ' ألعاب، أفضل نتيجة لي تبقى في جهازي', 'img/play.webp', 'صاروخ من أقلام ملوّنة على سبورة', -1.3) +
+      door(5, 'test', 'target', 'اختبر نفسك', 'اختبار أركّبه لنفسي: أختار دروسي ومستواي، وتأتيني أسئلة تتنوع صياغتها، ثم أرى ما أتقنتُه وما أراجعه.', 'ثلاثة مستويات: تذكّر وفهم، وتطبيق، وتحليل وتقويم', 'img/test.webp', 'ورقة وقلم على مكتب خشبي', 1.1) +
+      door(6, 'games', 'puzzle', 'الألعاب', 'علبة ألعاب على دروس صفّي: أتحدى نفسي وحدي، أو أتحدى زميلي على الجهاز نفسه.', nGames + ' لعبة، أفضل نتيجة لي تبقى في جهازي', 'img/play.webp', 'صاروخ من أقلام ملوّنة على سبورة', -1.3) +
       '</div></div></section>';
     function door(n, href, icon, t, p, meta, img, alt, r) {
       return '<a class="door" href="#/' + href + '"><span class="num" aria-hidden="true">' + n + '</span><div><h3>' + ST.ic(icon, 34) + '<span>' + t + '</span></h3><p>' + p + '</p><p class="meta">' + esc(meta) + '</p></div><figure class="print-photo" style="--r:' + r + 'deg;--ar:3/2"><img src="' + img + '" alt="' + alt + '" loading="lazy" width="640" height="427"></figure><span class="go">أدخل ←</span></a>';
     }
     return {
       title: '',
-      html: '<section class="hero"><div class="wrap"><div><span class="note" style="--r:-3deg">' + (S.g ? 'أهلًا بعودتك' : 'أهلًا بك') + '</span><h1 class="h1">دليل الطالب <span class="ul">الألمعي</span></h1><p class="lead">بوصلة لمهارات التعلّم، وحقيبة لكل درس، وشجيرات وملخصات وألعاب تثبّت ما تعلّمت في التربية الإسلامية والقرآن الكريم.</p>' + grade + '</div><div class="hero-art" id="heroArt" aria-hidden="true"></div></div></section>' + today + doors +
+      html: '<section class="hero"><div class="wrap"><div><span class="note" style="--r:-3deg">' + (S.g ? 'أهلًا بعودتك' : 'أهلًا بك') + '</span><h1 class="h1">دليل الطالب <span class="ul">الألمعي</span></h1><p class="lead">بوصلة لمهارات التعلّم والاستعداد للاختبار، وحقيبة لكل درس، وشجيرات وملخصات واختبارات وألعاب تثبّت ما تعلّمت في التربية الإسلامية والقرآن الكريم.</p>' + grade + start + '</div><div class="hero-art" id="heroArt" aria-hidden="true"></div></div></section>' + today + doors +
         '<section class="sec" style="padding-top:0"><div class="wrap"><p class="priv">' + ST.ic('lock') + '<span>لا اسم ولا حساب. ما أكتبه وأنجزه هنا يبقى في جهازي وحده، ولا يُرسل إلى أحد.</span></p></div></section>',
       init(root) {
         root.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; S.g = +b.dataset.g; ST.save(); route(); });
         if (ST.tree && ST.tree.legend) ST.tree.legend($('#heroArt', root));
+        const rk = $('#stRk', root); if (rk && ST.games && ST.games.mini) rk.innerHTML = ST.games.mini();
       }
     };
   };
