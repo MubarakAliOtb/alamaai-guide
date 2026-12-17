@@ -25,7 +25,7 @@ html[data-model="2"] .plan-qm{align-self:flex-start;margin:-2px 0 6px}
 /* --- الورقة: رموز محلية --- */
 .rw-sheet{--rw-ink:var(--ink);--rw-sub:var(--ink2);--rw-line:var(--line);--rw-soft:var(--sunk);--rw-acc:var(--t-brand);--rw-ok:var(--t-teal);--rw-pg:var(--surface);
   color:var(--rw-ink);display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.85;min-width:0}
-#fdPrint .rw-sheet,.tk-pdfbox .rw-sheet{--rw-ink:#1E1B4B;--rw-sub:#5B5880;--rw-line:#C4B5FD;--rw-soft:#F7F6FB;--rw-acc:#6D28D9;--rw-ok:#047857;--rw-pg:#FFFFFF;font-size:12.5px;line-height:1.72;gap:9px}
+#fdPrint .rw-sheet,.tk-pdfbox .rw-sheet{--rw-ink:#15161C;--rw-sub:#565A6B;--rw-line:#B4BBF2;--rw-soft:#EEEAE0;--rw-acc:#1E33D8;--rw-ok:#1E33D8;--rw-pg:#FFFFFF;font-size:12.5px;line-height:1.72;gap:9px}
 .rw-sheet .rw-top{border-bottom:2px solid var(--rw-ink);padding-bottom:8px}
 .rw-sheet .rw-top small{display:block;font-size:.86em;color:var(--rw-sub);font-weight:700}
 .rw-sheet .rw-top h2{margin:2px 0 0;font-size:1.7em;line-height:1.45;color:var(--rw-ink);border:0;padding:0}

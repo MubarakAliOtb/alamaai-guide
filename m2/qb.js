@@ -5,7 +5,7 @@
 const QB=(()=>{
 const NAVY='#0D1B3D',ICE='#EEF4FF';
 const ICONS={star:'<path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.1 5.9L12 16.5l-5.3 2.9 1.1-5.9-4.4-4.1 6-.7z"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',leaf:'<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l7-7"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
-const PAL=['#2563EB','#14B8A6','#FF7A1A','#0D1B3D','#E11D48','#16A34A','#7C3AED','#CA8A04'];
+const PAL=['#2563EB','#14B8A6','#FF7A1A','#0D1B3D','#E11D48','#16A34A','#3B55FF','#CA8A04'];
 const S=()=>{const d=store.get('qb',null)||{};['ed','hide','add'].forEach(k=>{if(!d[k]||typeof d[k]!=='object')d[k]={}});if(!Array.isArray(d.cats))d.cats=[];return d};
 const save=d=>store.set('qb',d);
 const uid=()=>Math.random().toString(36).slice(2,8);
@@ -57,7 +57,7 @@ function form(c,x){const isL=c.k==='lens',two=c.k==='khy'||(x&&(x.a||x.b));x=x||
    <div class="qb-fa"><button type="submit" class="qb-b pri">${tkI('check')}احفظ البطاقة</button><button type="button" class="qb-b" data-tk="qb-cancel">ألغِ</button></div></form>`}
 function catForm(d,c){c=c||{n:'',sub:'',col:PAL[6],ic:'star'};const cus=d.cats.find(x=>x.k===c.k)||c;
   return `<form class="qb-cform" data-k="${c.k||''}"><div class="qb-row2">${fld('n','اسم الفئة',cus.n,'مثل: سؤال الأسبوع')}${fld('sub','وصف قصير',cus.sub,'مثل: من درس اليوم')}</div>
-   <fieldset class="qb-pal"><legend>لون الفئة</legend>${PAL.map(p=>`<label class="qb-sw" style="--sw:${RGB(p)}"><input type="radio" name="qbcol" value="${p}"${cus.col===p?' checked':''}><span aria-hidden="true"></span><i class="vh">${p}</i></label>`).join('')}<label class="qb-sw qb-cus" title="لون آخر"><input type="color" data-qbf="col" value="${esc(PAL.includes(cus.col)?'#7C3AED':cus.col)}" aria-label="لون آخر"></label></fieldset>
+   <fieldset class="qb-pal"><legend>لون الفئة</legend>${PAL.map(p=>`<label class="qb-sw" style="--sw:${RGB(p)}"><input type="radio" name="qbcol" value="${p}"${cus.col===p?' checked':''}><span aria-hidden="true"></span><i class="vh">${p}</i></label>`).join('')}<label class="qb-sw qb-cus" title="لون آخر"><input type="color" data-qbf="col" value="${esc(PAL.includes(cus.col)?'#3B55FF':cus.col)}" aria-label="لون آخر"></label></fieldset>
    <fieldset class="qb-pal"><legend>أيقونتها</legend>${Object.keys(ICONS).map(k=>`<label class="qb-ic"><input type="radio" name="qbic" value="${k}"${cus.ic===k?' checked':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg></label>`).join('')}</fieldset>
    ${fld('where','متى تستعملها (اختياري)',cus.where,'مثل: بطاقة خروج بعد درس الحديث')}
    <div class="qb-fa"><button type="submit" class="qb-b pri">${tkI('check')}${c.k?'احفظ الفئة':'أنشئ الفئة'}</button><button type="button" class="qb-b" data-tk="qb-ccancel">ألغِ</button>${c.k?`<button type="button" class="qb-b del" data-tk="qb-cdel" data-k="${c.k}">${tkI('trash')}احذف الفئة</button>`:''}</div></form>`}

@@ -2,8 +2,8 @@
 import pikepdf, glob, os
 def h(c): return tuple(int(c[i:i+2], 16) / 255 for i in (1, 3, 5))
 # النموذج 2 البسيط: النيلي للنص، والبنفسجي للعناوين والروابط، والنعناعي (بدرجته الداكنة للنص) للتمييز، وصبغات فاتحة للخلفيات والخطوط
-FILL = {'#0D1B3D': '#1E1B4B', '#4A5878': '#5B5880', '#1D4ED8': '#6D28D9', '#2563EB': '#6D28D9', '#0B7C70': '#047857', '#B54E00': '#5B21B6',
-        '#EEF4FF': '#F7F6FB', '#DCE7FF': '#EDE9FE', '#D5E0F2': '#E7E5F2', '#B9CDFB': '#DDD6FE', '#14B8A6': '#34D399', '#FF7A1A': '#34D399'}
+FILL = {'#0D1B3D': '#15161C', '#4A5878': '#565A6B', '#1D4ED8': '#1E33D8', '#2563EB': '#1E33D8', '#0B7C70': '#1E33D8', '#B54E00': '#1729B0',
+        '#EEF4FF': '#EEEAE0', '#DCE7FF': '#E4E4ED', '#D5E0F2': '#D9D5CC', '#B9CDFB': '#CCCFEF', '#14B8A6': '#FFB627', '#FF7A1A': '#FFB627'}
 STROKE = dict(FILL)
 def key(ops): return '#%02X%02X%02X' % tuple(round(float(x) * 255) for x in ops)
 n = 0

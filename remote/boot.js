@@ -6,7 +6,7 @@
   var ICON = '<svg class="lx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
   var CSS = '#lsOv .rc-tb{position:relative}#lsOv .rc-tb .rc-dot{position:absolute;top:5px;inset-inline-end:5px;width:9px;height:9px;border-radius:50%;background:transparent;box-shadow:0 0 0 2px transparent;pointer-events:none}' +
     '#lsOv .rc-tb[data-st="wait"] .rc-dot{background:#F59E0B;box-shadow:0 0 0 2px #FFFFFF;animation:rcPulse 1.4s ease-in-out infinite}' +
-    '#lsOv .rc-tb[data-st="on"] .rc-dot{background:#10B981;box-shadow:0 0 0 2px #FFFFFF}#lsOv .rc-tb[data-st="lost"] .rc-dot{background:#F59E0B;box-shadow:0 0 0 2px #FFFFFF}' +
+    '#lsOv .rc-tb[data-st="on"] .rc-dot{background:#FFB627;box-shadow:0 0 0 2px #FFFFFF}#lsOv .rc-tb[data-st="lost"] .rc-dot{background:#F59E0B;box-shadow:0 0 0 2px #FFFFFF}' +
     '@keyframes rcPulse{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){#lsOv .rc-tb .rc-dot{animation:none!important}}';
   var st = 'off', loading = null;
 

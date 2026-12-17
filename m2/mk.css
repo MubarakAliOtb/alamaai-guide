@@ -1,0 +1,110 @@
+/* ================= هوية «سبورة ودفتر وقلم» فوق طبقة التصميم (m2/mk.css) =================
+   الألوان من رموز m2.css (الدفتر نهارًا والسبورة ليلًا)، وهنا ما يزيد على اللون: أثر القلم، وخط اليد، والأيقونات المرسومة،
+   والأزرار الحبّات، والخطوط الشعرية مكان البطاقات المستديرة، والصورة المطبوعة الملقاة.
+   قواعد القلم: لون واحد (--s-pen للخط و--s-pen-ink للكتابة)، والكهرماني أثر واحد في الشاشة، ولا يمرّ القلم فوق آية أو حديث.
+   الخط: خط الدليل نفسه للعناوين والمتن، وخط اليد (Playpen Sans Arabic) للملاحظة القصيرة وحدها. */
+@font-face{font-family:"Playpen Sans Arabic";src:url("fonts/PlaypenSansArabic-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Playpen Sans Arabic";src:url("fonts/PlaypenSansArabic-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------- أدوات القلم ---------- */
+html[data-model="2"] .mk-i{display:inline-block;flex:none;width:var(--s,40px);height:var(--s,40px);fill:currentColor;stroke:none;color:var(--s-pen);overflow:visible;vertical-align:middle}
+html[data-model="2"] :is(.mk-ul,.mk-ring,.mk-hl,.mk-strike){position:relative;display:inline-block;isolation:isolate}
+html[data-model="2"] :is(.mk-ul,.mk-ring,.mk-strike)::after,html[data-model="2"] .mk-hl::before{content:"";position:absolute;pointer-events:none;background:var(--s-pen);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+html[data-model="2"] .mk-ul{--m:var(--mk-i-underline)}
+html[data-model="2"] .mk-ul::after{inset:auto -.06em -.2em;height:.2em;min-height:7px}
+html[data-model="2"] .mk-ul.l{--m:var(--mk-i-underline-long)}
+html[data-model="2"] .mk-ul.d{--m:var(--mk-i-underline-double)}
+html[data-model="2"] .mk-ul.d::after{bottom:-.34em;height:.34em;min-height:11px}
+html[data-model="2"] .mk-ring{--m:var(--mk-i-ring);margin-inline:.16em}
+html[data-model="2"] .mk-ring::after{inset:-.04em -.36em -.14em}
+html[data-model="2"] .mk-ring.s{--m:var(--mk-i-ring-short)}
+html[data-model="2"] .mk-ring.l{--m:var(--mk-i-ring-long);margin-inline:.26em}
+html[data-model="2"] .mk-ring.l::after{inset:-.08em -.5em -.16em}
+html[data-model="2"] .mk-strike{--m:var(--mk-i-strike);color:var(--s-ink3)}
+html[data-model="2"] .mk-strike::after{inset:44% -.1em auto;height:.3em;background:var(--s-ink3)}
+html[data-model="2"] .mk-hl{--m:var(--mk-i-highlight)}
+html[data-model="2"] .mk-hl::before{inset:46% -.14em 2%;background:var(--s-mark);z-index:-1}
+html[data-model="2"][data-theme="dark"] .mk-hl{--m:var(--mk-i-underline)}
+html[data-model="2"][data-theme="dark"] .mk-hl::before{inset:auto -.08em -.12em;height:.2em}
+html[data-model="2"] .mk-rule{display:block;height:8px;border:0;margin:0;background:var(--s-pen);-webkit-mask:var(--mk-i-line) 0 0/100% 100% no-repeat;mask:var(--mk-i-line) 0 0/100% 100% no-repeat}
+html[data-model="2"] .mk-wave{display:block;height:14px;background:var(--s-pen);-webkit-mask:var(--mk-i-wave) 0 0/100% 100% no-repeat;mask:var(--mk-i-wave) 0 0/100% 100% no-repeat}
+/* خط اليد: من كلمة إلى سبع، مائلة، بجوار ما تعلّق عليه */
+html[data-model="2"] .mk-hand{font-family:var(--f-hand);font-weight:400;color:var(--s-pen-ink);line-height:1.5;letter-spacing:0}
+html[data-model="2"] .mk-tilt{display:inline-block;transform:rotate(var(--r,-4deg))}
+html[data-model="2"] .mk-note{display:inline-flex;align-items:flex-end;gap:8px;font-family:var(--f-hand);font-size:19px;line-height:1.5;color:var(--s-pen-ink);transform:rotate(var(--r,-3deg));transform-origin:100% 50%}
+html[data-model="2"] .mk-note svg{flex:none;width:var(--aw,62px);height:auto;overflow:visible}
+html[data-model="2"] .mk-pen{fill:none;stroke:var(--s-pen);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* الوسم الكهرماني: شريط لاصق بخط اليد، مرة في الشاشة */
+html[data-model="2"] .mk-tag{display:inline-block;padding:1px 14px 3px;background:var(--s-acc);color:var(--s-acc-on);font-family:var(--f-hand);font-weight:700;font-size:15px;line-height:1.6;transform:rotate(var(--r,-3deg));clip-path:polygon(2% 8%,99% 0,97.5% 52%,100% 94%,1% 100%,2.6% 50%)}
+/* الصورة المطبوعة الملقاة: حافة بيضاء وميل خفيف وظل */
+html[data-model="2"] .mk-photo{position:relative;display:block;margin:0;padding:9px;background:rgb(255,255,255);border-radius:4px;box-shadow:0 18px 40px rgba(21,22,28,.2);transform:rotate(var(--r,-1.3deg))}
+html[data-model="2"] .mk-photo>img{display:block;width:100%;aspect-ratio:var(--ar,1.5);object-fit:cover;border-radius:2px}
+html[data-model="2"] .mk-photo>figcaption{font-family:var(--f-hand);color:rgb(30,51,216);text-align:center;font-size:16px;line-height:1.5;padding:8px 4px 0}
+/* الشريط المسطّر: خانة لاسم المكان وخانة للعدد */
+html[data-model="2"] .mk-bar{display:grid;grid-template-columns:1fr auto;align-items:stretch;border-block:1px solid var(--s-line);color:var(--s-ink2);font-size:14.5px;font-weight:400}
+html[data-model="2"] .mk-bar>*{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:16px}
+html[data-model="2"] .mk-bar>*+*{border-inline-start:1px solid var(--s-line)}
+html[data-model="2"] .mk-bar>:first-child{padding-inline-start:0}
+html[data-model="2"] .mk-bar>:last-child{padding-inline-end:0}
+html[data-model="2"] .mk-bar b{font-weight:700;color:var(--s-ink)}
+html[data-model="2"] .mk-num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+/* أثر يُخطّ حين يصل إليه القارئ */
+@media (prefers-reduced-motion:no-preference){
+  html[data-model="2"] .mk-draw :is(.mk-ul,.mk-ring)::after,html[data-model="2"] .mk-draw .mk-hl::before{clip-path:inset(0 0 0 100%);transition:clip-path .7s cubic-bezier(.45,.1,.4,1) var(--d,.25s)}
+  html[data-model="2"] .mk-draw.in :is(.mk-ul,.mk-ring)::after,html[data-model="2"] .mk-draw.in .mk-hl::before{clip-path:inset(0 0 0 0)}
+  html[data-model="2"] .mk-draw .mk-pen{stroke-dasharray:var(--l,400);stroke-dashoffset:var(--l,400);transition:stroke-dashoffset .8s cubic-bezier(.45,.1,.4,1) var(--d,.45s)}
+  html[data-model="2"] .mk-draw.in .mk-pen{stroke-dashoffset:0}
+  html[data-model="2"] .mk-draw :is(.mk-note,.mk-hand.mk-rv){opacity:0;transition:opacity .5s ease var(--d,.6s)}
+  html[data-model="2"] .mk-draw.in :is(.mk-note,.mk-hand.mk-rv){opacity:1}
+  html[data-model="2"] .mk-rise{opacity:0;transform:translateY(30px) rotate(var(--r,0deg));transition:opacity .6s ease var(--d,0s),transform .75s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  html[data-model="2"] .mk-rise.in{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}
+}
+
+/* ---------- الشريط العلوي والتنقل: ورق، والقسم الحالي تحته خط القلم ---------- */
+html[data-model="2"] .top{background:var(--s-bg)}
+html[data-model="2"] .brand b{font-weight:700}
+html[data-model="2"] .nav a{border-radius:999px;font-weight:400;color:var(--s-ink2);position:relative}
+html[data-model="2"] .nav a:hover{background:var(--s-pri-100);color:var(--s-ink)}
+html[data-model="2"] .nav a[aria-current="page"]{background:none;color:var(--s-ink);font-weight:700}
+html[data-model="2"] .nav a[aria-current="page"]::after{content:"";position:absolute;inset:auto 12px 2px;height:7px;background:var(--s-pen);-webkit-mask:var(--mk-i-underline) 0 0/100% 100% no-repeat;mask:var(--mk-i-underline) 0 0/100% 100% no-repeat}
+html[data-model="2"] :is(.search-btn,.fb-btn,.n5-more-b,.theme-btn,#themeBtn){background:transparent!important;border-color:var(--s-line2)!important}
+html[data-model="2"] :is(.search-btn,.fb-btn,.n5-more-b,.theme-btn,#themeBtn):hover{background:var(--s-pri-100)!important}
+html[data-model="2"] .n5-menu{background:var(--s-paper)!important;border-radius:10px!important}
+@media (max-width:860px){
+  html[data-model="2"] .bottom-nav{background:var(--s-bg)}
+  html[data-model="2"] .bottom-nav a{font-weight:400;color:var(--s-ink2)}
+  html[data-model="2"] .bottom-nav a[aria-current="page"]{color:var(--s-ink);font-weight:700}
+}
+
+/* ---------- الأسطح: ورقة بخط شعري، لا بطاقة مستديرة ---------- */
+html[data-model="2"] [data-m2c="card"]{border-radius:8px!important}
+html[data-model="2"] [data-m2c="dark"]{border-radius:8px!important}
+html[data-model="2"] a[data-m2c="card"]:hover,html[data-model="2"] button[data-m2c="card"]:hover{border-color:var(--s-pen)!important}
+
+/* ---------- الأزرار حبّات: الأساسي بلون القلم، وتحت المؤشر حبر ---------- */
+html[data-model="2"] :is(.btn,.tk-btn,.button,.b-btn,.fd-pt-btn,.tk-ctx-chip,.opt,.done-btn,.fd-tile-b,.wl-btn){border-radius:999px!important;background:transparent!important;border-color:var(--s-field)!important}
+html[data-model="2"] :is(.btn,.tk-btn,.button,.b-btn,.fd-pt-btn,.opt,.fd-tile-b,.wl-btn):hover{background:var(--s-pri-100)!important;border-color:var(--s-ink)!important}
+html[data-model="2"] :is(.btn.accent,.tk-btn.accent,.tk-btn.pri,.tk-btn.primary,.btn.primary,.button.accent,.tk-btn[data-pri]){background:var(--s-pri-bg)!important;border-color:var(--s-pri-bg)!important;color:#FFFFFF!important}
+html[data-model="2"] :is(.btn.accent,.tk-btn.accent,.tk-btn.pri,.tk-btn.primary,.btn.primary,.button.accent,.tk-btn[data-pri]):hover{background:var(--s-pri-bg-h)!important;border-color:var(--s-pri-bg-h)!important}
+html[data-model="2"] :is(.btn.ink,.tk-btn.ink){background:var(--s-ink-bg)!important;border-color:var(--s-ink-bg)!important;color:#FFFFFF!important}
+html[data-model="2"] .btn.ghost{background:transparent!important;border-color:transparent!important}
+html[data-model="2"] :is(.opt,.done-btn)[aria-pressed="true"]{background:var(--s-pri-100)!important;border-color:var(--s-pri)!important;color:var(--s-pri)!important}
+html[data-model="2"] :is(.chip,.need-links a,.status,.me-st){border-radius:999px;background:transparent;border-color:var(--s-field);font-weight:400}
+html[data-model="2"] :is(.chip[aria-pressed="true"],.rate button[aria-pressed="true"]){background:var(--s-pri-100)!important;color:var(--s-pri)!important;border-color:var(--s-pri)!important;font-weight:700}
+html[data-model="2"] .tag{border-radius:999px}
+html[data-model="2"] :is(.seg,.tk-seg){border-radius:999px!important}
+html[data-model="2"] :is(.seg,.tk-seg) button{border-radius:999px!important}
+html[data-model="2"] .seg button:is([aria-selected="true"],[aria-pressed="true"]),html[data-model="2"] .tk-seg button:is([aria-pressed="true"],[aria-checked="true"],.on){background:var(--s-paper)!important;color:var(--s-pri)!important;box-shadow:0 0 0 1.5px var(--s-pri)!important}
+
+/* ---------- الحقول: حدّ يُرى (3:1) وزاوية ورقة ---------- */
+html[data-model="2"] [data-m2c="field"]{border-color:var(--s-field)!important;border-radius:8px!important;background:var(--s-paper)!important}
+html[data-model="2"] :is(textarea,input,select):focus{outline:3px solid var(--s-pri)!important;outline-offset:2px!important}
+html[data-model="2"] :is(a,button,[role="button"],[role="tab"],summary):focus-visible{outline:3px solid var(--s-pri);outline-offset:3px}
+html[data-model="2"][data-theme="dark"] :is(a,button,[role="button"],[role="tab"],summary):focus-visible{outline-color:var(--s-acc)}
+
+/* ---------- شريط التنقل السفلي في الهاتف: القسم الحالي تحته خط القلم، بلا حبّة ملوّنة ---------- */
+@media (max-width:860px){
+  html[data-model="2"] .bottom-nav a[aria-current="page"] :is(svg,.ic),html[data-model="2"] .bottom-nav a[aria-current="page"]>span:first-child{background:none!important;box-shadow:none!important}
+  html[data-model="2"] .bottom-nav a[aria-current="page"]{position:relative}
+  html[data-model="2"] .bottom-nav a[aria-current="page"]::after{content:"";position:absolute;inset:auto 22% 4px;height:6px;background:var(--s-pen);-webkit-mask:var(--mk-i-underline) 0 0/100% 100% no-repeat;mask:var(--mk-i-underline) 0 0/100% 100% no-repeat}
+}

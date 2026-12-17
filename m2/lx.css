@@ -24,7 +24,7 @@ html[data-model="2"] header.top .gback span{display:none}
 html[data-model="2"][data-view="lab"] header.top .progress-line{display:none}
 
 /* ---- الرأس المصوَّر والمراحل ---- */
-html[data-model="2"] .lx-top .bnd-veil{background:rgba(30,27,75,.62)}
+html[data-model="2"] .lx-top .bnd-veil{background:rgba(21,22,28,.62)}
 /* شريط المراحل: لاصق تحت الشريط العلوي وبعرض الصفحة، فيبقى التنقل بين المراحل حاضرًا مع التمرير */
 html[data-model="2"] .lx-tabs{position:sticky;top:62px;z-index:40;display:flex;gap:2px;box-sizing:border-box;width:100vw;margin-inline:calc(50% - 50vw);padding-inline:max(16px,calc(50vw - var(--bnd-half,504px)));border-bottom:1px solid var(--s-line);background:var(--s-paper)}
 html[data-model="2"] .lx-tabs a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:52px;margin-bottom:-1px;padding:0 4px;border-bottom:2px solid transparent;color:var(--s-ink2);font-size:15px;font-weight:700;white-space:nowrap;text-decoration:none}
@@ -84,7 +84,7 @@ html[data-model="2"] #lxBody .lx-plan li.pk{border:1px solid var(--s-acc)!import
 html[data-model="2"] .lx-pt{display:flex;align-items:center;gap:8px}
 html[data-model="2"] .lx-pt b{font-size:17px;color:var(--s-ink)}
 html[data-model="2"] .lx-pt span{margin-inline-start:auto;font-weight:700;color:var(--s-ink2);white-space:nowrap}
-html[data-model="2"] :is(.lx-pt,.lx-tr,.lx-rk) i{flex:none;padding:1px 10px;border-radius:999px;background:var(--s-acc);color:rgb(30,27,75);font-style:normal;font-size:12.5px;font-weight:700;line-height:1.7;white-space:nowrap}
+html[data-model="2"] :is(.lx-pt,.lx-tr,.lx-rk) i{flex:none;padding:1px 10px;border-radius:999px;background:var(--s-acc);color:rgb(21,22,28);font-style:normal;font-size:12.5px;font-weight:700;line-height:1.7;white-space:nowrap}
 html[data-model="2"] .lx-plan p{margin:6px 0 0;font-size:15px;line-height:1.8;color:var(--s-ink)}
 html[data-model="2"] .lx-plan .lx-tq{font-size:14px;color:var(--s-ink2)}
 html[data-model="2"] .lx-plan .lx-tq b{color:var(--s-pri-d)}
@@ -205,10 +205,10 @@ html[data-model="2"] #lbMsg:empty{display:none}
 
 /* ---- ورقة الطباعة: بطاقات صوت المتعلم وملف الأداء (بيضاء في الوضعين) ---- */
 html[data-model="2"] .lb-sheet .vcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-html[data-model="2"] .lb-sheet .vcs .vc{padding:10px 14px 14px;border:1.5px dashed rgb(201,198,221)!important;border-radius:12px;break-inside:avoid}
+html[data-model="2"] .lb-sheet .vcs .vc{padding:10px 14px 14px;border:1.5px dashed rgb(196,192,182)!important;border-radius:12px;break-inside:avoid}
 html[data-model="2"] .lb-sheet .vc small{display:block;margin-bottom:2px}
-html[data-model="2"] .lb-sheet .vc p{margin:8px 0 0;font-weight:700;color:rgb(30,27,75)}
-html[data-model="2"] .lb-sheet .vc i{display:block;height:24px;border-bottom:1px solid rgb(201,198,221)}
+html[data-model="2"] .lb-sheet .vc p{margin:8px 0 0;font-weight:700;color:rgb(21,22,28)}
+html[data-model="2"] .lb-sheet .vc i{display:block;height:24px;border-bottom:1px solid rgb(196,192,182)}
 html[data-model="2"] .lb-sheet .bx table{margin:6px 0 8px}
 html[data-model="2"] .lb-sheet .bx ul{margin-bottom:6px}
 @media print{

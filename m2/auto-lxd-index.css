@@ -1,174 +1,174 @@
 /* مولَّد آليًّا من أنماط index.html بالأداة m2/auto.py: لا يُعدَّل باليد. */
-html[data-model="2"]{--navy-950:#1E1B4B;--navy-900:#1E1B4B;--navy-800:#1E1B4B;--navy-700:#2A2660;--navy-600:#5B5880;--blue-50:#F7F6FB;--blue-100:#EDE9FE;--blue-200:#DDD6FE;--blue-300:#A78BFA;--blue-500:#6D28D9;--blue-600:#5B21B6;--blue-800:#1E1B4B;--teal-50:#ECFDF5;--teal-100:#D1FAE5;--teal-300:#6EE7B7;--teal-500:#34D399;--teal-700:#047857;--orange-50:#ECFDF5;--orange-100:#D1FAE5;--orange-300:#A7F3D0;--orange-500:#34D399;--orange-700:#047857;--ink-500:#5B5880;--ink-300:#D4D1E6;--ink-100:#E7E5F2;--grad-spectrum:linear-gradient(225deg,#1E1B4B 0%,#6D28D9 50%,#34D399 100%);--grad-depth:linear-gradient(225deg,#6D28D9 0%,#1E1B4B 100%);--grad-ocean:linear-gradient(225deg,#6D28D9 0%,#34D399 100%);--grad-glow:linear-gradient(225deg,#34D399 0%,#A7F3D0 100%);--grad-night:linear-gradient(200deg,#1E1B4B 0%,#1E1B4B 100%);--grad-wash:linear-gradient(225deg,#F7F6FB 0%,#ECFDF5 55%,#ECFDF5 100%);--grad-halo:radial-gradient(circle at 78% 22%,#34D399 0%,#6D28D9 38%,#1E1B4B 82%);--d1:#1E1B4B;--d2:#6D28D9;--d3:#34D399;--d4:#34D399;--d5:#1E1B4B;--d6:#047857;--d7:#5B21B6;--d8:#34D399;--d9:#5B5880}
-html[data-model="2"] .lb-sheet{color:#1E1B4B}
-html[data-model="2"] .lb-sheet .sh-top{border-bottom:2px solid #E7E5F2}
-html[data-model="2"] .lb-sheet small{color:#5B5880}
-html[data-model="2"] .lb-sheet h2{color:#1E1B4B}
-html[data-model="2"] .lb-sheet .sh-top p{color:#5B21B6}
-html[data-model="2"] .lb-sheet thead th{background:#1E1B4B}
-html[data-model="2"] .lb-sheet tbody th{color:#5B21B6;border-bottom:1px solid #E7E5F2}
-html[data-model="2"] .lb-sheet tbody th i{background:#34D399;color:#1E1B4B}
-html[data-model="2"] .lb-sheet td{border-bottom:1px solid #E7E5F2}
-html[data-model="2"] .lb-sheet tr.pk td, html[data-model="2"] .lb-sheet tr.pk th{background:#ECFDF5}
-html[data-model="2"] .lb-sheet .tq{background:#F7F6FB}
-html[data-model="2"] .lb-sheet .tq em{color:#5B21B6}
-html[data-model="2"] .lb-sheet .bx{border:1.5px solid #E7E5F2}
-html[data-model="2"] .lb-sheet h5{color:#5B21B6}
-html[data-model="2"] .lb-sheet .sm{color:#5B5880}
-html[data-model="2"] .lb-sheet .mt{color:#C9C6DD}
-html[data-model="2"] .lb-sheet .sh-foot{color:#5B5880;border-top:1px solid #E7E5F2}
-html[data-model="2"] [style*="background:#0D1B3D"]{background:#1E1B4B!important}
-html[data-model="2"] [style*="background:#EEF4FF"]{background:#F7F6FB!important}
-html[data-model="2"] [style*="background:#FF7A1A"]{background:#34D399!important}
-html[data-model="2"] [style*="background:#FFF3E8"]{background:#ECFDF5!important}
-html[data-model="2"] [style*="color:#0D1B3D"]{color:#1E1B4B!important}
-html[data-model="2"] [style*="color:#1D4ED8"]{color:#5B21B6!important}
-html[data-model="2"] [style*="color:#4A5878"]{color:#5B5880!important}
-html[data-model="2"] [style*="color:#B9C9E8"]{color:#C9C6DD!important}
-html[data-model="2"] [fill="#0D1B3D" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#0D1B3D" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#0D1B3D" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#0A1530" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#0A1530" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#0A1530" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#16264D" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#16264D" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#16264D" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#1E3A8A" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#1E3A8A" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#1E3A8A" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#16306F" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#16306F" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#16306F" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#1B3A86" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#1B3A86" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#1B3A86" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#1B2D5C" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#1B2D5C" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#1B2D5C" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#13111A" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#13111A" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#13111A" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#1D1A2B" i]{fill:#1E1B4B}
-html[data-model="2"] [stroke="#1D1A2B" i]{stroke:#1E1B4B}
-html[data-model="2"] [stop-color="#1D1A2B" i]{stop-color:#1E1B4B}
-html[data-model="2"] [fill="#22345F" i]{fill:#2A2660}
-html[data-model="2"] [stroke="#22345F" i]{stroke:#2A2660}
-html[data-model="2"] [stop-color="#22345F" i]{stop-color:#2A2660}
-html[data-model="2"] [fill="#334A7A" i]{fill:#5B5880}
-html[data-model="2"] [stroke="#334A7A" i]{stroke:#5B5880}
-html[data-model="2"] [stop-color="#334A7A" i]{stop-color:#5B5880}
-html[data-model="2"] [fill="#4A5878" i]{fill:#5B5880}
-html[data-model="2"] [stroke="#4A5878" i]{stroke:#5B5880}
-html[data-model="2"] [stop-color="#4A5878" i]{stop-color:#5B5880}
-html[data-model="2"] [fill="#2563EB" i]{fill:#6D28D9}
-html[data-model="2"] [stroke="#2563EB" i]{stroke:#6D28D9}
-html[data-model="2"] [stop-color="#2563EB" i]{stop-color:#6D28D9}
-html[data-model="2"] [fill="#1D4ED8" i]{fill:#5B21B6}
-html[data-model="2"] [stroke="#1D4ED8" i]{stroke:#5B21B6}
-html[data-model="2"] [stop-color="#1D4ED8" i]{stop-color:#5B21B6}
-html[data-model="2"] [fill="#14B8A6" i]{fill:#34D399}
-html[data-model="2"] [stroke="#14B8A6" i]{stroke:#34D399}
-html[data-model="2"] [stop-color="#14B8A6" i]{stop-color:#34D399}
-html[data-model="2"] [fill="#0B7C70" i]{fill:#047857}
-html[data-model="2"] [stroke="#0B7C70" i]{stroke:#047857}
-html[data-model="2"] [stop-color="#0B7C70" i]{stop-color:#047857}
-html[data-model="2"] [fill="#0F766E" i]{fill:#047857}
-html[data-model="2"] [stroke="#0F766E" i]{stroke:#047857}
-html[data-model="2"] [stop-color="#0F766E" i]{stop-color:#047857}
-html[data-model="2"] [fill="#5EEAD4" i]{fill:#6EE7B7}
-html[data-model="2"] [stroke="#5EEAD4" i]{stroke:#6EE7B7}
-html[data-model="2"] [stop-color="#5EEAD4" i]{stop-color:#6EE7B7}
-html[data-model="2"] [fill="#5FD3C5" i]{fill:#6EE7B7}
-html[data-model="2"] [stroke="#5FD3C5" i]{stroke:#6EE7B7}
-html[data-model="2"] [stop-color="#5FD3C5" i]{stop-color:#6EE7B7}
-html[data-model="2"] [fill="#FF7A1A" i]{fill:#34D399}
-html[data-model="2"] [stroke="#FF7A1A" i]{stroke:#34D399}
-html[data-model="2"] [stop-color="#FF7A1A" i]{stop-color:#34D399}
-html[data-model="2"] [fill="#B54E00" i]{fill:#047857}
-html[data-model="2"] [stroke="#B54E00" i]{stroke:#047857}
-html[data-model="2"] [stop-color="#B54E00" i]{stop-color:#047857}
-html[data-model="2"] [fill="#C2410C" i]{fill:#047857}
-html[data-model="2"] [stroke="#C2410C" i]{stroke:#047857}
-html[data-model="2"] [stop-color="#C2410C" i]{stop-color:#047857}
-html[data-model="2"] [fill="#FFB26B" i]{fill:#A7F3D0}
-html[data-model="2"] [stroke="#FFB26B" i]{stroke:#A7F3D0}
-html[data-model="2"] [stop-color="#FFB26B" i]{stop-color:#A7F3D0}
-html[data-model="2"] [fill="#FFB37A" i]{fill:#A7F3D0}
-html[data-model="2"] [stroke="#FFB37A" i]{stroke:#A7F3D0}
-html[data-model="2"] [stop-color="#FFB37A" i]{stop-color:#A7F3D0}
-html[data-model="2"] [fill="#FFB466" i]{fill:#A7F3D0}
-html[data-model="2"] [stroke="#FFB466" i]{stroke:#A7F3D0}
-html[data-model="2"] [stop-color="#FFB466" i]{stop-color:#A7F3D0}
-html[data-model="2"] [fill="#F2B84B" i]{fill:#6EE7B7}
-html[data-model="2"] [stroke="#F2B84B" i]{stroke:#6EE7B7}
-html[data-model="2"] [stop-color="#F2B84B" i]{stop-color:#6EE7B7}
-html[data-model="2"] [fill="#E9C46A" i]{fill:#6EE7B7}
-html[data-model="2"] [stroke="#E9C46A" i]{stroke:#6EE7B7}
-html[data-model="2"] [stop-color="#E9C46A" i]{stop-color:#6EE7B7}
-html[data-model="2"] [fill="#EEF4FF" i]{fill:#F7F6FB}
-html[data-model="2"] [stroke="#EEF4FF" i]{stroke:#F7F6FB}
-html[data-model="2"] [stop-color="#EEF4FF" i]{stop-color:#F7F6FB}
-html[data-model="2"] [fill="#F1F5FF" i]{fill:#F7F6FB}
-html[data-model="2"] [stroke="#F1F5FF" i]{stroke:#F7F6FB}
-html[data-model="2"] [stop-color="#F1F5FF" i]{stop-color:#F7F6FB}
-html[data-model="2"] [fill="#DCE7FF" i]{fill:#EDE9FE}
-html[data-model="2"] [stroke="#DCE7FF" i]{stroke:#EDE9FE}
-html[data-model="2"] [stop-color="#DCE7FF" i]{stop-color:#EDE9FE}
-html[data-model="2"] [fill="#B9CDFB" i]{fill:#DDD6FE}
-html[data-model="2"] [stroke="#B9CDFB" i]{stroke:#DDD6FE}
-html[data-model="2"] [stop-color="#B9CDFB" i]{stop-color:#DDD6FE}
-html[data-model="2"] [fill="#8DB0F7" i]{fill:#A78BFA}
-html[data-model="2"] [stroke="#8DB0F7" i]{stroke:#A78BFA}
-html[data-model="2"] [stop-color="#8DB0F7" i]{stop-color:#A78BFA}
-html[data-model="2"] [fill="#A9BCE6" i]{fill:#C4B5FD}
-html[data-model="2"] [stroke="#A9BCE6" i]{stroke:#C4B5FD}
-html[data-model="2"] [stop-color="#A9BCE6" i]{stop-color:#C4B5FD}
-html[data-model="2"] [fill="#B9C8EA" i]{fill:#E7E5F2}
-html[data-model="2"] [stroke="#B9C8EA" i]{stroke:#E7E5F2}
-html[data-model="2"] [stop-color="#B9C8EA" i]{stop-color:#E7E5F2}
-html[data-model="2"] [fill="#C9D6F2" i]{fill:#E7E5F2}
-html[data-model="2"] [stroke="#C9D6F2" i]{stroke:#E7E5F2}
-html[data-model="2"] [stop-color="#C9D6F2" i]{stop-color:#E7E5F2}
-html[data-model="2"] [fill="#C9D6F5" i]{fill:#E7E5F2}
-html[data-model="2"] [stroke="#C9D6F5" i]{stroke:#E7E5F2}
-html[data-model="2"] [stop-color="#C9D6F5" i]{stop-color:#E7E5F2}
-html[data-model="2"] [fill="#9DB0DA" i]{fill:#A6A3C2}
-html[data-model="2"] [stroke="#9DB0DA" i]{stroke:#A6A3C2}
-html[data-model="2"] [stop-color="#9DB0DA" i]{stop-color:#A6A3C2}
-html[data-model="2"] [fill="#E7F8F5" i]{fill:#ECFDF5}
-html[data-model="2"] [stroke="#E7F8F5" i]{stroke:#ECFDF5}
-html[data-model="2"] [stop-color="#E7F8F5" i]{stop-color:#ECFDF5}
-html[data-model="2"] [fill="#C6EFE9" i]{fill:#D1FAE5}
-html[data-model="2"] [stroke="#C6EFE9" i]{stroke:#D1FAE5}
-html[data-model="2"] [stop-color="#C6EFE9" i]{stop-color:#D1FAE5}
-html[data-model="2"] [fill="#FFF3E8" i]{fill:#ECFDF5}
-html[data-model="2"] [stroke="#FFF3E8" i]{stroke:#ECFDF5}
-html[data-model="2"] [stop-color="#FFF3E8" i]{stop-color:#ECFDF5}
-html[data-model="2"] [fill="#FFE1C7" i]{fill:#D1FAE5}
-html[data-model="2"] [stroke="#FFE1C7" i]{stroke:#D1FAE5}
-html[data-model="2"] [stop-color="#FFE1C7" i]{stop-color:#D1FAE5}
-html[data-model="2"] [fill="#B9C9E8" i]{fill:#D4D1E6}
-html[data-model="2"] [stroke="#B9C9E8" i]{stroke:#D4D1E6}
-html[data-model="2"] [stop-color="#B9C9E8" i]{stop-color:#D4D1E6}
-html[data-model="2"] [fill="#D5E0F2" i]{fill:#E7E5F2}
-html[data-model="2"] [stroke="#D5E0F2" i]{stroke:#E7E5F2}
-html[data-model="2"] [stop-color="#D5E0F2" i]{stop-color:#E7E5F2}
-html[data-model="2"] [fill="#AEBBD6" i]{fill:#C9C6DD}
-html[data-model="2"] [stroke="#AEBBD6" i]{stroke:#C9C6DD}
-html[data-model="2"] [stop-color="#AEBBD6" i]{stop-color:#C9C6DD}
-html[data-model="2"] [fill="#8E9BB5" i]{fill:#8C89AB}
-html[data-model="2"] [stroke="#8E9BB5" i]{stroke:#8C89AB}
-html[data-model="2"] [stop-color="#8E9BB5" i]{stop-color:#8C89AB}
-html[data-model="2"] [fill="#9AA6BF" i]{fill:#8C89AB}
-html[data-model="2"] [stroke="#9AA6BF" i]{stroke:#8C89AB}
-html[data-model="2"] [stop-color="#9AA6BF" i]{stop-color:#8C89AB}
-html[data-model="2"] [fill="#8DA0C8" i]{fill:#8C89AB}
-html[data-model="2"] [stroke="#8DA0C8" i]{stroke:#8C89AB}
-html[data-model="2"] [stop-color="#8DA0C8" i]{stop-color:#8C89AB}
-html[data-model="2"] [fill="#6B80AD" i]{fill:#6E6B8F}
-html[data-model="2"] [stroke="#6B80AD" i]{stroke:#6E6B8F}
-html[data-model="2"] [stop-color="#6B80AD" i]{stop-color:#6E6B8F}
-html[data-model="2"] [fill="#C9D3E6" i]{fill:#E7E5F2}
-html[data-model="2"] [stroke="#C9D3E6" i]{stroke:#E7E5F2}
-html[data-model="2"] [stop-color="#C9D3E6" i]{stop-color:#E7E5F2}
+html[data-model="2"]{--navy-950:#15161C;--navy-900:#15161C;--navy-800:#15161C;--navy-700:#2D303B;--navy-600:#565A6B;--blue-50:#EEEAE0;--blue-100:#E4E4ED;--blue-200:#CCCFEF;--blue-300:#9DB0FF;--blue-500:#1E33D8;--blue-600:#1729B0;--blue-800:#15161C;--teal-50:#F6EEDF;--teal-100:#F6EBD3;--teal-300:#FFCB66;--teal-500:#FFB627;--teal-700:#1E33D8;--orange-50:#F6EEDF;--orange-100:#F6EBD3;--orange-300:#F7E4BC;--orange-500:#FFB627;--orange-700:#1E33D8;--ink-500:#565A6B;--ink-300:#C4C0B6;--ink-100:#D9D5CC;--grad-spectrum:linear-gradient(225deg,#15161C 0%,#1E33D8 50%,#FFB627 100%);--grad-depth:linear-gradient(225deg,#1E33D8 0%,#15161C 100%);--grad-ocean:linear-gradient(225deg,#1E33D8 0%,#FFB627 100%);--grad-glow:linear-gradient(225deg,#FFB627 0%,#F7E4BC 100%);--grad-night:linear-gradient(200deg,#15161C 0%,#15161C 100%);--grad-wash:linear-gradient(225deg,#EEEAE0 0%,#F6EEDF 55%,#F6EEDF 100%);--grad-halo:radial-gradient(circle at 78% 22%,#FFB627 0%,#1E33D8 38%,#15161C 82%);--d1:#15161C;--d2:#1E33D8;--d3:#FFB627;--d4:#FFB627;--d5:#15161C;--d6:#1E33D8;--d7:#1729B0;--d8:#FFB627;--d9:#565A6B}
+html[data-model="2"] .lb-sheet{color:#15161C}
+html[data-model="2"] .lb-sheet .sh-top{border-bottom:2px solid #D9D5CC}
+html[data-model="2"] .lb-sheet small{color:#565A6B}
+html[data-model="2"] .lb-sheet h2{color:#15161C}
+html[data-model="2"] .lb-sheet .sh-top p{color:#1729B0}
+html[data-model="2"] .lb-sheet thead th{background:#15161C}
+html[data-model="2"] .lb-sheet tbody th{color:#1729B0;border-bottom:1px solid #D9D5CC}
+html[data-model="2"] .lb-sheet tbody th i{background:#FFB627;color:#15161C}
+html[data-model="2"] .lb-sheet td{border-bottom:1px solid #D9D5CC}
+html[data-model="2"] .lb-sheet tr.pk td, html[data-model="2"] .lb-sheet tr.pk th{background:#F6EEDF}
+html[data-model="2"] .lb-sheet .tq{background:#EEEAE0}
+html[data-model="2"] .lb-sheet .tq em{color:#1729B0}
+html[data-model="2"] .lb-sheet .bx{border:1.5px solid #D9D5CC}
+html[data-model="2"] .lb-sheet h5{color:#1729B0}
+html[data-model="2"] .lb-sheet .sm{color:#565A6B}
+html[data-model="2"] .lb-sheet .mt{color:#C4C0B6}
+html[data-model="2"] .lb-sheet .sh-foot{color:#565A6B;border-top:1px solid #D9D5CC}
+html[data-model="2"] [style*="background:#0D1B3D"]{background:#15161C!important}
+html[data-model="2"] [style*="background:#EEF4FF"]{background:#EEEAE0!important}
+html[data-model="2"] [style*="background:#FF7A1A"]{background:#FFB627!important}
+html[data-model="2"] [style*="background:#FFF3E8"]{background:#F6EEDF!important}
+html[data-model="2"] [style*="color:#0D1B3D"]{color:#15161C!important}
+html[data-model="2"] [style*="color:#1D4ED8"]{color:#1729B0!important}
+html[data-model="2"] [style*="color:#4A5878"]{color:#565A6B!important}
+html[data-model="2"] [style*="color:#B9C9E8"]{color:#C4C0B6!important}
+html[data-model="2"] [fill="#0D1B3D" i]{fill:#15161C}
+html[data-model="2"] [stroke="#0D1B3D" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#0D1B3D" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#0A1530" i]{fill:#15161C}
+html[data-model="2"] [stroke="#0A1530" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#0A1530" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#16264D" i]{fill:#15161C}
+html[data-model="2"] [stroke="#16264D" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#16264D" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#1E3A8A" i]{fill:#15161C}
+html[data-model="2"] [stroke="#1E3A8A" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#1E3A8A" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#16306F" i]{fill:#15161C}
+html[data-model="2"] [stroke="#16306F" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#16306F" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#1B3A86" i]{fill:#15161C}
+html[data-model="2"] [stroke="#1B3A86" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#1B3A86" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#1B2D5C" i]{fill:#15161C}
+html[data-model="2"] [stroke="#1B2D5C" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#1B2D5C" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#13111A" i]{fill:#15161C}
+html[data-model="2"] [stroke="#13111A" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#13111A" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#1D1A2B" i]{fill:#15161C}
+html[data-model="2"] [stroke="#1D1A2B" i]{stroke:#15161C}
+html[data-model="2"] [stop-color="#1D1A2B" i]{stop-color:#15161C}
+html[data-model="2"] [fill="#22345F" i]{fill:#2D303B}
+html[data-model="2"] [stroke="#22345F" i]{stroke:#2D303B}
+html[data-model="2"] [stop-color="#22345F" i]{stop-color:#2D303B}
+html[data-model="2"] [fill="#334A7A" i]{fill:#565A6B}
+html[data-model="2"] [stroke="#334A7A" i]{stroke:#565A6B}
+html[data-model="2"] [stop-color="#334A7A" i]{stop-color:#565A6B}
+html[data-model="2"] [fill="#4A5878" i]{fill:#565A6B}
+html[data-model="2"] [stroke="#4A5878" i]{stroke:#565A6B}
+html[data-model="2"] [stop-color="#4A5878" i]{stop-color:#565A6B}
+html[data-model="2"] [fill="#2563EB" i]{fill:#1E33D8}
+html[data-model="2"] [stroke="#2563EB" i]{stroke:#1E33D8}
+html[data-model="2"] [stop-color="#2563EB" i]{stop-color:#1E33D8}
+html[data-model="2"] [fill="#1D4ED8" i]{fill:#1729B0}
+html[data-model="2"] [stroke="#1D4ED8" i]{stroke:#1729B0}
+html[data-model="2"] [stop-color="#1D4ED8" i]{stop-color:#1729B0}
+html[data-model="2"] [fill="#14B8A6" i]{fill:#FFB627}
+html[data-model="2"] [stroke="#14B8A6" i]{stroke:#FFB627}
+html[data-model="2"] [stop-color="#14B8A6" i]{stop-color:#FFB627}
+html[data-model="2"] [fill="#0B7C70" i]{fill:#1E33D8}
+html[data-model="2"] [stroke="#0B7C70" i]{stroke:#1E33D8}
+html[data-model="2"] [stop-color="#0B7C70" i]{stop-color:#1E33D8}
+html[data-model="2"] [fill="#0F766E" i]{fill:#1E33D8}
+html[data-model="2"] [stroke="#0F766E" i]{stroke:#1E33D8}
+html[data-model="2"] [stop-color="#0F766E" i]{stop-color:#1E33D8}
+html[data-model="2"] [fill="#5EEAD4" i]{fill:#FFCB66}
+html[data-model="2"] [stroke="#5EEAD4" i]{stroke:#FFCB66}
+html[data-model="2"] [stop-color="#5EEAD4" i]{stop-color:#FFCB66}
+html[data-model="2"] [fill="#5FD3C5" i]{fill:#FFCB66}
+html[data-model="2"] [stroke="#5FD3C5" i]{stroke:#FFCB66}
+html[data-model="2"] [stop-color="#5FD3C5" i]{stop-color:#FFCB66}
+html[data-model="2"] [fill="#FF7A1A" i]{fill:#FFB627}
+html[data-model="2"] [stroke="#FF7A1A" i]{stroke:#FFB627}
+html[data-model="2"] [stop-color="#FF7A1A" i]{stop-color:#FFB627}
+html[data-model="2"] [fill="#B54E00" i]{fill:#1E33D8}
+html[data-model="2"] [stroke="#B54E00" i]{stroke:#1E33D8}
+html[data-model="2"] [stop-color="#B54E00" i]{stop-color:#1E33D8}
+html[data-model="2"] [fill="#C2410C" i]{fill:#1E33D8}
+html[data-model="2"] [stroke="#C2410C" i]{stroke:#1E33D8}
+html[data-model="2"] [stop-color="#C2410C" i]{stop-color:#1E33D8}
+html[data-model="2"] [fill="#FFB26B" i]{fill:#F7E4BC}
+html[data-model="2"] [stroke="#FFB26B" i]{stroke:#F7E4BC}
+html[data-model="2"] [stop-color="#FFB26B" i]{stop-color:#F7E4BC}
+html[data-model="2"] [fill="#FFB37A" i]{fill:#F7E4BC}
+html[data-model="2"] [stroke="#FFB37A" i]{stroke:#F7E4BC}
+html[data-model="2"] [stop-color="#FFB37A" i]{stop-color:#F7E4BC}
+html[data-model="2"] [fill="#FFB466" i]{fill:#F7E4BC}
+html[data-model="2"] [stroke="#FFB466" i]{stroke:#F7E4BC}
+html[data-model="2"] [stop-color="#FFB466" i]{stop-color:#F7E4BC}
+html[data-model="2"] [fill="#F2B84B" i]{fill:#FFCB66}
+html[data-model="2"] [stroke="#F2B84B" i]{stroke:#FFCB66}
+html[data-model="2"] [stop-color="#F2B84B" i]{stop-color:#FFCB66}
+html[data-model="2"] [fill="#E9C46A" i]{fill:#FFCB66}
+html[data-model="2"] [stroke="#E9C46A" i]{stroke:#FFCB66}
+html[data-model="2"] [stop-color="#E9C46A" i]{stop-color:#FFCB66}
+html[data-model="2"] [fill="#EEF4FF" i]{fill:#EEEAE0}
+html[data-model="2"] [stroke="#EEF4FF" i]{stroke:#EEEAE0}
+html[data-model="2"] [stop-color="#EEF4FF" i]{stop-color:#EEEAE0}
+html[data-model="2"] [fill="#F1F5FF" i]{fill:#EEEAE0}
+html[data-model="2"] [stroke="#F1F5FF" i]{stroke:#EEEAE0}
+html[data-model="2"] [stop-color="#F1F5FF" i]{stop-color:#EEEAE0}
+html[data-model="2"] [fill="#DCE7FF" i]{fill:#E4E4ED}
+html[data-model="2"] [stroke="#DCE7FF" i]{stroke:#E4E4ED}
+html[data-model="2"] [stop-color="#DCE7FF" i]{stop-color:#E4E4ED}
+html[data-model="2"] [fill="#B9CDFB" i]{fill:#CCCFEF}
+html[data-model="2"] [stroke="#B9CDFB" i]{stroke:#CCCFEF}
+html[data-model="2"] [stop-color="#B9CDFB" i]{stop-color:#CCCFEF}
+html[data-model="2"] [fill="#8DB0F7" i]{fill:#9DB0FF}
+html[data-model="2"] [stroke="#8DB0F7" i]{stroke:#9DB0FF}
+html[data-model="2"] [stop-color="#8DB0F7" i]{stop-color:#9DB0FF}
+html[data-model="2"] [fill="#A9BCE6" i]{fill:#B4BBF2}
+html[data-model="2"] [stroke="#A9BCE6" i]{stroke:#B4BBF2}
+html[data-model="2"] [stop-color="#A9BCE6" i]{stop-color:#B4BBF2}
+html[data-model="2"] [fill="#B9C8EA" i]{fill:#D9D5CC}
+html[data-model="2"] [stroke="#B9C8EA" i]{stroke:#D9D5CC}
+html[data-model="2"] [stop-color="#B9C8EA" i]{stop-color:#D9D5CC}
+html[data-model="2"] [fill="#C9D6F2" i]{fill:#D9D5CC}
+html[data-model="2"] [stroke="#C9D6F2" i]{stroke:#D9D5CC}
+html[data-model="2"] [stop-color="#C9D6F2" i]{stop-color:#D9D5CC}
+html[data-model="2"] [fill="#C9D6F5" i]{fill:#D9D5CC}
+html[data-model="2"] [stroke="#C9D6F5" i]{stroke:#D9D5CC}
+html[data-model="2"] [stop-color="#C9D6F5" i]{stop-color:#D9D5CC}
+html[data-model="2"] [fill="#9DB0DA" i]{fill:#A9ABB5}
+html[data-model="2"] [stroke="#9DB0DA" i]{stroke:#A9ABB5}
+html[data-model="2"] [stop-color="#9DB0DA" i]{stop-color:#A9ABB5}
+html[data-model="2"] [fill="#E7F8F5" i]{fill:#F6EEDF}
+html[data-model="2"] [stroke="#E7F8F5" i]{stroke:#F6EEDF}
+html[data-model="2"] [stop-color="#E7F8F5" i]{stop-color:#F6EEDF}
+html[data-model="2"] [fill="#C6EFE9" i]{fill:#F6EBD3}
+html[data-model="2"] [stroke="#C6EFE9" i]{stroke:#F6EBD3}
+html[data-model="2"] [stop-color="#C6EFE9" i]{stop-color:#F6EBD3}
+html[data-model="2"] [fill="#FFF3E8" i]{fill:#F6EEDF}
+html[data-model="2"] [stroke="#FFF3E8" i]{stroke:#F6EEDF}
+html[data-model="2"] [stop-color="#FFF3E8" i]{stop-color:#F6EEDF}
+html[data-model="2"] [fill="#FFE1C7" i]{fill:#F6EBD3}
+html[data-model="2"] [stroke="#FFE1C7" i]{stroke:#F6EBD3}
+html[data-model="2"] [stop-color="#FFE1C7" i]{stop-color:#F6EBD3}
+html[data-model="2"] [fill="#B9C9E8" i]{fill:#C4C0B6}
+html[data-model="2"] [stroke="#B9C9E8" i]{stroke:#C4C0B6}
+html[data-model="2"] [stop-color="#B9C9E8" i]{stop-color:#C4C0B6}
+html[data-model="2"] [fill="#D5E0F2" i]{fill:#D9D5CC}
+html[data-model="2"] [stroke="#D5E0F2" i]{stroke:#D9D5CC}
+html[data-model="2"] [stop-color="#D5E0F2" i]{stop-color:#D9D5CC}
+html[data-model="2"] [fill="#AEBBD6" i]{fill:#C4C0B6}
+html[data-model="2"] [stroke="#AEBBD6" i]{stroke:#C4C0B6}
+html[data-model="2"] [stop-color="#AEBBD6" i]{stop-color:#C4C0B6}
+html[data-model="2"] [fill="#8E9BB5" i]{fill:#8A8D99}
+html[data-model="2"] [stroke="#8E9BB5" i]{stroke:#8A8D99}
+html[data-model="2"] [stop-color="#8E9BB5" i]{stop-color:#8A8D99}
+html[data-model="2"] [fill="#9AA6BF" i]{fill:#8A8D99}
+html[data-model="2"] [stroke="#9AA6BF" i]{stroke:#8A8D99}
+html[data-model="2"] [stop-color="#9AA6BF" i]{stop-color:#8A8D99}
+html[data-model="2"] [fill="#8DA0C8" i]{fill:#8A8D99}
+html[data-model="2"] [stroke="#8DA0C8" i]{stroke:#8A8D99}
+html[data-model="2"] [stop-color="#8DA0C8" i]{stop-color:#8A8D99}
+html[data-model="2"] [fill="#6B80AD" i]{fill:#5F6373}
+html[data-model="2"] [stroke="#6B80AD" i]{stroke:#5F6373}
+html[data-model="2"] [stop-color="#6B80AD" i]{stop-color:#5F6373}
+html[data-model="2"] [fill="#C9D3E6" i]{fill:#D9D5CC}
+html[data-model="2"] [stroke="#C9D3E6" i]{stroke:#D9D5CC}
+html[data-model="2"] [stop-color="#C9D3E6" i]{stop-color:#D9D5CC}

@@ -26,18 +26,18 @@ function svg(o){const G=o.compact?G0.n:G0.w,[bx,by,bs]=G.book,O2=`stroke="var(--
   const cards=days.map((d,i)=>{if(o.skip&&!d.has)return '';const g=geo(G,i),{w,h,k}=g;const dx=bx-g.x,dy=by+30*bs-g.y,fx=dx*g.c+dy*g.sn,fy=-dx*g.sn+dy*g.c;
     const body=d.has
       ?`<rect class="hw-cd" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${f1(13*k)}" fill="var(--hw-card)" ${O2}/>
-        <rect x="${f1(-w/2+8*k)}" y="${f1(-h/2+8*k)}" width="${f1(w-16*k)}" height="${f1(8*k)}" rx="${f1(4*k)}" fill="${d.q?'#047857':'#6D28D9'}"/>
+        <rect x="${f1(-w/2+8*k)}" y="${f1(-h/2+8*k)}" width="${f1(w-16*k)}" height="${f1(8*k)}" rx="${f1(4*k)}" fill="${d.q?'#1E33D8':'#1E33D8'}"/>
         <text class="hw-l" y="${f1(-h/2+46*k)}" font-size="${G.fs}">${d.l}</text>
         <rect x="${f1(-w/2+12*k)}" y="${f1(12*k)}" width="${f1(w-24*k)}" height="${f1(7*k)}" rx="${f1(3.5*k)}" fill="var(--hw-line)"/>
         <rect x="${f1(w/2-12*k-(w-24*k)*.56)}" y="${f1(27*k)}" width="${f1((w-24*k)*.56)}" height="${f1(7*k)}" rx="${f1(3.5*k)}" fill="var(--hw-line)"/>
-        <g transform="translate(${f1(-w/2+18*k)} ${f1(h/2-18*k)})"><g class="hw-ck"><circle r="${f1(9.5*k)}" fill="#34D399"/><path d="M${f1(-4.2*k)} ${f1(.4*k)}l${f1(3*k)} ${f1(3*k)} ${f1(5.4*k)}${f1(-6.4*k)}" fill="none" stroke="#0B3B2C" stroke-width="${f1(2.2*k)}" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-        <g transform="translate(${f1(g.ax)} ${f1(g.ay)})"><path class="hw-rb" d="M0 0H${f1(15*k)}V${f1(32*k)}L${f1(7.5*k)} ${f1(25.5*k)}L0 ${f1(32*k)}Z" fill="#34D399"/></g>`
+        <g transform="translate(${f1(-w/2+18*k)} ${f1(h/2-18*k)})"><g class="hw-ck"><circle r="${f1(9.5*k)}" fill="#FFB627"/><path d="M${f1(-4.2*k)} ${f1(.4*k)}l${f1(3*k)} ${f1(3*k)} ${f1(5.4*k)}${f1(-6.4*k)}" fill="none" stroke="#1A1200" stroke-width="${f1(2.2*k)}" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g transform="translate(${f1(g.ax)} ${f1(g.ay)})"><path class="hw-rb" d="M0 0H${f1(15*k)}V${f1(32*k)}L${f1(7.5*k)} ${f1(25.5*k)}L0 ${f1(32*k)}Z" fill="#FFB627"/></g>`
       :`<rect class="hw-cd" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${f1(13*k)}" fill="none" stroke="var(--hw-dash)" stroke-width="${G.sw}" stroke-dasharray="${f1(6*k)} ${f1(7*k)}" stroke-linecap="round"/>${d.l?`<text class="hw-l" y="${f1(-h/2+46*k)}" font-size="${G.fs}">${d.l}</text>`:''}`;
     return `<g transform="translate(${g.x} ${g.y}) rotate(${g.r})"><g class="hw-c${d.has?'':' off'}${i%2?' b':''}${i===on?' on first':''}" style="--i:${i};--fx:${f1(fx)}px;--fy:${f1(fy)}px" data-day="${i}" data-b="${f1(g.bm[0])},${f1(g.bm[1])},${g.r}"${d.has?` data-alpick="${esc(d.k)}" data-k="${esc(d.k)}" role="button" tabindex="-1" aria-label="${esc(d.t||'')}"`:''}><g class="hw-lift"><g class="hw-bob">${body}</g></g></g></g>`}).join('');
   const trails=days.map((d,i)=>{if(!d.has)return '';const g=geo(G,i),e=g.foot,q=46*g.k;return `<path d="M${bx} ${f1(by-14*bs)}C${bx} ${f1(by-72*bs)} ${f1(e[0]-q*g.sn)} ${f1(e[1]+q*g.c)} ${f1(e[0])} ${f1(e[1])}"/>`}).join('');
   const tg=on>=0?geo(G,on):null,k=G.cw/88,PL='M-128 21C-98 15-54 17-22 29M-128 39C-98 33-54 35-22 47M-128 57C-98 51-54 53-22 65';
   const book=`<g transform="translate(${bx} ${by}) scale(${bs})"><g class="hw-book">
-    <path d="M-160 15C-104 4-44 7 0 25C44 7 104 4 160 15V104C104 93 44 96 0 114C-44 96-104 93-160 104Z" fill="#6D28D9" ${O}/>
+    <path d="M-160 15C-104 4-44 7 0 25C44 7 104 4 160 15V104C104 93 44 96 0 114C-44 96-104 93-160 104Z" fill="#1E33D8" ${O}/>
     <path d="M0 10C-40-8-100-10-150 0V88C-100 78-40 80 0 98Z" fill="#FFFFFF" ${O}/><path d="M0 10C40-8 100-10 150 0V88C100 78 40 80 0 98Z" fill="#FFFFFF" ${O}/>
     <path d="${PL}M22 29C54 17 98 15 128 21M22 47C54 35 98 33 128 39M22 65C54 53 98 51 128 57" fill="none" stroke="var(--hw-line)" stroke-width="5" stroke-linecap="round"/>
     <g class="hw-page"><path d="M0 10C-40-8-100-10-150 0V88C-100 78-40 80 0 98Z" fill="#FFFFFF" ${O}/><path d="${PL}" fill="none" stroke="var(--hw-line)" stroke-width="5" stroke-linecap="round"/></g></g></g>`;
@@ -45,7 +45,7 @@ function svg(o){const G=o.compact?G0.n:G0.w,[bx,by,bs]=G.book,O2=`stroke="var(--
   return `<svg class="hw${o.intro?' is-intro':''}${on<0?' none':''}" viewBox="${G.vb}" role="img" aria-label="${o.label}" style="--lift:${G.lift}px;--sx:${f1(sx)}px;--sy:${f1(sy)}px;--bx:${tg?f1(tg.bm[0]):f1(sx)}px;--by:${tg?f1(tg.bm[1]):f1(sy)}px;--br:${tg?tg.r:0}deg">
   ${G.stage}${G.rings.map(r=>spark(r[0],r[1],r[2],r[3])).join('')}
   <g class="hw-tr" fill="none" stroke="var(--hw-dash)" stroke-width="${G.sw}" stroke-dasharray="2 9" stroke-linecap="round">${trails}</g>${trails?`<circle class="hw-src" cx="${bx}" cy="${f1(by-14*bs)}" r="${f1(4.2*bs+1)}" fill="var(--hw-dash)"/>`:''}
-  ${book}${cards}<path class="hw-fly" d="M0 0H${f1(15*k)}V${f1(32*k)}L${f1(7.5*k)} ${f1(25.5*k)}L0 ${f1(32*k)}Z" fill="#34D399"/></svg>`}
+  ${book}${cards}<path class="hw-fly" d="M0 0H${f1(15*k)}V${f1(32*k)}L${f1(7.5*k)} ${f1(25.5*k)}L0 ${f1(32*k)}Z" fill="#FFB627"/></svg>`}
 
 /* بطاقات الأسبوع من بيانات الصفحة: الجدول إن وُجد، وإلا حصص الأسبوع بترتيبها */
 function model(st){const ids=(st.Ls||[]).map(x=>x.id),sel=st.L?st.L.id:'';

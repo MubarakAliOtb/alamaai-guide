@@ -28,19 +28,19 @@ def cover_html(logo_svg):
 @font-face{{font-family:Alm;src:url('{BASE}fonts/AlmSansArabic-Bold.woff2');font-weight:700}}
 @font-face{{font-family:AlmD;src:url('{BASE}fonts/m2d-alm-400.woff2');font-weight:400;unicode-range:U+0660-0669}}
 @page{{size:A4;margin:0}}*{{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-body{{width:210mm;height:297mm;background:#1E1B4B;color:#fff;font-family:AlmD,Alm,sans-serif;position:relative;overflow:hidden}}
+body{{width:210mm;height:297mm;background:#15161C;color:#fff;font-family:AlmD,Alm,sans-serif;position:relative;overflow:hidden}}
 .dots{{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.07) 1.6px,transparent 2.2px);background-size:9mm 9mm}}
-.c1{{position:absolute;width:150mm;height:150mm;border-radius:50%;background:#2A2660;left:-55mm;top:-50mm}}
-.c2{{position:absolute;width:70mm;height:70mm;border-radius:50%;background:#34D399;opacity:.9;left:22mm;top:58mm}}
-.c3{{position:absolute;width:40mm;height:40mm;border-radius:12mm;background:#A78BFA;left:70mm;top:28mm;transform:rotate(12deg)}}
+.c1{{position:absolute;width:150mm;height:150mm;border-radius:50%;background:#2D303B;left:-55mm;top:-50mm}}
+.c2{{position:absolute;width:70mm;height:70mm;border-radius:50%;background:#FFB627;opacity:.9;left:22mm;top:58mm}}
+.c3{{position:absolute;width:40mm;height:40mm;border-radius:12mm;background:#9DB0FF;left:70mm;top:28mm;transform:rotate(12deg)}}
 .in{{position:absolute;right:20mm;left:20mm;bottom:28mm}}
 .logo{{display:flex;align-items:center;gap:4mm;font-weight:700;font-size:15pt;margin-bottom:22mm}}
 .logo svg{{width:15mm;height:15mm}}
 .logo small{{display:block;font-weight:400;font-size:10pt;color:#C9C5EA}}
-.tag{{display:inline-block;background:#34D399;color:#14123A;font-weight:700;font-size:12pt;padding:2.2mm 6mm;border-radius:99px;margin-bottom:7mm}}
+.tag{{display:inline-block;background:#FFB627;color:#0E0F14;font-weight:700;font-size:12pt;padding:2.2mm 6mm;border-radius:99px;margin-bottom:7mm}}
 h1{{font-size:44pt;line-height:1.2;margin-bottom:7mm}}
 p{{font-size:13pt;line-height:1.75;color:#DDD9F5;max-width:150mm}}
-.rule{{height:1.4mm;width:60mm;background:#34D399;border-radius:1mm;margin:12mm 0 7mm}}
+.rule{{height:1.4mm;width:60mm;background:#FFB627;border-radius:1mm;margin:12mm 0 7mm}}
 .by{{font-size:11pt;color:#C9C5EA;line-height:1.8}}.by b{{color:#fff}}
 </style></head><body><div class="dots"></div><div class="c1"></div><div class="c3"></div><div class="c2"></div>
 <div class="in"><div class="logo">{logo_svg}<div>دليل المعلم الألمعي<small>التربية الإسلامية والقرآن الكريم للموهوبين</small></div></div>
@@ -49,7 +49,7 @@ p{{font-size:13pt;line-height:1.75;color:#DDD9F5;max-width:150mm}}
 <div class="rule"></div><div class="by">جمع وتطوير: <b>أ. مبارك علي العتيبي</b><br>مدرسة الموهوبين المتوسطة بنين 1 · دولة الكويت · نوفمبر 2026</div></div></body></html>'''
 
 def main():
-    logo = open('m2/logo.svg', encoding='utf-8').read()
+    logo = open('m2/mk-logo.svg', encoding='utf-8').read()
     init = "try{localStorage.setItem('dms:theme',JSON.stringify('light'))}catch(e){}"
     with sync_playwright() as p:
         b = p.chromium.launch(); c = b.new_context(viewport={'width': 1100, 'height': 900}, service_workers='block'); c.add_init_script(init)
@@ -63,7 +63,7 @@ def main():
     doc = pymupdf.open(stream=cover, filetype='pdf'); doc.insert_pdf(pymupdf.open(stream=body, filetype='pdf'))
     os.makedirs('/tmp/lxdpdf', exist_ok=True)
     reg = ttf('fonts/AlmSansArabic-Regular.woff2', '/tmp/lxdpdf/alm.ttf')
-    css = f"@font-face{{font-family:alm;src:url({reg})}} *{{font-family:alm;color:#5B5880;font-size:8.5pt}} p{{margin:0}}"
+    css = f"@font-face{{font-family:alm;src:url({reg})}} *{{font-family:alm;color:#565A6B;font-size:8.5pt}} p{{margin:0}}"
     arch = pymupdf.Archive('/tmp/lxdpdf')
     for i in range(1, len(doc)):
         pgp = doc[i]; W, H = pgp.rect.width, pgp.rect.height
