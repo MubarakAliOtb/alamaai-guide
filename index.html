@@ -19112,10 +19112,10 @@ const FD_SURA={'القلم':['مكية',52],'المدثر':['مكية',56],'ال
 function fdLoadZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.integrity='sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG';sc.crossOrigin='anonymous';sc.onload=()=>ok(window.JSZip);sc.onerror=no;document.head.appendChild(sc)})}
 const fdMin=n=>ar(n)+(n>=3&&n<=10?' دقائق':' دقيقة');
 const xe=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const FD_DT={g:{hd:'6D28D9',lb:'F5F3FF',cl:'FFFFFF',bd:'DDD6FE',f:'Alm Sans Arabic'}};let fdDT=FD_DT.g;/* التصميم البسيط لكل ملفات Word: رأس الجدول بنفسجي بنص أبيض، والتسميات بصبغة فاتحة، والنص نيلي، والفقرات كلها من اليمين */
+const FD_DT={g:{hd:'1E33D8',lb:'ECEAEC',cl:'FFFFFF',bd:'CCCFEF',f:'Alm Sans Arabic'}};let fdDT=FD_DT.g;/* التصميم البسيط لكل ملفات Word: رأس الجدول بنفسجي بنص أبيض، والتسميات بصبغة فاتحة، والنص نيلي، والفقرات كلها من اليمين */
 function xr(t,o){o=o||{};const lines=(window.m2Num?m2Num(String(t||'')):String(t||'')).split('\n');return lines.map((ln,i)=>`<w:r><w:rPr><w:rFonts w:ascii="${fdDT.f}" w:hAnsi="${fdDT.f}" w:cs="${fdDT.f}"/>${o.b?'<w:b/><w:bCs/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/><w:rtl/></w:rPr>${i?'<w:br/>':''}<w:t xml:space="preserve">${xe(ln)}</w:t></w:r>`).join('')}
 function xp(t,o){o=o||{};return `<w:p><w:pPr><w:bidi/><w:spacing w:before="20" w:after="20"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${xr(t,o)}</w:p>`}
-function xc(content,o){o=o||{};const fill=o.h?fdDT.hd:o.l?fdDT.lb:fdDT.cl;return `<w:tc><w:tcPr>${o.w?`<w:tcW w:w="${o.w}" w:type="dxa"/>`:''}${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/><w:vAlign w:val="center"/></w:tcPr>${(Array.isArray(content)?content:[content]).map(x=>xp(x,{b:o.h||o.l||o.b,c:o.h?'FFFFFF':'1E1B4B',jc:undefined,sz:o.sz})).join('')}</w:tc>`}
+function xc(content,o){o=o||{};const fill=o.h?fdDT.hd:o.l?fdDT.lb:fdDT.cl;return `<w:tc><w:tcPr>${o.w?`<w:tcW w:w="${o.w}" w:type="dxa"/>`:''}${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/><w:vAlign w:val="center"/></w:tcPr>${(Array.isArray(content)?content:[content]).map(x=>xp(x,{b:o.h||o.l||o.b,c:o.h?'FFFFFF':'15161C',jc:undefined,sz:o.sz})).join('')}</w:tc>`}
 function xt(rows,grid){const B='<w:top w:val="single" w:sz="4" w:color="E0D3B4"/><w:left w:val="single" w:sz="4" w:color="E0D3B4"/><w:bottom w:val="single" w:sz="4" w:color="E0D3B4"/><w:right w:val="single" w:sz="4" w:color="E0D3B4"/><w:insideH w:val="single" w:sz="4" w:color="E0D3B4"/><w:insideV w:val="single" w:sz="4" w:color="E0D3B4"/>';
   return `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${B.replace(/E0D3B4/g,fdDT.bd)}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${grid.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.map((r,i)=>`<w:tr>${i?'<w:trPr><w:trHeight w:val="620"/></w:trPr>':''}${r}</w:tr>`).join('')}</w:tbl><w:p/>`}
 /* ---- قالبا التحضير الرسميان كما أرسلهما المعلم: البنية نفسها صفًّا صفًّا وخلية خلية، بهوية «الموهوب العبقري» ----
@@ -19123,7 +19123,7 @@ function xt(rows,grid){const B='<w:top w:val="single" w:sz="4" w:color="E0D3B4"/
    القرآن الكريم: خمسة جداول عمودية في صفحتين (التاريخ، وبيانات الدرس، والأنشطة ١–٣، ثم النشاط ٤ والتقويم، والصف الأخير).
    تُرسم الجداول من اليمين (bidiVisual)، فترتيب الخلايا هنا هو ترتيبها المرئي في Word من اليمين إلى اليسار. */
 const FD_TPC={ink:'0D1B3D',lab:'1D4ED8',ti:'DCE7FF'};
-const FD_TPC1={...FD_TPC};function fdTpcSync(){Object.assign(FD_TPC,window.almModel&&almModel()===2?{ink:'1E1B4B',lab:'6D28D9',ti:'EDE9FE'}:FD_TPC1)}fdTpcSync();addEventListener('almmodel',fdTpcSync);
+const FD_TPC1={...FD_TPC};function fdTpcSync(){Object.assign(FD_TPC,window.almModel&&almModel()===2?{ink:'15161C',lab:'1E33D8',ti:'E4E4ED'}:FD_TPC1)}fdTpcSync();addEventListener('almmodel',fdTpcSync);
 const tpMin=n=>n===1?'دقيقة واحدة':n===2?'دقيقتان':fdMin(n);
 function tpRun(parts,o){return (Array.isArray(parts)?parts:[parts]).filter(p=>p!==''&&p!=null).map(p=>{const lb=typeof p==='object';return xr(lb?p.l:p,{b:o.b||lb,c:o.c||(lb?FD_TPC.lab:FD_TPC.ink),sz:o.sz})}).join('')}
 function tpPar(parts,o){o=o||{};return `<w:p><w:pPr>${o.kn?'<w:keepNext/>':''}<w:bidi/><w:spacing w:before="20" w:after="20"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${tpRun(parts,o)}</w:p>`}
@@ -19226,20 +19226,20 @@ async function fdDocx(sections){const JSZip=await fdLoadZip();let body='';sectio
   z.file('word/fontTable.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:font w:name="'+fdDT.f+'"><w:altName w:val="Tahoma"/><w:charset w:val="B2"/><w:family w:val="swiss"/><w:pitch w:val="variable"/></w:font><w:font w:name="Tahoma"><w:panose1 w:val="020B0604030504040204"/><w:charset w:val="00"/><w:family w:val="swiss"/><w:pitch w:val="variable"/></w:font></w:fonts>');
   z.file('word/document.xml',doc);return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
 /* fdSaveBlob: انتقلت إلى قسم «حفظ الملفات» (v89) */
-const xh=(t,sz)=>xp(t,{b:1,sz:sz||28,c:'1E1B4B'});
+const xh=(t,sz)=>xp(t,{b:1,sz:sz||28,c:'15161C'});
 async function fdExportDocx(){fdDT=FD_DT.g;const key=fdPlanKey||($('[data-plsel]')||{}).value;const d=fdPlanDoc(key);if(!d)return;try{fdSaveBlob(await fdDocx([d]),d.name,'حُفظ ملف التحضير')}catch(e){toast('تعذّر تجهيز الملف. تحقّق من اتصال الإنترنت ثم أعد المحاولة.')}}
 async function fdExportBook(){fdDT=FD_DT.g;const keys=Object.keys(fdPrefs.pl||{}).filter(k=>fdLessonOf(k)&&Object.values(fdPrefs.pl[k]||{}).some(v=>String(v).trim()));
   if(!keys.length){toast('لم تُعِدّ مخططًا بعد');return}
   keys.sort((a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]});
   const docs=keys.map(fdPlanDoc).filter(Boolean);const cw=fdCW(false);
   const idx=xt([[xc('الأسبوع',{h:1,w:Math.round(cw*.2)}),xc('المادة',{h:1,w:Math.round(cw*.15)}),xc('الحصة',{h:1,w:Math.round(cw*.5)}),xc('الصف',{h:1,w:Math.round(cw*.15)})].join(''),...docs.map(d=>[xc(FD_WK[d.wi],{w:Math.round(cw*.2)}),xc(d.L[0],{w:Math.round(cw*.15)}),xc(d.L[2],{w:Math.round(cw*.5)}),xc(FD_GRN[d.gi],{w:Math.round(cw*.15)})].join(''))],[.2,.15,.5,.15].map(x=>Math.round(cw*x)));
-  const cover={land:false,body:'<w:p/><w:p/><w:p/>'+xp('دفتر التحضير',{b:1,sz:56,c:'1E1B4B'})+xp('التربية الإسلامية والقرآن الكريم',{sz:30})+xp('الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧',{sz:24})+'<w:p/>'+xp('اسم المعلم: ................................................',{sz:24})+xp('عدد الحصص: '+ar(docs.length),{sz:22})+'<w:p/>'+xh('الفهرس',26)+idx};
+  const cover={land:false,body:'<w:p/><w:p/><w:p/>'+xp('دفتر التحضير',{b:1,sz:56,c:'15161C'})+xp('التربية الإسلامية والقرآن الكريم',{sz:30})+xp('الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧',{sz:24})+'<w:p/>'+xp('اسم المعلم: ................................................',{sz:24})+xp('عدد الحصص: '+ar(docs.length),{sz:22})+'<w:p/>'+xh('الفهرس',26)+idx};
   try{fdSaveBlob(await fdDocx([cover,...docs]),'دفتر-التحضير.docx','حُفظ دفتر التحضير')}catch(e){toast('تعذّر تجهيز الملف. تحقّق من اتصال الإنترنت ثم أعد المحاولة.')}}
 /* ---- PowerPoint ---- */
 /* عرض PowerPoint بالتصميم البسيط: خلفية بيضاء وثلاثة ألوان وخط واحد */
 async function fdExportPptxM2(PG,L,sv,gi){const p=new PG();p.layout='LAYOUT_WIDE';p.rtlMode=true;
-  /* نموذج 2 البسيط: خلفية بيضاء، ونيلي للنص، وبنفسجي للعنوان الفرعي والخط، ونعناعي لشارة الوقت وحدها؛ بلا ظلال ولا حدود */
-  const F='Tahoma',INK='1E1B4B',INK2='5B5880',PRI='6D28D9',PRI50='F5F3FF',ACC100='D1FAE5',ACCI='047857',SUNK='F7F6FB';
+  /* نموذج 2 البسيط: خلفية بيضاء، وحبر للنص، وأزرق القلم للعنوان الفرعي والخط، وكهرماني لشارة الوقت وحدها؛ بلا ظلال ولا حدود */
+  const F='Tahoma',INK='15161C',INK2='565A6B',PRI='1E33D8',PRI50='ECEAEC',ACC100='F6EBD3',ACCI='1E33D8',SUNK='EEEAE0';
   const D=x=>typeof x==='string'?m2Digits(x):Array.isArray(x)?x.map(o=>({...o,text:m2Digits(o.text)})):x;
   const T=(sl,t,o)=>sl.addText(D(t),{fontFace:F,rtlMode:true,lang:'ar-KW',align:'right',color:INK,...o});
   const rr=(sl,x,y,w,h,fill,r)=>sl.addShape(p.ShapeType.roundRect,{x,y,w,h,rectRadius:r||.2,fill:{color:fill},line:{color:fill,width:0}});
@@ -19299,7 +19299,7 @@ function fdSpecCalc(){const g=fdGr();const sv=fdPrefs.spec||{};const W=FD_PLANS[
   const cells=[];rows.forEach(([k,w])=>pc.forEach(p=>cells.push(tot*(w/wsum)*(p/100))));let fl=cells.map(Math.floor);let rem=tot-fl.reduce((a,b)=>a+b,0);cells.map((v,i)=>[v-Math.floor(v),i]).sort((a,b)=>b[0]-a[0]).slice(0,Math.max(0,rem)).forEach(([,i])=>fl[i]++);return {g,rows,fl,tot}}
 async function fdExportExam(){fdDT=FD_DT.g;const {g,rows,fl,tot}=fdSpecCalc();if(!rows.length){toast('اختر دروس الاختبار أولًا');return}const cw=fdCW(false);const LV=['تذكّر وفهم','تطبيق','تحليل وتقويم'];const ORD=['أولًا','ثانيًا','ثالثًا'];const deg=n=>n===1?'درجة واحدة':n===2?'درجتان':ar(n)+(n<=10?' درجات':' درجة');
   const head=xt([[xc('الاسم: ',{w:Math.round(cw*.4)}),xc('الصف: ',{w:Math.round(cw*.2)}),xc('التاريخ: ',{w:Math.round(cw*.2)}),xc('الدرجة:  ..... / '+ar(tot),{w:Math.round(cw*.2),b:1})].join('')],[.4,.2,.2,.2].map(x=>Math.round(cw*x)));
-  let body=xp('اختبار قصير · التربية الإسلامية · الصف '+FD_GRN[g],{b:1,sz:32,c:'1E1B4B'})+head+xp('أجب عن الأسئلة الآتية، واكتب الدليل حيث يُطلب.',{sz:22});
+  let body=xp('اختبار قصير · التربية الإسلامية · الصف '+FD_GRN[g],{b:1,sz:32,c:'15161C'})+head+xp('أجب عن الأسئلة الآتية، واكتب الدليل حيث يُطلب.',{sz:22});
   LV.forEach((lv,c)=>{const sum=rows.reduce((a,_,r)=>a+fl[r*3+c],0);if(!sum)return;body+=xh(ORD[c]+': '+lv+' ('+deg(sum)+')',26);
     rows.forEach(([k],r)=>{const m=fl[r*3+c];if(!m)return;body+=xp('سؤال من درس «'+k+'» ('+deg(m)+'):',{b:1,sz:22});body+=xp('..........................................................................................................................',{sz:22,c:'9AA6BF'}).repeat(c===2?4:3)})});
   const spec=xt([[xc('الدرس',{h:1}),...LV.map(x=>xc(x,{h:1})),xc('المجموع',{h:1})].join(''),...rows.map(([k],r)=>{const v=fl.slice(r*3,r*3+3);return [xc(k,{l:1}),...v.map(x=>xc(ar(x))),xc(ar(v.reduce((a,b)=>a+b,0)),{b:1})].join('')})],[.36,.16,.16,.16,.16].map(x=>Math.round(cw*x)));
@@ -19317,7 +19317,7 @@ function fdRubHTML(){const sv=fdPrefs.rub||{};const sel=sv.sel||['fahm','diqqa',
 function fdRubRows(){const sv=fdPrefs.rub||{};const sel=sv.sel||['fahm','diqqa','tanzim','ard','iltizam'];return FD_RUB.filter(r=>sel.includes(r[0]))}
 async function fdRubDocx(){fdDT=FD_DT.g;const sv=fdPrefs.rub||{};const rows=fdRubRows();const cw=fdCW(true);const g=[.2,.2,.2,.2,.2].map(x=>Math.round(cw*x));
   const t=xt([[xc('المعيار',{h:1,w:g[0]}),...FD_RUBL.map((x,i)=>xc(x,{h:1,w:g[i+1]}))].join(''),...rows.map(([k,n,d])=>[xc(n,{l:1,w:g[0]}),...d.map((x,i)=>xc(x,{w:g[i+1]}))].join('')),[xc('المجموع',{l:1,w:g[0]}),xc('..... من '+ar(rows.length*4),{w:g[1]+g[2]+g[3]+g[4],span:4})].join('')],g);
-  const body=xp('سلّم التقدير'+(sv.task?' · '+sv.task:''),{b:1,sz:32,c:'1E1B4B'})+xp('الاسم: ................................   الصف: ..........',{sz:22})+t;
+  const body=xp('سلّم التقدير'+(sv.task?' · '+sv.task:''),{b:1,sz:32,c:'15161C'})+xp('الاسم: ................................   الصف: ..........',{sz:22})+t;
   try{fdSaveBlob(await fdDocx([{land:true,body}]),'سلم-تقدير.docx','حُفظ سلّم التقدير')}catch(e){toast('تعذّر تجهيز الملف. تحقّق من اتصال الإنترنت ثم أعد المحاولة.')}}
 /* ---- hifz record (Excel) ---- */
 /* v101: SheetJS 0.20.3 من lib/ في الموقع نفسه، وإلا فالملف نفسه من jsDelivr (حزمة @e965/xlsx المطابقة للرسمي)، بالتوقيع نفسه */
@@ -19371,7 +19371,7 @@ function fdWsSheet(){const w=fdWs();let n=0;return `<section class="ps">${fdShee
   if(b.k==='tf'){n++;return `<div class="ws-q"><p><b>${ar(n)}.</b> ضع علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام الخطأ:</p>${L.map(x=>`<p class="ws-tf"><span>(&nbsp;&nbsp;&nbsp;)</span>${esc(x)}</p>`).join('')}</div>`}
   if(b.k==='tbl'){const H=(L[0]||'').split('|').map(x=>x.trim()).filter(Boolean);const r=Math.max(1,Math.min(12,+b.n||3));return `<table class="ws-t"><thead><tr>${H.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${`<tr>${H.map(()=>'<td></td>').join('')}</tr>`.repeat(r)}</tbody></table>`}
   if(b.k==='draw')return `<div class="ws-draw"><b>${esc(v)}</b></div>`;return ''}).join('')}${fdSheetFoot}</section>`}
-function fdWsDocxBody(){fdDT=FD_DT.g;const w=fdWs();const cw=fdCW(false);let n=0;const LN='..........................................................................................................................';let body=xp(w.t||'ورقة عمل',{b:1,sz:32,c:'1E1B4B'})+xp('الاسم: ................................   الصف: ..........   التاريخ: ..........',{sz:22});
+function fdWsDocxBody(){fdDT=FD_DT.g;const w=fdWs();const cw=fdCW(false);let n=0;const LN='..........................................................................................................................';let body=xp(w.t||'ورقة عمل',{b:1,sz:32,c:'15161C'})+xp('الاسم: ................................   الصف: ..........   التاريخ: ..........',{sz:22});
   w.b.forEach(b=>{const v=String(b.v||'');const L=v.split('\n').map(x=>x.trim()).filter(Boolean);
     if(b.k==='ins')body+=xp(v,{b:1,sz:22});else if(b.k==='txt')body+=xt([xc(v,{l:1,w:cw})],[cw]);
     else if(b.k==='q'){n++;body+=xp(ar(n)+'. '+v,{b:1,sz:22})+xp(LN,{sz:22,c:'9AA6BF'}).repeat(Math.max(1,Math.min(12,+b.n||3)))}
@@ -19393,7 +19393,7 @@ const FD_ADM=[
  ['rep','تقرير دوري عن متعلّم',false,[['المتعلّم والصف والفترة',1],['نقاط القوة، مع شاهد لكل نقطة',4],['ما يحتاج إلى تطوير، مع شاهد',3],['منتجاته في الملف التراكمي',3],['هدفان للفترة القادمة',2],['ملاحظات المعلم',2]],null,'كل حكم في التقرير معه شاهد: منتج، أو ملاحظة مؤرخة، أو درجة.'],
  ['prj','سجل الإشراف على المشروع',true,[['عنوان المشروع وسؤاله',1],['أعضاء الفريق',1]],{c:['التاريخ','المرحلة','ما أُنجز','العقبات','الخطوة التالية','توقيع المشرف'],w:[.1,.14,.24,.2,.2,.12],n:6,h:900},'جلسة إشراف قصيرة كل أسبوع أو أسبوعين.']];
 function fdAdmSheet(F){const [id,t,land,rows,tb,tip]=F;return `<section class="ps${land?' land':''}">${`<header class="ps-h"><div><b>${esc(t)}</b></div></header>`}<table class="adm-t">${rows.map(([l,h])=>`<tr><th>${esc(l)}</th><td style="height:${h*1.9}em"></td></tr>`).join('')}</table>${tb?`<table class="adm-t adm-g"><thead><tr>${tb.c.map((x,i)=>`<th style="width:${tb.w[i]*100}%">${esc(x)}</th>`).join('')}</tr></thead><tbody>${`<tr>${tb.c.map(()=>`<td style="height:${tb.h/180}em"></td>`).join('')}</tr>`.repeat(tb.n)}</tbody></table>`:''}${fdSheetFoot}</section>`}
-function fdAdmDocx(F){fdDT=FD_DT.g;const [id,t,land,rows,tb]=F;const cw=fdCW(land);let body=xp(t,{b:1,sz:32,c:'1E1B4B'});const g=[Math.round(cw*.28),cw-Math.round(cw*.28)];
+function fdAdmDocx(F){fdDT=FD_DT.g;const [id,t,land,rows,tb]=F;const cw=fdCW(land);let body=xp(t,{b:1,sz:32,c:'15161C'});const g=[Math.round(cw*.28),cw-Math.round(cw*.28)];
   body+=xt(rows.map(([l,h])=>`<w:tc><w:tcPr><w:tcW w:w="${g[0]}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${fdDT.lb}"/><w:vAlign w:val="center"/></w:tcPr>${xp(l,{b:1})}</w:tc><w:tc><w:tcPr><w:tcW w:w="${g[1]}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/></w:tcPr>${'<w:p/>'.repeat(h)}</w:tc>`),g);
   if(tb){const gw=tb.w.map(x=>Math.round(cw*x));body+=xt([tb.c.map((x,i)=>xc(x,{h:1,w:gw[i]})).join(''),...Array.from({length:tb.n},()=>tb.c.map((_,i)=>`<w:tc><w:tcPr><w:tcW w:w="${gw[i]}" w:type="dxa"/></w:tcPr>${'<w:p/>'.repeat(Math.max(1,Math.round(tb.h/400)))}</w:tc>`).join(''))],gw)}
   return {land,body}}
@@ -22455,7 +22455,7 @@ function qzDocItem(o,t,n,cw,nom,vert){const q=o.q;const num=ar(n)+') ';let b='';
 function qzDocAns(o,t){const q=o.q,T=qzT;if(t==='mcq')return `(${QZ_L[o.a]}) ${T(o.opts[o.a])}`;if(t==='tf')return q.a?'(✓)':'(×)'+(/^\s*الصواب/.test(q.why||'')?' '+T(q.why):'');if(t==='fill')return T(q.opts[q.a]);if(t==='term'||t==='fillw')return T(q.ans||'');if(t==='list')return ((q.pts||[]).length>3?'أي ثلاث مما يأتي، ولكل نقطة درجة: ':'لكل نقطة درجة: ')+(q.pts||[]).map(T).join('؛ ');if(t==='match')return 'أرقام المجموعة (ب) بترتيبها: '+o.right.map((x,j)=>ar(o.key.indexOf(j)+1)).join('، ');if(t==='order')return o.shown.map((x,j)=>ar(o.key[j]+1)).join(' · ');return T(q.ans||'')}
 async function qzDocx(){const Q=TK.qz;if(qzIsSup(Q))return qzSupDocx();fdDT=FD_DT.g;const cw=fdCW(false);const docs=[];const vers=Q.ver>1?[0,1]:[0];
   vers.forEach(ver=>{const S=qzSecs(ver);let n=0;nbLoad();bgLoad();const sch=(NB.t&&NB.t.school)||BG.school||'';
-    let b=xp(sch||'المدرسة: ................................',{b:1,sz:24})+xp(`${qzTtl()} · ${Q.subj==='quran'?'القرآن الكريم':'التربية الإسلامية'} · الصف ${FD_GRN[Q.g]} · الفصل الدراسي الأول ٢٠٢٦ / ٢٠٢٧`+(Q.ver>1?` · النموذج (${ver?'ب':'أ'})`:''),{b:1,sz:28,c:'1E1B4B'});
+    let b=xp(sch||'المدرسة: ................................',{b:1,sz:24})+xp(`${qzTtl()} · ${Q.subj==='quran'?'القرآن الكريم':'التربية الإسلامية'} · الصف ${FD_GRN[Q.g]} · الفصل الدراسي الأول ٢٠٢٦ / ٢٠٢٧`+(Q.ver>1?` · النموذج (${ver?'ب':'أ'})`:''),{b:1,sz:28,c:'15161C'});
     b+=xt([[xc('الاسم: ',{w:Math.round(cw*.4)}),xc('الصف: ',{w:Math.round(cw*.2)}),xc('الزمن: '+ar(Q.dur)+' دقيقة',{w:Math.round(cw*.2)}),xc('الدرجة: ..... / '+ar(qzSum()),{w:Math.round(cw*.2),b:1})].join('')],[.4,.2,.2,.2].map(x=>Math.round(cw*x)));
     S.forEach((s,i)=>{b+=xh(`السؤال ${QZ_ORD[i]||ar(i+1)}: ${qzSecH(s.t,s.L)} (${qzDeg(s.m)})`,24);s.L.forEach(o=>{b+=qzDocItem(o,s.t,++n,cw)})});
     b+=xp('انتهت الأسئلة',{b:1,sz:22});docs.push({land:false,body:b})});
@@ -22465,13 +22465,13 @@ async function qzDocx(){const Q=TK.qz;if(qzIsSup(Q))return qzSupDocx();fdDT=FD_D
 /* نموذج التوجيه في Word: لكل نموذج ورقتان (قسمان)، ثم مفتاح كل نموذج */
 async function qzSupDocx(){const Q=TK.qz;fdDT=FD_DT.g;const cw=fdCW(false);const docs=[];const vers=Q.ver>1?[0,1]:[0];nbLoad();bgLoad();const sch=(NB.t&&NB.t.school)||BG.school||'';const W=f=>Math.round(cw*f);
   vers.forEach(ver=>{const P=qzSup(ver);const mdl=Q.ver>1?`، النموذج (${ver?'ب':'أ'})`:'';
-    let b=xp(sch||'المدرسة: ................................',{b:1,sz:24})+xp(`الاختبار القصير، التربية الإسلامية، الصف ${FD_GRN[Q.g]}، الفصل الدراسي الأول ٢٠٢٦ / ٢٠٢٧${mdl}`,{b:1,sz:28,c:'1E1B4B'});
+    let b=xp(sch||'المدرسة: ................................',{b:1,sz:24})+xp(`الاختبار القصير، التربية الإسلامية، الصف ${FD_GRN[Q.g]}، الفصل الدراسي الأول ٢٠٢٦ / ٢٠٢٧${mdl}`,{b:1,sz:28,c:'15161C'});
     b+=xt([[xc('الاسم: ',{w:W(.46)}),xc('الصف: ',{w:W(.18)}),xc('التاريخ: ',{w:W(.18)}),xc('الزمن: حصة دراسية',{w:W(.18)})].join('')],[.46,.18,.18,.18].map(W));
     b+=xt([[xc('السؤال',{h:1}),xc('الأول: حفظ الحديث الشريف',{h:1}),xc('الثاني: فهم الحديث الشريف',{h:1}),xc('المجموع',{h:1})].join(''),[xc('الدرجة',{l:1}),xc('........ / ٩'),xc('........ / ١١'),xc('........ / ٢٠',{b:1})].join('')],[.16,.3,.3,.24].map(W));
     b+=xh('السؤال الأول: في مجال حفظ الحديث الشريف (٩ درجات)',24)+xp('أكمل الأحاديث النبوية الشريفة الآتية (لكل حديث ثلاث درجات):',{sz:24});
     P.hs.forEach((o,n)=>{const h=o.h;const ln=qzHfLines(h);b+=xp(`(${QZ_PL[n]||ar(n+1)}) ${qzT(h.text.slice(0,h.b))} ......`,{sz:26});b+=qzWLine('',480).repeat(ln)+xp('',{sz:12})});
     docs.push({land:false,body:b});
-    let c=xp(`تابع الاختبار القصير، التربية الإسلامية، الصف ${FD_GRN[Q.g]}${mdl}`,{b:1,sz:24,c:'1E1B4B'})+xp('الاسم: ..........................................          الصف: ............',{sz:22});
+    let c=xp(`تابع الاختبار القصير، التربية الإسلامية، الصف ${FD_GRN[Q.g]}${mdl}`,{b:1,sz:24,c:'15161C'})+xp('الاسم: ..........................................          الصف: ............',{sz:22});
     c+=xh('السؤال الثاني: في مجال فهم الحديث الشريف (١١ درجة)',24);
     [['a','أ',P.ta,'٤ درجات'],['b','ب',P.tb,'٤ درجات'],['c','ج','open','٣ درجات']].forEach(([p,l,t,deg])=>{c+=xp(`(${l}) ${p==='c'?qzT(P.ch):qzSecH(t,P[p])} (${deg})`,{b:1,sz:26});P[p].forEach((o,i)=>{c+=qzDocItem(o,p==='c'?o.x.t:t,i+1,cw,1,1).replace(/w:val="22"/g,'w:val="24"')})});
     c+=xp('انتهت الأسئلة',{b:1,sz:22});docs.push({land:false,body:c})});
