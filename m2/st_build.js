@@ -227,4 +227,7 @@ report.push(`الأيقونات: ${Object.keys(icons).length} (${(ij.length / 10
   ids.forEach(id => { const g = ctx.GS_ART[id]; if (!g) throw new Error('غلاف غير موجود: ' + id); fs.writeFileSync(path.join(dir, 'g-' + id + '.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">' + g[1]() + '</svg>\n'); });
   report.push('أغلفة الألعاب: ' + ids.length);
 }
+
+/* ---------- بصمات الإصدار (v162): m2/stamp.py يكتبها في student/index.html بعد أن تتجدد البيانات ---------- */
+report.push(require('child_process').execFileSync('python3', [path.join(R, 'm2', 'stamp.py')], { encoding: 'utf8' }).trim());
 console.log(report.join('\n'));

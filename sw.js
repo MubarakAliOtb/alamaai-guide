@@ -4,12 +4,12 @@
    - الصفحة وبياناتها (دروس الصفوف، وفهرس البحث، وفصول الدليل، وقائمة الملفات): الأحدث من الشبكة أولًا، والمحفوظ إن غابت الشبكة أو لم يكتمل وصول الملف كله
      خلال ثلاث ثوانٍ (v104: كانت المهلة على أول الاستجابة لا على جسمها، فيعلق المعلم على الشبكة البطيئة بعد كل نشرة). والجديد يُحفظ في الخلفية فيظهر في الزيارة التالية.
      ولا يُعاد حفظ ملف لم يتغير (ETag نفسه). وطلب الصفحة يبدأ مع تشغيل ملف الخدمة (navigation preload) حيث يتاح.
-   - الخطوط والصور والمكتبات: المحفوظ أولًا، ويُحدَّث في الخلفية. (v118: ملفات «ركن الطالب» وبياناته الأحدث أولًا كالصفحة.) (v119: مكتبة صور أغلفة العروض ls/img في قائمة العمل بلا إنترنت.) (v120: «الرصد» في حقيبة الصف، وزر تنزيل التسجيل في ركن الطالب.) (v121: أغلفة المقاطع وصور الرأس وأيقونات التطبيق بألوان الهوية الحالية.) (v122: واجهة «نداء المنارات» بهوية الدليل.)
+   - الخطوط والصور والمكتبات: المحفوظ أولًا، ويُحدَّث في الخلفية. (v118: ملفات «ركن الطالب» وبياناته الأحدث أولًا كالصفحة.) (v119: مكتبة صور أغلفة العروض ls/img في قائمة العمل بلا إنترنت.) (v120: «الرصد» في حقيبة الصف، وزر تنزيل التسجيل في ركن الطالب.) (v121: أغلفة المقاطع وصور الرأس وأيقونات التطبيق بألوان الهوية الحالية.) (v122: واجهة «نداء المنارات» بهوية الدليل.) (v127: الصفحة وملفات دليل الطالب تُطلب بلا ذاكرة المتصفح، وبصمة الإصدار ?v= جزء من مفتاح الحفظ؛ فيصل الجديد فور النشر.)
    - المقاطع: تُجاب طلبات المدى (Range) من الملف المحفوظ كاملًا إن وُجد، وإلا فمن الشبكة.
    - لا تُعترض: الحقائب التدريبية وملفات الدروس PDF (كبيرة، وتُنزَّل إلى الجهاز عند طلبها)، ولا أي موقع آخر، ولا أي طلب غير GET.
    اسم المخزن ثابت (alm-v1) فلا يضيع المحفوظ عند تحديث هذا الملف؛ يتغير الاسم فقط إن تغيّرت بنية المحفوظ. لا يُحفظ فيه شيء من بيانات المعلم ولا طلابه. */
 'use strict';
-const SW_VER = '126';
+const SW_VER = '127';
 const CACHE = 'alm-v1';
 const ROOT = new URL('./', self.location).pathname;
 const CDN = ['https://cdnjs.cloudflare.com', 'https://cdn.jsdelivr.net'];
@@ -20,13 +20,19 @@ const FRESH = /^(?:ls\/s\d\.json|data\/search\.json|data\/parts\/\d+\.html|offli
 const SKIP = /^(?:vsc\/kits\/|ls\/f\d\/|sw\.js$)/;
 const WAIT = 3000;
 
-/* مفتاح الحفظ لملف من الموقع: بلا استعلام، و x/index.html هو x/ */
-const keyOf = u => { let p = u.pathname; if (p.endsWith('/index.html')) p = p.slice(0, -10); return u.origin + p; };
+/* مفتاح الحفظ لملف من الموقع: بلا استعلام، و x/index.html هو x/. إلا بصمة الإصدار (?v=) فتبقى في المفتاح (v127)،
+   فلا يُجاب ملف جديد الإصدار بنسخة قديمة محفوظة، ويُحذف إصداره السابق حين يُحفظ الجديد */
+const keyOf = u => { let p = u.pathname; if (p.endsWith('/index.html')) p = p.slice(0, -10); const v = u.searchParams.get('v'); return u.origin + p + (v ? '?v=' + v : ''); };
 const inSite = u => u.origin === self.location.origin && u.pathname.startsWith(ROOT);
 const good = r => !!r && r.status === 200 && (r.type === 'basic' || r.type === 'cors');
 /* إجابة جاءت بعد تحويل (redirect) لا تصلح جوابًا لطلب تصفح؛ فتُحفظ نسخة نظيفة منها */
 const clean = async r => r.redirected ? new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers }) : r;
-const store = (c, key, r) => clean(r).then(x => c.put(key, x)).catch(() => {});
+const store = (c, key, r) => clean(r).then(x => c.put(key, x)).then(() => {
+  const i = key.indexOf('?v='); if (i < 0) return;
+  const base = key.slice(0, i);
+  const bare = /\/(?:student|manarat)\//.test(base);          // النسخة بلا بصمة تُحذف لملفات دليل الطالب و«نداء المنارات»؛ والمشتركة (m2/) تبقى
+  return c.keys().then(ks => Promise.all(ks.filter(q => q.url !== key && (q.url.startsWith(base + '?v=') || (bare && q.url === base))).map(q => c.delete(q))));
+}).catch(() => {});
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -40,7 +46,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    try { if (self.registration.navigationPreload) await self.registration.navigationPreload.enable(); } catch (_) {}
+    try { if (self.registration.navigationPreload) await self.registration.navigationPreload.disable(); } catch (_) {}   // v127: الطلب نفسه بلا ذاكرة المتصفح (انظر fresh)
     const ks = await caches.keys();
     await Promise.all(ks.filter(k => k.startsWith('alm-') && k !== CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
@@ -60,10 +66,12 @@ const offlinePage = () => new Response(OFFLINE_PAGE.replace('href="./"', 'href="
    v104: الطلب يبدأ قبل البحث في المخزن (والطلب المسبق للتصفح إن وُجد)، والسباق على جسم الاستجابة كله لا على رؤوسها،
    فلا يعلق المعلم على شبكة بطيئة وعنده نسخة محفوظة؛ والملف الذي لم يتغير (ETag نفسه) لا يُكتب في المخزن من جديد. */
 const sameTag = (a, b) => { const x = a && a.headers.get('ETag'), y = b && b.headers.get('ETag'); return !!x && x === y; };
+/* v127: الطلب من الشبكة يسأل الخادم دائمًا (cache: no-cache): ذاكرة المتصفح كانت تعطي الصفحة أو ملفاتها القديمة عشر دقائق بعد النشر.
+   والملف الذي لم يتغير يجيب عنه الخادم بلا تنزيل (304). */
+const net = req => fetch(req.mode === 'navigate' ? new Request(req.url, { cache: 'no-cache', credentials: 'include', redirect: 'manual' }) : new Request(req, { cache: 'no-cache' }));
 async function fresh(e, req, u) {
   const key = keyOf(u);
-  const pre = req.mode === 'navigate' && e.preloadResponse ? e.preloadResponse.catch(() => null) : null;
-  const res = (pre ? pre.then(r => r || fetch(req)) : fetch(req));
+  const res = net(req);
   res.catch(() => {});
   const c = await caches.open(CACHE);
   const hit = await c.match(key, { ignoreVary: true });
