@@ -2,8 +2,8 @@
 /* «دليل الطالب الألمعي» (كان «ركن الطالب»): يبني بياناته من بيانات الدليل نفسها، فلا يُكتب فيه محتوى شرعي باليد.
    المصدر: ls/s{6..9}.json (دروس الصفوف)، وفهرس الدروس وبنك الأسئلة من index.html (LS_CAT8 و FD_PLANS و FD_CUP)
    بدوال الدليل نفسها (lsCatOf و lsKeyOf) تُقتطع من الصفحة وتُشغَّل كما هي، فلا يختلف ترتيب ولا عنوان.
-   الناتج: student/d/g{6..9}.json (درس الطالب = دروس الكتاب، وكل درس بأجزائه: حصة أو حصتان)، و student/d/icons.json (الأيقونات المرسومة المستعملة وحدها)،
-   و student/img/g-*.svg (أغلفة ألعاب الركن من رسوم رفّ الألعاب في m2/gs.js).
+   الناتج: student/d/g{6..9}.json (درس الطالب = دروس الكتاب، وكل درس بأجزائه: حصة أو حصتان، ومعها جولات «سباق الإجابات» من m2/ff-data.js حيث وُجدت)،
+   و student/d/icons.json (الأيقونات المرسومة المستعملة وحدها).
    ما يُؤخذ للطالب: الفكرة الكبرى، والقيمة ومظاهرها، ومحاور الدرس و«استخلاص الحقيقة» لكل محور، والكلمات المفتاحية،
    والآيات والأحاديث بنصها ومصدرها كما في بيانات الدرس، وأسئلة التقويم وبطاقة الخروج بإجاباتها، وبنك الأسئلة الموضوعية، والنشاط اللاصفي، وناتج الارتقاء، وقراءات الطالب.
    ما لا يُؤخذ: دور المعلم، والسيناريوهات، وسلالم التقدير، وأوراق الصف، وكل ما هو للمعلم وحده.
@@ -34,6 +34,7 @@ const code = [stmt('FD_PLAN'), stmt('FD_PLANS'), stmt('LS_CAT8'), stmt('FD_CUP')
   'let lsKeyMemo={},lsIdMemo={},lsCatX={};', stmt('lsG'), func('lsCatOf'), func('lsKeyOf'),
   'out={FD_PLAN,FD_PLANS,FD_CUP,FD_WK,FD_GRN,cat:g=>lsCatOf(g),key:id=>lsKeyOf(id)};'].join('\n');
 const X = { out: null }; vm.runInNewContext(code, X); const G = X.out;
+const FF = (() => { try { const c = {}; vm.runInNewContext(fs.readFileSync(path.join(R, 'm2', 'ff-data.js'), 'utf8') + ';this.FF_DATA=FF_DATA;', c); return c.FF_DATA || {}; } catch (e) { return {}; } })();
 
 /* ---------- أدوات النص ---------- */
 const norm = t => String(t || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
@@ -197,7 +198,13 @@ const report = [];
     Ls.parts.push(P);
   });
   lessons.forEach(Ls => { Ls.parts.sort((a, b) => a.n - b.n); Ls.of = Ls.parts.length; });
+  /* جولات «سباق الإجابات» (m2/ff-data.js): تُربط كل جولة بدرسها بعنوانه، وما لم يُعرف درسه يُترك ويُذكر في التقرير. */
+  const ffTok = t => String(t).replace(/[\u064B-\u0652\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/[^\u0621-\u064A\s]/g, ' ').split(/\s+/).filter(Boolean).map(w => w.replace(/^و(?=ال)/, ''));
+  const ffSame = (a, b) => { const A = new Set(ffTok(a)), B = new Set(ffTok(b)); let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / Math.max(A.size, B.size, 1); };
+  const ffMiss = [], ff = (FF[g] || []).map(r => { let best = null, sc = 0; lessons.forEach(l => { const x = ffSame(l.t, r.l); if (x > sc) { sc = x; best = l; } }); if (!best || sc < 0.8) { ffMiss.push(r.l); return null; } return { l: best.id, t: best.t, q: r.q, a: r.a }; }).filter(Boolean);
+  if (ffMiss.length) report.push(`الصف ${g}: جولات «سباق الإجابات» بلا درس معروف: ${[...new Set(ffMiss)].join('، ')}`);
   const data = { v: 1, g, name: G.FD_GRN[g], weeks: G.FD_WK, start: G.FD_PLAN[0][0], lessons, banks };
+  if (ff.length) data.ff = ff;
   const js = JSON.stringify(data).replace(/\s*\(إثراء للمعلم\)/g, '').replace(/إثراء للمعلم/g, 'إثراء'); fs.writeFileSync(path.join(OUT, 'g' + g + '.json'), js);
   const nAx = lessons.reduce((s, l) => s + l.parts.reduce((x, p) => x + p.ax.length, 0), 0), nTw = lessons.reduce((s, l) => s + l.parts.reduce((x, p) => x + p.ax.reduce((y, a) => y + a.tw.length, 0), 0), 0);
   const noKey = lessons.reduce((s, l) => s + l.parts.reduce((x, p) => x + p.ax.filter(a => !a.key).length, 0), 0), noTw = lessons.reduce((s, l) => s + l.parts.reduce((x, p) => x + p.ax.filter(a => !a.tw.length).length, 0), 0);
@@ -218,15 +225,7 @@ const icons = {};
 const ij = JSON.stringify(icons); fs.writeFileSync(path.join(OUT, 'icons.json'), ij);
 report.push(`الأيقونات: ${Object.keys(icons).length} (${(ij.length / 1024).toFixed(0)} ك.ب)`);
 
-/* ---------- أغلفة الألعاب (v161): الرسوم المسطّحة نفسها من رفّ الألعاب في الدليل (m2/gs.js) لألعاب الركن الفردية ---------- */
-{
-  const gs = fs.readFileSync(path.join(R, 'm2', 'gs.js'), 'utf8'), a = gs.indexOf('const R=('), b = gs.indexOf('const GS_TAG=');
-  if (a < 0 || b < a) throw new Error('لم أجد رسوم الأغلفة في m2/gs.js');
-  const ctx = { Math }; vm.createContext(ctx); vm.runInContext(gs.slice(a, b) + ';this.GS_ART=GS_ART;', ctx);
-  const ids = ['meteor', 'boat', 'fort', 'pairs'], dir = path.join(R, 'student', 'img');
-  ids.forEach(id => { const g = ctx.GS_ART[id]; if (!g) throw new Error('غلاف غير موجود: ' + id); fs.writeFileSync(path.join(dir, 'g-' + id + '.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">' + g[1]() + '</svg>\n'); });
-  report.push('أغلفة الألعاب: ' + ids.length);
-}
+/* أغلفة الألعاب: كانت تُكتب هنا من m2/gs.js إلى student/img/g-*.svg (v161)؛ ومنذ v163 تُرسم في student/st-covers.js فلا ملفات لها. */
 
 /* ---------- بصمات الإصدار (v162): m2/stamp.py يكتبها في student/index.html بعد أن تتجدد البيانات ---------- */
 report.push(require('child_process').execFileSync('python3', [path.join(R, 'm2', 'stamp.py')], { encoding: 'utf8' }).trim());
