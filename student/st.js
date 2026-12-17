@@ -1,4 +1,4 @@
-/* «ركن الطالب» — النواة: الحالة المحلية، والبيانات، والتنقل، والرئيسية، وقائمة الدروس.
+/* «دليل الطالب الألمعي» — النواة: الحالة المحلية، والبيانات، والتنقل، والرئيسية، وقائمة الدروس.
    لا اسم ولا حساب، ولا يُرسل شيء: كل ما يُحفظ هنا في localStorage على جهاز الطالب (المفتاح alm.st.v1)، وسياسة الصفحة تمنع أي اتصال خارج الموقع.
    النص الشرعي من بيانات الدليل كما هي (student/d/*.json يبنيها m2/st_build.js)، ولا يُكتب منه شيء هنا. */
 (function () {
@@ -70,7 +70,7 @@
   ST.back = (href, label) => '<a class="back" href="' + href + '">' + chev + esc(label) + '</a>';
 
   /* ---------- التنقل ---------- */
-  const NAV = [['', 'الرئيسية', 'home'], ['compass', 'البوصلة', 'journey-map'], ['bags', 'الحقائب', 'backpack'], ['trees', 'الشجيرات', 'idea-tree'], ['sums', 'الملخصات', 'summary']];
+  const NAV = [['', 'الرئيسية', 'home'], ['compass', 'البوصلة', 'journey-map'], ['bags', 'الحقائب', 'backpack'], ['trees', 'الشجيرات', 'idea-tree'], ['sums', 'الملخصات', 'summary'], ['games', 'الألعاب', 'puzzle']];
   function shell() {
     $('#nav').innerHTML = NAV.map(n => '<a href="#/' + n[0] + '" data-nav="' + (n[0] || 'home') + '">' + ST.ic(n[2]) + '<span>' + n[1] + '</span></a>').join('');
     $('#gradeBtn').innerHTML = S.g ? 'الصف ' + GR[S.g] : 'أختار صفّي';
@@ -89,7 +89,7 @@
     if (key !== 'home' && !S.g) { location.hash = '#/'; return; }
     if (ST._leave) { try { ST._leave(); } catch (e) { } ST._leave = null; }
     const v = ST.views[key](a.slice(1)) || {};
-    const view = document.createElement('div'); view.innerHTML = v.html || ''; app.textContent = ''; app.appendChild(view); document.title = (v.title ? v.title + ' · ' : '') + 'ركن الطالب';
+    const view = document.createElement('div'); view.innerHTML = v.html || ''; app.textContent = ''; app.appendChild(view); document.title = (v.title ? v.title + ' · ' : '') + 'دليل الطالب الألمعي';
     if (v.init) v.init(view);
     if (ST._hash !== name + '/' + (a[1] || '')) { window.scrollTo(0, 0); const h1 = $('h1', app); if (h1 && ST._hash != null) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); } }
     ST._hash = name + '/' + (a[1] || '');
@@ -113,18 +113,19 @@
       (plan ? '<li><a href="#/compass/plan"><span><b>خطتي</b><small>إذا ' + esc(plan.when) + ' فسوف ' + esc(plan.what) + (plan.where ? ' في ' + esc(plan.where) : '') + '</small></span><span class="go">أعدّلها ←</span></a></li>' : '') +
       (act ? '<li><a href="#/compass/act"><span><b>عملي هذا الأسبوع' + (act.done ? ' · تمّ' : '') + '</b><small>' + esc(act.t) + '</small></span><span class="go">' + (act.done ? 'أختار غيره ←' : 'أحدّثه ←') + '</span></a></li>' : '') +
       '<li><a href="#/review"><span><b>مراجعة مخلوطة</b><small>عشرة أسئلة من دروس متفرقة</small></span><span class="go">أبدأ ←</span></a></li></ul></div></div></div></section>';
-    const doors = !has ? '' : '<section class="sec"><div class="wrap"><div class="sech"><h2 class="h2">أربعة أبواب</h2></div><div class="doors">' +
+    const doors = !has ? '' : '<section class="sec"><div class="wrap"><div class="sech"><h2 class="h2">خمسة أبواب</h2></div><div class="doors">' +
       door(1, 'compass', 'journey-map', 'البوصلة', 'رحلة في مهارات التعلّم: كيف أحفظ، وكيف أفهم، وكيف أراجع فلا أنسى.', nSt ? 'أتممتُ ' + nSt + ' من ' + (ST.STATIONS ? ST.STATIONS.length : 12) + ' محطة' : (ST.STATIONS ? ST.STATIONS.length : 12) + ' محطة، كل واحدة تُجرَّب على درس من دروسي', 'img/mushaf.webp', 'مصحف على حامله', -1.6) +
       door(2, 'bags', 'backpack', 'حقائب الدروس', 'لكل درس حقيبته: خلاصة، وشجيرة، وتمارين، وأوراق تُطبع، وأفكار ومشاريع.', ST.cnt(D.lessons.length, 'درس واحد', 'درسان', 'دروس', 'درسًا') + ' في التربية الإسلامية والقرآن الكريم', 'img/reading.webp', 'ركن للقراءة', 1.4) +
       door(3, 'trees', 'idea-tree', 'الشجيرات', 'خريطة لكل درس تثبّت محاوره ومفاتيحه. أختار منها ما أشاء وأحمّله PDF أو صورة.', ripe ? 'أنضجتُ ' + ripe + ' من ' + nParts : ST.cnt(nParts, 'شجيرة واحدة', 'شجيرتان', 'شجيرات', 'شجيرة') + ' تنتظر أن تنضج', 'img/seedling.webp', 'نبتة في أولها', -1.1) +
       door(4, 'sums', 'summary', 'الملخصات', 'ورقة مذاكرة مرسومة لكل درس: فكرته الكبرى، ومفاتيحه، ومحاوره بنقاطها، ودليله، وقيمته.', ST.cnt(nParts, 'ملخّص واحد', 'ملخّصان', 'ملخصات', 'ملخّصًا') + '، تُحمَّل PDF أو صورًا', 'img/notes.webp', 'مقعد ومصباح للقراءة', 1.2) +
+      door(5, 'games', 'puzzle', 'الألعاب', 'أتعلّم وأنا ألعب على دروس صفّي: شُهُب وبوابات وحصن وبطاقات، ومغامرة «نداء المنارات».', (ST.games ? ST.games.list.length : 5) + ' ألعاب، أفضل نتيجة لي تبقى في جهازي', 'img/play.webp', 'صاروخ من أقلام ملوّنة على سبورة', -1.3) +
       '</div></div></section>';
     function door(n, href, icon, t, p, meta, img, alt, r) {
       return '<a class="door" href="#/' + href + '"><span class="num" aria-hidden="true">' + n + '</span><div><h3>' + ST.ic(icon, 34) + '<span>' + t + '</span></h3><p>' + p + '</p><p class="meta">' + esc(meta) + '</p></div><figure class="print-photo" style="--r:' + r + 'deg;--ar:3/2"><img src="' + img + '" alt="' + alt + '" loading="lazy" width="640" height="427"></figure><span class="go">أدخل ←</span></a>';
     }
     return {
       title: '',
-      html: '<section class="hero"><div class="wrap"><div><span class="note" style="--r:-3deg">' + (S.g ? 'أهلًا بعودتك' : 'أهلًا بك') + '</span><h1 class="h1">ركن <span class="ul">الطالب</span></h1><p class="lead">بوصلة لمهارات التعلّم، وحقيبة لكل درس، وشجيرات وملخصات تثبّت ما تعلّمت في التربية الإسلامية والقرآن الكريم.</p>' + grade + '</div><div class="hero-art" id="heroArt" aria-hidden="true"></div></div></section>' + today + doors +
+      html: '<section class="hero"><div class="wrap"><div><span class="note" style="--r:-3deg">' + (S.g ? 'أهلًا بعودتك' : 'أهلًا بك') + '</span><h1 class="h1">دليل الطالب <span class="ul">الألمعي</span></h1><p class="lead">بوصلة لمهارات التعلّم، وحقيبة لكل درس، وشجيرات وملخصات وألعاب تثبّت ما تعلّمت في التربية الإسلامية والقرآن الكريم.</p>' + grade + '</div><div class="hero-art" id="heroArt" aria-hidden="true"></div></div></section>' + today + doors +
         '<section class="sec" style="padding-top:0"><div class="wrap"><p class="priv">' + ST.ic('lock') + '<span>لا اسم ولا حساب. ما أكتبه وأنجزه هنا يبقى في جهازي وحده، ولا يُرسل إلى أحد.</span></p></div></section>',
       init(root) {
         root.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; S.g = +b.dataset.g; ST.save(); route(); });

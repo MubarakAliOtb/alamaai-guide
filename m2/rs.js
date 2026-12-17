@@ -9,7 +9,7 @@
      السلّم لا يُحوَّل إلى درجة: درجة الاختبار الشفوي وتوزيعها للتوجيه الفني (اللائحة الشاملة ص 64).
    - نتيجة العام: (ف1 + ف2) ÷ 2، وشرطا 50 من 100 و12.5 من 50 لمعدل الامتحانين (اللائحة الشاملة ص 113، 121).
    البيانات في بيانات الشعبة نفسها (BG.data[cid].rs) فتدخل النسخة الاحتياطية، والدرجات في d.grades كما كانت؛ ودرجة القسمين تُكتب في h1 و h2
-   ومجموعهما في خانة البند حين يكتملان. لا يُرسل شيء، ولا تسجيل صوتيًّا هنا: تسجيل الطالب لتلاوته يبقى معه في «ركن الطالب». */
+   ومجموعهما في خانة البند حين يكتملان. لا يُرسل شيء، ولا تسجيل صوتيًّا هنا: تسجيل الطالب لتلاوته يبقى معه في «دليل الطالب الألمعي». */
 const RS=(()=>{
 const W=['part','hw','beh','proj'];
 const CM=Object.fromEntries(BG_COMP.map(c=>[c.k,c]));
@@ -201,7 +201,7 @@ function vTas(S){const d=bgD(),G=segs(),qn=bgSubj==='quran';
     <tbody>${S.map(s=>{const hz=d.hifz[s.id]||{};return `<tr><th scope="row" class="b-st">${esc(s.name)}</th>${G.map(g=>cell(s,g)).join('')}<td><b class="b-num">${N(G.filter(g=>hz[g.id]==='m').length)} / ${N(G.length)}</b></td></tr>`}).join('')}</tbody>
     <tfoot><tr><th scope="row">لم يُسمَّع بعد</th>${G.map(g=>`<td class="b-num">${N(sum(g).z)}</td>`).join('')}<td></td></tr></tfoot></table></div>
    <details class="rs-set"><summary>أضف ${qn?'مقطعًا':'حديثًا'} من عندك</summary>${cusForm()}</details>
-   <p class="b-note rs-foot">الانتقال إلى مقطع جديد عند «متمكّن» فأعلى في الحفظ والأداء. ${gzF('وتسجيل الطالب لتلاوته أداة تقويم ذاتي تبقى معه','وتسجيل الطالبة لتلاوتها أداة تقويم ذاتي تبقى معها')} في «ركن الطالب»: يُقبل تسميعًا تكوينيًّا، لا بديلًا عن الجلسة التي تُرصد بها الدرجة، ولا يُحفظ هنا ولا يُرفع إلى حساب شخصي.</p></div>`}
+   <p class="b-note rs-foot">الانتقال إلى مقطع جديد عند «متمكّن» فأعلى في الحفظ والأداء. ${gzF('وتسجيل الطالب لتلاوته أداة تقويم ذاتي تبقى معه','وتسجيل الطالبة لتلاوتها أداة تقويم ذاتي تبقى معها')} في «دليل الطالب الألمعي»: يُقبل تسميعًا تكوينيًّا، لا بديلًا عن الجلسة التي تُرصد بها الدرجة، ولا يُحفظ هنا ولا يُرفع إلى حساب شخصي.</p></div>`}
 const cusForm=()=>`<div class="rs-new"><label>${bgSubj==='quran'?'السورة والآيات':'عنوان الحديث'}<input class="b-in" id="rsSegT" maxlength="60" placeholder="${bgSubj==='quran'?'مثل: الملك 1–5':'مثل: من حسن إسلام المرء'}"></label><button class="b-btn b-primary" data-rs="segadd">${bgSvg('plus')} أضف</button></div>`;
 function tsDlg(sid,gid){locz();const s=bgById(sid),g=segs().find(x=>x.id===gid);if(!s||!g)return;const d=bgD(),v=(d.hifz[sid]||{})[gid]||'',H=tsOf(sid,gid),isQ=g.k==='q',RUB=isQ?TIL:TIL.slice(0,1),TG=isQ?TAGQ:TAGH;
   bgDlg(`<div class="b-dlg-head"><h3>${esc(s.name)} · ${esc(g.t)}</h3><button class="b-x" data-bg="dlgx" aria-label="إغلاق">✕</button></div><div class="b-dlg-body rs-dlg" data-sid="${sid}" data-g="${esc(gid)}">

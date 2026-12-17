@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-/* «ركن الطالب»: يبني بياناته من بيانات الدليل نفسها، فلا يُكتب فيه محتوى شرعي باليد.
+/* «دليل الطالب الألمعي» (كان «ركن الطالب»): يبني بياناته من بيانات الدليل نفسها، فلا يُكتب فيه محتوى شرعي باليد.
    المصدر: ls/s{6..9}.json (دروس الصفوف)، وفهرس الدروس وبنك الأسئلة من index.html (LS_CAT8 و FD_PLANS و FD_CUP)
    بدوال الدليل نفسها (lsCatOf و lsKeyOf) تُقتطع من الصفحة وتُشغَّل كما هي، فلا يختلف ترتيب ولا عنوان.
-   الناتج: student/d/g{6..9}.json (درس الطالب = دروس الكتاب، وكل درس بأجزائه: حصة أو حصتان)، و student/d/icons.json (الأيقونات المرسومة المستعملة وحدها).
+   الناتج: student/d/g{6..9}.json (درس الطالب = دروس الكتاب، وكل درس بأجزائه: حصة أو حصتان)، و student/d/icons.json (الأيقونات المرسومة المستعملة وحدها)،
+   و student/img/g-*.svg (أغلفة ألعاب الركن من رسوم رفّ الألعاب في m2/gs.js).
    ما يُؤخذ للطالب: الفكرة الكبرى، والقيمة ومظاهرها، ومحاور الدرس و«استخلاص الحقيقة» لكل محور، والكلمات المفتاحية،
    والآيات والأحاديث بنصها ومصدرها كما في بيانات الدرس، وأسئلة التقويم وبطاقة الخروج بإجاباتها، وبنك الأسئلة الموضوعية، والنشاط اللاصفي، وناتج الارتقاء، وقراءات الطالب.
    ما لا يُؤخذ: دور المعلم، والسيناريوهات، وسلالم التقدير، وأوراق الصف، وكل ما هو للمعلم وحده.
@@ -216,4 +217,14 @@ const icons = {};
 });
 const ij = JSON.stringify(icons); fs.writeFileSync(path.join(OUT, 'icons.json'), ij);
 report.push(`الأيقونات: ${Object.keys(icons).length} (${(ij.length / 1024).toFixed(0)} ك.ب)`);
+
+/* ---------- أغلفة الألعاب (v161): الرسوم المسطّحة نفسها من رفّ الألعاب في الدليل (m2/gs.js) لألعاب الركن الفردية ---------- */
+{
+  const gs = fs.readFileSync(path.join(R, 'm2', 'gs.js'), 'utf8'), a = gs.indexOf('const R=('), b = gs.indexOf('const GS_TAG=');
+  if (a < 0 || b < a) throw new Error('لم أجد رسوم الأغلفة في m2/gs.js');
+  const ctx = { Math }; vm.createContext(ctx); vm.runInContext(gs.slice(a, b) + ';this.GS_ART=GS_ART;', ctx);
+  const ids = ['meteor', 'boat', 'fort', 'pairs'], dir = path.join(R, 'student', 'img');
+  ids.forEach(id => { const g = ctx.GS_ART[id]; if (!g) throw new Error('غلاف غير موجود: ' + id); fs.writeFileSync(path.join(dir, 'g-' + id + '.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">' + g[1]() + '</svg>\n'); });
+  report.push('أغلفة الألعاب: ' + ids.length);
+}
 console.log(report.join('\n'));
