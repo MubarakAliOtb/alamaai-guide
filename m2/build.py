@@ -68,12 +68,17 @@ vx_css = (M / 'vx.css').read_text(encoding='utf-8'); vx_data = (M / 'vx-data.js'
 band_css = (M / 'band.css').read_text(encoding='utf-8'); band_js = (M / 'band.js').read_text(encoding='utf-8')
 # «هندسة تجربة التعلّم» (v132): المختبر كله في lx.js وأنماطه في lx.css، يُحقن في lxd/index.html
 lx_css = (M / 'lx.css').read_text(encoding='utf-8') if (M / 'lx.css').exists() else ''; lx_js = (M / 'lx.js').read_text(encoding='utf-8') if (M / 'lx.js').exists() else ''
+# الهوية في الصفحتين التابعتين (v158): الطبقة العامة نفسها (mk-ink.css و mk.css و mk.js) ثم طبقة تخصّهما (sk.css و sk.js):
+# رؤوس ورقية وصور مطبوعة وأيقونات القلم وخط اليد لوسوم البطاقات، بدل أن تبقيا بالألوان وحدها. تُغلَّف الشيفرة في دالة
+# حتى لا تصطدم أسماؤها بأسماء السكربت الرئيسي في كل صفحة.
+sk_css = (M / 'mk-ink.css').read_text(encoding='utf-8') + (M / 'mk.css').read_text(encoding='utf-8') + ((M / 'sk.css').read_text(encoding='utf-8') if (M / 'sk.css').exists() else '')
+sk_js = '\n;(function(){\n/*SKBASE*/\nconst esc=s=>String(s==null?\'\':s).replace(/[&<>"]/g,c=>({\'&\':\'&amp;\',\'<\':\'&lt;\',\'>\':\'&gt;\',\'"\':\'&quot;\'}[c]));\n' + (M / 'mk.js').read_text(encoding='utf-8') + '\n' + ((M / 'sk.js').read_text(encoding='utf-8') if (M / 'sk.js').exists() else '') + '\n})();\n'
 for page, up in PAGES:
     p = R / page
     if not p.exists(): continue
     out = f'm2/auto-{page.replace("/", "-").replace(".html", "")}.css'
     subprocess.run([sys.executable, str(M / 'auto.py'), page, out], check=True)
-    css = (R / out).read_text(encoding='utf-8') + core_css + (kb_css + arc_css + sj_css + hs_css + ct_css + nb_in if page == 'index.html' else band_css + vx_css if page == 'vsc/index.html' else band_css + lx_css if page == 'lxd/index.html' else '')
+    css = (R / out).read_text(encoding='utf-8') + core_css + (kb_css + arc_css + sj_css + hs_css + ct_css + nb_in if page == 'index.html' else band_css + vx_css + sk_css if page == 'vsc/index.html' else band_css + lx_css + sk_css if page == 'lxd/index.html' else '')
     # الوضع الليلي: قواعد مولَّدة لكل لون مكتوب في الصفحة وفي الطبقة الفاتحة (m2/dark.py)
     light = M / ('_light-' + page.replace('/', '-').replace('.html', '') + '.css'); light.write_text(css, encoding='utf-8')
     dk = f'm2/dark-{page.replace("/", "-").replace(".html", "")}.css'
@@ -81,7 +86,7 @@ for page, up in PAGES:
     css += (R / dk).read_text(encoding='utf-8')
     if up: css = css.replace('url("fonts/', f'url("{up}fonts/').replace('url("m2/', f'url("{up}m2/').replace('url("vid/', f'url("{up}vid/')
     js_p = js.replace("var M2_BASE = '';", f"var M2_BASE = '{up}';")
-    if page != 'index.html': js_p += band_js
+    if page != 'index.html': js_p += band_js + sk_js.replace('/*SKBASE*/', "var M2_BASE='" + up + "';")
     if page == 'index.html': js_p += '\nwindow.NB_PCSS_M2 = ' + _json.dumps(nb_ex, ensure_ascii=False).replace('</', '<\\/') + ';\n'
     s = p.read_text(encoding='utf-8')
     if page == 'index.html':
