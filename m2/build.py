@@ -50,6 +50,8 @@ ct_css += (M / 'pm.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'pm.j
 import mk_icons as _mki; _mki.build()
 ct_css += (M / 'mk-ink.css').read_text(encoding='utf-8') + (M / 'mk.css').read_text(encoding='utf-8') + (M / 'mkh.css').read_text(encoding='utf-8') + (M / 'gs.css').read_text(encoding='utf-8')
 ct_js = (M / 'mk.js').read_text(encoding='utf-8') + '\n' + (M / 'gs.js').read_text(encoding='utf-8') + '\n' + ct_js + '\n' + (M / 'mkh.js').read_text(encoding='utf-8')
+# «سبورة العرض» (v154): إخراج شاشات الحصة — طبقة CSS فوق عرض الدرس، وكسوة lsScrHTML برمز الطباشير
+ct_css += (M / 'lxb.css').read_text(encoding='utf-8'); ct_js += '\n' + (M / 'lxb.js').read_text(encoding='utf-8')
 # «الحلول البصرية» للمادتين وشاشة الحصة (v132): vx-data.js أمثلة المادتين، وvx.js المحرك التفاعلي، يُحقنان داخل السكربت الرئيسي في vsc/index.html، وvx.css مع أنماطها
 vx_css = (M / 'vx.css').read_text(encoding='utf-8'); vx_data = (M / 'vx-data.js').read_text(encoding='utf-8'); vx_js = '\n'.join((M / f).read_text(encoding='utf-8') for f in ('vx-tpl.js', 'vx-play.js', 'vx.js'))
 # «نظام الصور الموحّد» (v132): رأس مصوَّر بعرض الصفحة وفواصل، للحلول البصرية وهندسة تجربة التعلّم كما في رئيسية الدليل

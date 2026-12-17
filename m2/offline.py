@@ -5,6 +5,7 @@ d = json.load(open('offline.json', encoding='utf-8'))
 # وأغلفة المقاطع (vid/m2/*.webp للنهار و*-d.webp لليل) لأنها تظهر في المنشورات قبل تشغيل المقطع
 # أيقونات الشعار بأسماء جديدة حتى تجلبها المتصفحات من جديد بدل صورة الشعار القديم المحفوظة عندها
 add = sorted(glob.glob('fonts/m2d-alm-*.woff2')) + sorted(glob.glob('fonts/PlaypenSansArabic-*.woff2')) + ['m2/mk/sprite.svg', 'm2/mk-app-maskable-512.png', 'm2/img/gs-manarat.webp', 'm2/img/gs-manarat-w.webp'] + ['m2/mk-logo.svg', 'm2/mk-logo.png', 'm2/lv3-s.webp', 'm2/mk-fav-32.png', 'm2/mk-fav-192.png', 'm2/mk-touch-180.png', 'm2/mk-app-192.png', 'm2/mk-app-512.png', 'remote/boot.js'] + sorted(glob.glob('m2/img/*.webp')) + sorted(glob.glob('vid/m2/*.webp'))
+add += sorted(glob.glob('ls/img/*.jpg'))  # v154: مكتبة صور أغلفة العروض (43 صورة حقيقية بلا أشخاص)
 core = d['groups']['core']['u']
 # ما لم يعد يُستعمل منذ النمط البسيط: خط ميخك وأرقامه، وأيقونات النمط السابق، ومجلد الشخصيات
 OLD = lambda u: u.startswith(('fonts/Mikhak-', 'fonts/m2d-mik-', 'm2/char/')) or u == 'm2/lv3-m2.webp'
@@ -24,6 +25,6 @@ def sz(u):
 def fp(u): return 'index.html' if u == './' else (u + 'index.html' if u.endswith('/') else u)
 for g in d['groups'].values():
     g['n'] = len(g['u']); g['b'] = sum(sz(u) for u in g['u'])
-d['v'] = 118
+d['v'] = 119
 json.dump(d, open('offline.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print({k: (g['n'], g['b']) for k, g in d['groups'].items()})
